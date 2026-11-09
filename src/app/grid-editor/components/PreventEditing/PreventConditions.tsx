@@ -1,8 +1,10 @@
-import { faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight, faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { env } from '@orkg/runtime-env';
+import Link from 'next/link';
 
 import { CLASSES } from '@/constants/graphSettings';
+import getContentTypeEditRestriction from '@/helpers/contentTypeEditing';
 import { Thing } from '@/services/backend/things';
 
 export type PreventEditCase = {
@@ -42,8 +44,23 @@ const PREVENT_EDIT_CASES: PreventEditCase[] = [
         ),
     },
     {
-        condition: (entity: Thing) => 'classes' in entity && entity.classes.includes(CLASSES.COMPARISON_PUBLISHED),
-        message: (entity: Thing) => <>This resource can not be edited because it is a published comparison.</>,
+        condition: (entity: Thing) => !!getContentTypeEditRestriction(entity),
+        message: (entity: Thing) => {
+            const restriction = getContentTypeEditRestriction(entity);
+            return (
+                <>
+                    This {restriction?.typeLabel} can not be edited here.{' '}
+                    {restriction?.href ? (
+                        <Link href={restriction.href} className="inline-flex items-center gap-1">
+                            Go to the {restriction.typeLabel} page
+                            <FontAwesomeIcon icon={faArrowRight} />
+                        </Link>
+                    ) : (
+                        <>It is managed by the content type it belongs to.</>
+                    )}
+                </>
+            );
+        },
     },
     {
         condition: (entity: Thing) => 'classes' in entity && entity.classes.includes(CLASSES.LIST),

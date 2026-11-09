@@ -3,6 +3,7 @@ import useEntity from '@/components/DataBrowser/hooks/useEntity';
 import useHistory from '@/components/DataBrowser/hooks/useHistory';
 import useAuthentication from '@/components/hooks/useAuthentication';
 import useStatementCount from '@/components/hooks/useStatementCount';
+import getContentTypeEditRestriction from '@/helpers/contentTypeEditing';
 
 const useCanEdit = () => {
     const { config } = useDataBrowserState();
@@ -26,7 +27,12 @@ const useCanEdit = () => {
         }
     }
 
-    return { canEdit };
+    const editRestriction = getContentTypeEditRestriction(entity);
+    if (editRestriction) {
+        canEdit = false;
+    }
+
+    return { canEdit, editRestriction };
 };
 
 export default useCanEdit;

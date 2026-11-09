@@ -1,6 +1,5 @@
 import { CLASSES } from '@/constants/graphSettings';
 import ROUTES from '@/constants/routes';
-import { Resource } from '@/services/backend/types';
 
 const DEDICATED_PAGE_LINKS = {
     [CLASSES.PAPER]: {
@@ -88,7 +87,7 @@ const DEDICATED_PAGE_LINKS = {
     [CLASSES.DATASET]: {
         label: 'Dataset',
         route: ROUTES.CONTENT_TYPE,
-        getParams: (resource: Resource) => ({
+        getParams: (resource: { id: string }) => ({
             type: CLASSES.DATASET,
             id: resource.id,
         }),
@@ -96,7 +95,7 @@ const DEDICATED_PAGE_LINKS = {
     [CLASSES.SOFTWARE]: {
         label: 'Software',
         route: ROUTES.CONTENT_TYPE,
-        getParams: (resource: Resource) => ({
+        getParams: (resource: { id: string }) => ({
             type: CLASSES.SOFTWARE,
             id: resource.id,
         }),

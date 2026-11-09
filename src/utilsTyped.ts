@@ -27,12 +27,7 @@ export const slugify = (input: string) => slugifyString(input.replace('/', ' '),
 export const reverseWithSlug = (route: string, params: { [key: string]: string | string[] | undefined; slug?: string }) =>
     reverse(route, { ...params, slug: params.slug ? slugify(params.slug) : undefined });
 
-/**
- * Get the dedicated link for a resource
- * @param classes classes of the resource
- * @returns the dedicated link
- */
-export const getDedicatedLink = (classes?: string[]) => {
+const getDedicatedLink = (classes?: string[]) => {
     for (const _class of classes ?? []) {
         if (_class in DEDICATED_PAGE_LINKS) {
             // only for a link for the first class occurrence (to prevent problems when a
@@ -41,6 +36,21 @@ export const getDedicatedLink = (classes?: string[]) => {
         }
     }
     return undefined;
+};
+
+export const getDedicatedPage = (resource: { id: string; label?: string; classes?: string[] }) => {
+    const dedicatedLink = getDedicatedLink(resource.classes);
+    if (!dedicatedLink) {
+        return undefined;
+    }
+    return {
+        label: dedicatedLink.label,
+        href: reverseWithSlug(dedicatedLink.route, {
+            ...(dedicatedLink.getParams
+                ? dedicatedLink.getParams(resource)
+                : { [dedicatedLink.routeParams!]: resource.id, slug: dedicatedLink.hasSlug ? resource.label : undefined }),
+        }),
+    };
 };
 
 // https://stackoverflow.com/questions/42921220/is-any-solution-to-do-localstorage-setitem-in-asynchronous-way-in-javascript

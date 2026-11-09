@@ -25,6 +25,7 @@ import Container from '@/components/Ui/Structure/Container';
 import useIsEditMode from '@/components/Utils/hooks/useIsEditMode';
 import { CLASSES, ENTITIES } from '@/constants/graphSettings';
 import ROUTES from '@/constants/routes';
+import getContentTypeEditRestriction from '@/helpers/contentTypeEditing';
 import { reverse } from '@/lib/namedRoute';
 import { getStatusCode } from '@/services/backend/problemDetails';
 import { getResource, getSnapshots, resourcesUrl } from '@/services/backend/resources';
@@ -61,6 +62,8 @@ const ResourcePage: FC<ResourcePageProps> = ({ contentType, id }) => {
         (user.isCurationAllowed || (user.id === resource?.createdBy && resource?.classes?.includes(CLASSES.COMPARISON)))
     );
     const isDeletionAllowed = !isShared && (isUserIsCreator || isCurationAllowed);
+    const editRestriction = getContentTypeEditRestriction(resource);
+    const canEditEntity = isEditMode && !editRestriction;
 
     useEffect(() => {
         if (!resource) {
@@ -131,7 +134,7 @@ const ResourcePage: FC<ResourcePageProps> = ({ contentType, id }) => {
                         </Container>
                     )}
 
-                    {isEditMode && preventEditCase?.warningOnEdit && preventEditCase.warningOnEdit}
+                    {isEditMode && !editRestriction && preventEditCase?.warningOnEdit && preventEditCase.warningOnEdit}
                     <EditModeHeader isVisible={isEditMode} />
                     <Container>
                         <div className={`box flow-root pt-6 pb-6 pl-6 pr-6 ${isEditMode ? 'rounded-b' : 'rounded'}`}>
@@ -142,6 +145,7 @@ const ResourcePage: FC<ResourcePageProps> = ({ contentType, id }) => {
                                 isSharedStatusLoading={isIncomingStatementCountLoading}
                                 mutate={mutate}
                                 isDeletionAllowed={isDeletionAllowed}
+                                editRestriction={editRestriction}
                             />
 
                             <ItemMetadata
@@ -151,7 +155,7 @@ const ResourcePage: FC<ResourcePageProps> = ({ contentType, id }) => {
                                 showProvenance
                                 showExtractionMethod
                                 showUri
-                                editMode={isEditMode}
+                                editMode={canEditEntity}
                                 updateCallBack={() => mutate()}
                                 incomingStatementCount={incomingStatementCount}
                             >
@@ -159,7 +163,7 @@ const ResourcePage: FC<ResourcePageProps> = ({ contentType, id }) => {
                                     entityId={id}
                                     entityType={ENTITIES.RESOURCE}
                                     uri={resource.uri}
-                                    isEditMode={isEditMode}
+                                    isEditMode={canEditEntity}
                                     onUpdated={() => mutate()}
                                 />
                             </ItemMetadata>

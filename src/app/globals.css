@@ -47,16 +47,13 @@
     @apply items-center gap-0;
 }
 
+/* Leading border: the next control paints over a trailing one, which hides the divider after a link. */
 .action-bar > [data-slot='button'] {
-    @apply rounded-none border-r border-r-white/20;
-}
-
-.action-bar > [data-slot='button']:last-child {
-    @apply border-r-0;
+    @apply rounded-none border-l border-l-white/20;
 }
 
 .action-bar > [data-slot='button']:first-child {
-    @apply rounded-s-md;
+    @apply rounded-s-md border-l-0;
 }
 
 .action-bar > [data-slot='button']:last-child {
