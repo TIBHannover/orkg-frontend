@@ -792,6 +792,21 @@ Example:
     }
 }
 
+/* Autocomplete option usage count: the count's slot is reserved from first paint (see
+   OptionUsageCount.tsx), so this only has to ease the number in — the `300ms` delay in the
+   animation-delay-bearing utility (animate-[delayedFadeIn_150ms_ease-out_300ms_both]) means the
+   common sub-100ms response never shows any placeholder at all. `tw-animate-css` is a transitive
+   dependency only (not @imported here), so Tailwind's `animate-in`/`fade-in-*` utilities don't
+   compile — this keyframe is the project's own equivalent. */
+@keyframes delayedFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 /* Review references: hash-link flash for citation jumps */
 @keyframes referenceBlink {
     0%,

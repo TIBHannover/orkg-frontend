@@ -20,9 +20,10 @@ type LabelProps = {
     mutate: () => void;
     isDeletionAllowed: boolean;
     isShared: boolean;
+    isSharedStatusLoading: boolean;
 };
 
-const Label = ({ id, resource, isShared, mutate, isDeletionAllowed }: LabelProps) => {
+const Label = ({ id, resource, isShared, isSharedStatusLoading, mutate, isDeletionAllowed }: LabelProps) => {
     const { isEditMode } = useIsEditMode();
     const { deleteResource } = useDeleteResource({ resourceId: id, redirect: true });
     const { isFeatured, isUnlisted, handleChangeStatus } = useMarkFeaturedUnlisted({
@@ -59,7 +60,13 @@ const Label = ({ id, resource, isShared, mutate, isDeletionAllowed }: LabelProps
                     <div className="flex justify-end">
                         <Tooltip content={preventDeletionTooltipText} disabled={isDeletionAllowed ?? false}>
                             <span>
-                                <Button variant="danger" size="sm" onPress={deleteResource} isDisabled={!isDeletionAllowed}>
+                                <Button
+                                    variant="danger"
+                                    size="sm"
+                                    onPress={deleteResource}
+                                    isPending={isSharedStatusLoading}
+                                    isDisabled={!isDeletionAllowed}
+                                >
                                     <FontAwesomeIcon icon={faTrash} /> Delete resource
                                 </Button>
                             </span>

@@ -1,7 +1,6 @@
-import { faArrowRight, faCalendar, faGaugeSimpleHigh, faSearch, faTags } from '@fortawesome/free-solid-svg-icons';
+import { faCalendar, faGaugeSimpleHigh, faSearch, faTags } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import dayjs from 'dayjs';
-import pluralize from 'pluralize';
 import { FC, ReactNode } from 'react';
 
 import MetadataRow, { MetadataRowItem } from '@/components/Cards/CardShell/MetadataRow';
@@ -129,17 +128,6 @@ const CompactItemMetadata: FC<CompactItemMetadataProps> = ({
                     <FontAwesomeIcon icon={faSearch} size="sm" className="me-1 text-muted" />
                     <span className="sr-only">Extraction method </span>
                     {getExtractionMethodLabel(extractionMethod)}
-                </span>
-            ),
-        });
-    }
-    if (item.shared !== undefined && item.shared > 0) {
-        items.push({
-            key: 'shared',
-            node: (
-                <span className="inline-flex items-center" title={`Referred ${pluralize('time', item.shared, true)}`}>
-                    <FontAwesomeIcon icon={faArrowRight} size="sm" className="me-1 text-muted" />
-                    {pluralize('reference', item.shared, true)}
                 </span>
             ),
         });

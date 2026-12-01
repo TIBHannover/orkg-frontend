@@ -41,6 +41,16 @@ const resources = [
         }
         return HttpResponse.json(classItem);
     }),
+    // Unknown classes 404, matching the real endpoint.
+    http.get(`${classesUrl}/:id/count`, ({ params }) => {
+        const { id } = params as { id: string };
+        const classItem = db.classes.findFirst((q) => q.where({ id }));
+        if (!classItem) {
+            return HttpResponse.json({ status: 404, message: `Class "${id}" not found.` }, { status: 404 });
+        }
+        const count = db.resources.findMany((q) => q.where({ classes: (classes) => classes.split(',').includes(id) })).length;
+        return HttpResponse.json({ count });
+    }),
     http.post(classesUrl, async ({ request }: { request: Request }) => {
         const { label, uri } = await request.json();
         const newClass = await createMSWClass({

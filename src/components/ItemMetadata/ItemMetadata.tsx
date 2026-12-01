@@ -32,6 +32,8 @@ type ItemMetadataProps = {
     item: ProvenanceItem;
     handleUrl?: string;
     updateCallBack?: (observatoryId?: string, organizationId?: string) => void;
+    /** Number of statements referencing this item (replaces the deprecated `shared` property, orkg-frontend#1930) */
+    incomingStatementCount?: number;
     /** Extra chips appended to the metadata row */
     children?: ReactNode;
 };
@@ -55,6 +57,7 @@ const ItemMetadata: FC<ItemMetadataProps> = ({
     handleUrl,
     item,
     updateCallBack,
+    incomingStatementCount,
     children,
 }) => {
     const [extractionMethod, setExtractionMethod] = useState<ExtractionMethod>(item.extractionMethod ?? EXTRACTION_METHODS.UNKNOWN);
@@ -95,12 +98,12 @@ const ItemMetadata: FC<ItemMetadataProps> = ({
                             {dayjs(createdAt).format('DD MMMM YYYY - H:mm')}
                         </Chip>
                     )}
-                    {item.shared !== undefined && item.shared > 0 && (
+                    {incomingStatementCount !== undefined && incomingStatementCount > 0 && (
                         <Chip color="default">
                             <span>
                                 <FontAwesomeIcon icon={faArrowRight} className="text-muted" />
                             </span>
-                            {` Referred ${pluralize('time', item.shared, true)}`}
+                            {` Referred ${pluralize('time', incomingStatementCount, true)}`}
                         </Chip>
                     )}
                     {showDataType && item.datatype !== null && item.datatype !== undefined && (

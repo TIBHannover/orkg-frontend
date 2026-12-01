@@ -10,12 +10,18 @@ import Classes from '@/components/DataBrowser/components/Header/Metadata/Classes
 import Label from '@/components/DataBrowser/components/Header/Metadata/Label';
 import Templates from '@/components/DataBrowser/components/Header/Metadata/Templates';
 import useEntity from '@/components/DataBrowser/hooks/useEntity';
+import useStatementCount from '@/components/hooks/useStatementCount';
 import UriLink from '@/components/UriLink/UriLink';
 
 const Metadata = () => {
     const { entity } = useEntity();
     const [isHighlighted, setIsHighlighted] = useState(false);
     const [hash] = useHash();
+
+    // literal 'resource' so TS narrows entity (ENTITIES.RESOURCE is string).
+    // Ungated: the badge is display-only, and SWR dedupes with useCanEdit.
+    const isResource = entity?._class === 'resource';
+    const { count: incomingStatementCount } = useStatementCount({ objectId: isResource ? entity.id : undefined });
 
     useEffect(() => {
         if (hash === `#${entity?.id}`) {
@@ -43,9 +49,9 @@ const Metadata = () => {
                         <UriLink uri={entity.uri} className="ml-1" />
                     </BadgeTag>
                 )}
-                {entity && 'shared' in entity && entity.shared > 1 && (
+                {incomingStatementCount !== undefined && incomingStatementCount > 1 && (
                     <BadgeTag>
-                        <FontAwesomeIcon icon={faArrowRight} className="mr-1" /> {`Referred: ${pluralize('time', entity.shared, true)}`}
+                        <FontAwesomeIcon icon={faArrowRight} className="mr-1" /> {`Referred: ${pluralize('time', incomingStatementCount, true)}`}
                     </BadgeTag>
                 )}
             </div>

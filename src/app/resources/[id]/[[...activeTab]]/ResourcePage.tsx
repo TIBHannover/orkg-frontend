@@ -14,6 +14,7 @@ import TitleBarButtons from '@/app/resources/[id]/[[...activeTab]]/TitleBarButto
 import EditModeHeader from '@/components/EditModeHeader/EditModeHeader';
 import GraphViewModal from '@/components/GraphView/GraphViewModal';
 import useAuthentication from '@/components/hooks/useAuthentication';
+import useStatementCount from '@/components/hooks/useStatementCount';
 import ItemMetadata from '@/components/ItemMetadata/ItemMetadata';
 import getPreventEditCase, { PreventEditCase } from '@/components/Resource/hooks/preventEditing';
 import PreventModal from '@/components/Resource/PreventModal/PreventModal';
@@ -52,7 +53,8 @@ const ResourcePage: FC<ResourcePageProps> = ({ contentType, id }) => {
 
     const { data: resource, isLoading, error, mutate } = useSWR(id ? [id, resourcesUrl, 'getResource'] : null, ([params]) => getResource(params));
 
-    const isShared = !!(resource && resource?.shared > 0);
+    const { count: incomingStatementCount, isLoading: isIncomingStatementCountLoading } = useStatementCount({ objectId: resource?.id });
+    const isShared = !!(incomingStatementCount && incomingStatementCount > 0);
     const isUserIsCreator = resource?.createdBy === user?.id;
     const isCurationAllowed = !!(
         user &&
@@ -133,7 +135,14 @@ const ResourcePage: FC<ResourcePageProps> = ({ contentType, id }) => {
                     <EditModeHeader isVisible={isEditMode} />
                     <Container>
                         <div className={`box flow-root pt-6 pb-6 pl-6 pr-6 ${isEditMode ? 'rounded-b' : 'rounded'}`}>
-                            <Label id={id} resource={resource} isShared={isShared} mutate={mutate} isDeletionAllowed={isDeletionAllowed} />
+                            <Label
+                                id={id}
+                                resource={resource}
+                                isShared={isShared}
+                                isSharedStatusLoading={isIncomingStatementCountLoading}
+                                mutate={mutate}
+                                isDeletionAllowed={isDeletionAllowed}
+                            />
 
                             <ItemMetadata
                                 item={resource as Thing}
@@ -144,6 +153,7 @@ const ResourcePage: FC<ResourcePageProps> = ({ contentType, id }) => {
                                 showUri
                                 editMode={isEditMode}
                                 updateCallBack={() => mutate()}
+                                incomingStatementCount={incomingStatementCount}
                             >
                                 <SetEntityUriButton
                                     entityId={id}

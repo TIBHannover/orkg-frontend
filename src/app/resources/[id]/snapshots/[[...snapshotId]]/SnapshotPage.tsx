@@ -12,6 +12,7 @@ import InternalServerError from '@/app/error';
 import NotFound from '@/app/not-found';
 import PublishHistoryModal from '@/app/resources/[id]/[[...activeTab]]/PublishHistoryModal/PublishHistoryModal';
 import DataBrowser from '@/components/DataBrowser/DataBrowser';
+import useStatementCount from '@/components/hooks/useStatementCount';
 import ItemMetadata from '@/components/ItemMetadata/ItemMetadata';
 import RequireAuthentication from '@/components/RequireAuthentication/RequireAuthentication';
 import TitleBar from '@/components/TitleBar/TitleBar';
@@ -37,6 +38,8 @@ const SnapshotPage = ({ contentType, id, snapshotId }: { contentType: string; id
     );
 
     const resource = snapshot?.data?.root;
+
+    const { count: incomingStatementCount } = useStatementCount({ objectId: resource?.id });
 
     const snapshotStatements = snapshot
         ? Object.keys(snapshot?.data?.statements ?? [])
@@ -123,6 +126,7 @@ const SnapshotPage = ({ contentType, id, snapshotId }: { contentType: string; id
                                 showCreatedBy
                                 showProvenance
                                 showExtractionMethod
+                                incomingStatementCount={incomingStatementCount}
                             />
                         </div>
                     </Container>
