@@ -1,12 +1,13 @@
-import { faArrowRight, faCheck, faCircleExclamation, faClipboard, faExternalLink, faStar, faTags } from '@fortawesome/free-solid-svg-icons';
+import { faCheck, faCircleExclamation, faClipboard, faExternalLink, faStar, faTags } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Chip } from '@heroui/react';
 import { truncate } from 'lodash';
-import pluralize from 'pluralize';
 import type { GroupBase } from 'react-select';
 import { components, OptionProps } from 'react-select';
 
 import InfoBox from '@/components/Autocomplete/CustomComponents/InfoBox';
+import OptionUsageCount from '@/components/Autocomplete/CustomComponents/OptionUsageCount';
+import { isUsageCountEligible } from '@/components/Autocomplete/hooks/useOptionUsageCount';
 import { OptionType } from '@/components/Autocomplete/types';
 import Tooltip from '@/components/FloatingUI/Tooltip';
 import useCopyWithFeedback from '@/components/hooks/useCopyWithFeedback';
@@ -40,19 +41,18 @@ export const Option = <OptionT extends OptionType, Group extends GroupBase<Optio
                     </div>
                     <div>
                         {truncatedDescription && <div className={`text-sm ${textClassName}`}>{truncatedDescription}</div>}
-                        {!data.external && !!data.shared && data.shared > 0 && (
-                            <span className="text-sm">
-                                <FontAwesomeIcon icon={faArrowRight} className={iconClassName} />{' '}
-                                <i className={textClassName}>{` Referred: ${pluralize('time', data.shared, true)}`}</i>
-                            </span>
-                        )}
-                        {!data.external && data.classes && data.classes?.length > 0 && (
-                            <span className="text-sm">
-                                {' '}
-                                <FontAwesomeIcon icon={faTags} className={iconClassName} /> {' Instance of: '}
-                                <i className={textClassName}>{data.classes.join(', ')}</i>
-                            </span>
-                        )}
+                        {/* min-h-5 reserves one text-sm line box so a usage count arriving later never changes this row's
+                            height — see OptionUsageCount.tsx, which otherwise renders nothing while its count is loading. */}
+                        <div className={isUsageCountEligible(data) ? 'min-h-5' : undefined}>
+                            {!data.external && data.classes && data.classes?.length > 0 && (
+                                <span className="text-sm">
+                                    {' '}
+                                    <FontAwesomeIcon icon={faTags} className={iconClassName} /> {' Instance of: '}
+                                    <i className={textClassName}>{data.classes.join(', ')}</i>
+                                </span>
+                            )}
+                            {isUsageCountEligible(data) && <OptionUsageCount data={data} isFocused={isFocused} isSelected={isSelected} />}
+                        </div>
                     </div>
                 </div>
                 {!data.__isNew__ && !data.hideLink && (
@@ -91,7 +91,11 @@ export const Option = <OptionT extends OptionType, Group extends GroupBase<Optio
                                             copy(data.id);
                                         }}
                                     >
-                                        <FontAwesomeIcon icon={isCopied ? faCheck : faClipboard} className={isCopied ? 'text-success' : 'text-dark'} size="xs" />
+                                        <FontAwesomeIcon
+                                            icon={isCopied ? faCheck : faClipboard}
+                                            className={isCopied ? 'text-success' : 'text-dark'}
+                                            size="xs"
+                                        />
                                     </button>
                                 </div>
                             }

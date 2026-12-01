@@ -15,7 +15,6 @@ export type ProvenanceItem = {
     /** External identity of a class. The backend also returns the string `'null'` here, which counts as unset */
     uri?: string | null;
     certainty?: Certainty;
-    shared?: number;
     extractionMethod?: ExtractionMethod;
     versionId?: string;
     observatoryId?: string;

@@ -83,7 +83,7 @@ const TabsContainer: FC<TabsContainerProps> = ({ id, resource, editMode, content
                     },
 
                     {
-                        label: <TabLabel id={id} label="Incoming statements" tabKey="statements" statsValue={resource?.shared} />,
+                        label: <TabLabel id={id} label="Incoming statements" tabKey="statements" />,
                         key: 'statements',
                         children: <ObjectStatements id={id} contentType={contentType} />,
                     },

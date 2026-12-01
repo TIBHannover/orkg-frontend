@@ -41,7 +41,6 @@ AllItems.args = {
         classes: ['Dataset', 'Comparison'],
         certainty: CERTAINTY.MODERATE,
         extractionMethod: EXTRACTION_METHODS.MANUAL,
-        shared: 12,
     },
     showCreatedAt: true,
     showCreatedBy: true,

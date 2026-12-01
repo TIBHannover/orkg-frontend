@@ -35,14 +35,13 @@ const ClassInstances = ({ title = 'class', classId }: ClassInstancesProps) => {
                     <Link href={`${reverse(ROUTES.RESOURCE, { id: item.id })}?noRedirect`}>{item.id}</Link>
                 </DescriptionTooltip>
             </div>
-            <div className="col-span-6">
+            <div className="col-span-8">
                 <DescriptionTooltip id={item.id} _class={item._class} classes={item.classes}>
                     <Link href={`${reverse(ROUTES.RESOURCE, { id: item.id })}?noRedirect`}>
                         {isFormattedLabelEnabled && item.formattedLabel ? item.formattedLabel : item.label}
                     </Link>
                 </DescriptionTooltip>
             </div>
-            <div className="col-span-2">{item.shared}</div>
         </div>
     );
 
@@ -99,8 +98,7 @@ const ClassInstances = ({ title = 'class', classId }: ClassInstancesProps) => {
                 <div className="border border-separator rounded">
                     <div className="grid grid-cols-12 gap-4 p-3 bg-surface-secondary border-b border-separator text-sm font-medium text-muted">
                         <div className="col-span-4">Resource ID</div>
-                        <div className="col-span-6">Label</div>
-                        <div className="col-span-2">Shared</div>
+                        <div className="col-span-8">Label</div>
                     </div>
                     <ListPaginatedContent<Resource>
                         renderListItem={renderListItem}

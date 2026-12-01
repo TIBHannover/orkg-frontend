@@ -57,7 +57,7 @@ const SectionOntology: FC<SectionOntologyProps> = ({ section }) => {
     const isLoading = isLoadingPublishedContents || isLoadingLiveContents || isValidatingPublishedContents || isValidatingLiveContents;
 
     const entityStatements = useMemo(() => {
-        // snapshot consumers only read id/subject/predicate/object/label/classes/shared, which are
+        // snapshot consumers only read id/subject/predicate/object/label/classes, which are
         // identical in both shapes
         const allStatements = review?.published
             ? ((publishedContents?.flatMap((content) => (content._class === 'statement_list' ? content.statements : [])) ??
@@ -175,13 +175,7 @@ const SectionOntology: FC<SectionOntologyProps> = ({ section }) => {
                                             id={entityStatement.subject?.id}
                                             label={capitalize(entityStatement.subject?.label)}
                                             type={entityStatement.subject?._class === 'resource' ? 'resource' : 'property'}
-                                            isEditable={
-                                                entityStatement.object?._class === 'resource' &&
-                                                entityStatement.subject?._class === 'resource' &&
-                                                entityStatement.subject.shared > 1
-                                                    ? false
-                                                    : isEditMode
-                                            }
+                                            isEditable={isEditMode}
                                             handleReloadData={handleReloadData}
                                         />
                                     ) : (
@@ -200,13 +194,7 @@ const SectionOntology: FC<SectionOntologyProps> = ({ section }) => {
                                         <OntologyItem
                                             id={entityStatement.object?.id}
                                             label={entityStatement.object?.label}
-                                            isEditable={
-                                                entityStatement.object?._class === 'resource' &&
-                                                entityStatement.subject?._class === 'resource' &&
-                                                entityStatement.subject.shared > 1
-                                                    ? false
-                                                    : isEditMode
-                                            }
+                                            isEditable={isEditMode}
                                             type="resource"
                                             handleReloadData={handleReloadData}
                                         />

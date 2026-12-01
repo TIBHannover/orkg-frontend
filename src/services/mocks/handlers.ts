@@ -8,6 +8,7 @@ import predicates from '@/services/mocks/backend/predicates';
 import resources from '@/services/mocks/backend/resources';
 import reviews from '@/services/mocks/backend/reviews';
 import statements from '@/services/mocks/backend/statements';
+import statistics from '@/services/mocks/backend/statistics';
 import tables from '@/services/mocks/backend/tables';
 import templates from '@/services/mocks/backend/templates';
 import things from '@/services/mocks/backend/things';
@@ -27,6 +28,7 @@ export const handlers = [
     ...contentTypes,
     ...predicates,
     ...statements,
+    ...statistics,
     ...templates,
     ...classes,
     ...things,

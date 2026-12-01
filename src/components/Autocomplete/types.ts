@@ -29,7 +29,6 @@ export type OptionType = Node & {
     description?: string | null;
     isRecommended?: boolean;
     isFixed?: boolean;
-    shared?: number;
     classes?: string[];
     tooltipData?: { property: string; value: string | null }[];
     // Statements to import
