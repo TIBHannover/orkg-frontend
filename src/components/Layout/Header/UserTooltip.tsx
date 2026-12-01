@@ -2,7 +2,7 @@
 
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { cn, Label, ListBox, Popover, Separator, toast } from '@heroui/react';
+import { Chip, cn, Label, ListBox, Popover, Separator, toast } from '@heroui/react';
 import Link from 'next/link';
 import { useState } from 'react';
 import useSWR from 'swr';
@@ -18,7 +18,7 @@ import { getUserInformation, userUrl } from '@/services/backend/users';
 import { federatedLogout, visitAccountUrl } from '@/services/keycloak';
 
 const UserTooltip = () => {
-    const { user: _user } = useAuthentication();
+    const { user: _user, isCurationAllowed } = useAuthentication();
 
     const { data: user, isLoading, error } = useSWR(_user ? [null, userUrl, 'getUserInformation'] : null, () => getUserInformation());
 
@@ -104,6 +104,9 @@ const UserTooltip = () => {
                                 <span>
                                     {greeting} {displayName}
                                 </span>
+                                {isCurationAllowed && (
+                                    <Chip>Curator</Chip>
+                                )}
                                 {!hasBackendUser && (
                                     <span className="text-sm text-white/80">
                                         {isNotSyncedYet
