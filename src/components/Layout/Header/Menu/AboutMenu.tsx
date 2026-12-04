@@ -11,13 +11,13 @@ import { HelpArticle } from '@/services/cms/types';
 import { reverseWithSlug } from '@/utilsTyped';
 
 export type Items = {
-    [groupId: string | number]: HelpArticle[];
+    [categoryDocumentId: string]: HelpArticle[];
 };
 
 const AboutMenu = () => {
     const { data: items, isLoading: isLoadingPages } = useSWR('aboutPages', async () => {
         const pages = await getAboutPages();
-        return groupBy(pages?.data, (item) => get(item, 'attributes.category.data.id', 'main')) ?? {};
+        return groupBy(pages?.data, (item) => get(item, 'attributes.category.data.documentId', 'main')) ?? {};
     });
 
     const { data: categories = [], isLoading: isLoadingCategories } = useSWR('aboutPageCategories', async () => {
@@ -40,16 +40,16 @@ const AboutMenu = () => {
         <>
             {categories.map((category) => {
                 if (category.attributes.label === 'main') {
-                    return (items?.main ?? []).map(({ id, attributes: { title } }) => {
-                        const href = reverseWithSlug(ROUTES.ABOUT, { id: id.toString(), slug: title });
+                    return (items?.main ?? []).map(({ documentId, attributes: { title } }) => {
+                        const href = reverseWithSlug(ROUTES.ABOUT, { id: documentId, slug: title });
                         return (
-                            <Dropdown.Item key={id} textValue={title} href={href}>
+                            <Dropdown.Item key={documentId} textValue={title} href={href}>
                                 <Label>{title}</Label>
                             </Dropdown.Item>
                         );
                     });
                 }
-                const subItems = items?.[category.id];
+                const subItems = items?.[category.documentId];
                 if (!subItems) {
                     return null;
                 }
@@ -66,7 +66,7 @@ const AboutMenu = () => {
                 }
                 return (
                     <Dropdown.SubmenuTrigger key={category.attributes.label}>
-                        <Dropdown.Item id={`about-cat-${category.id}`} textValue={category.attributes.label}>
+                        <Dropdown.Item id={`about-cat-${category.documentId}`} textValue={category.attributes.label}>
                             <Label className="flex w-full items-center justify-between gap-2">
                                 <span>{category.attributes.label}</span>
                                 <FontAwesomeIcon className="text-muted size-3 shrink-0" icon={faChevronRight} />
@@ -74,10 +74,10 @@ const AboutMenu = () => {
                         </Dropdown.Item>
                         <Dropdown.Popover>
                             <Dropdown.Menu className="[&_a]:no-underline">
-                                {subItems.map(({ id, attributes: { title } }) => {
-                                    const href = reverseWithSlug(ROUTES.ABOUT, { id: id.toString(), slug: title });
+                                {subItems.map(({ documentId, attributes: { title } }) => {
+                                    const href = reverseWithSlug(ROUTES.ABOUT, { id: documentId, slug: title });
                                     return (
-                                        <Dropdown.Item key={id} textValue={title} href={href}>
+                                        <Dropdown.Item key={documentId} textValue={title} href={href}>
                                             <Label>{title}</Label>
                                         </Dropdown.Item>
                                     );

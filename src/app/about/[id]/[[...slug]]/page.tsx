@@ -8,12 +8,7 @@ import { Container } from '@/components/Ui/Structure/Container';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string; slug?: string[] }> }): Promise<Metadata> {
     const { id } = await params;
-    const numericId = parseInt(id, 10);
-    if (Number.isNaN(numericId)) {
-        return {};
-    }
-
-    const pageData = await loadAboutPage(numericId);
+    const pageData = await loadAboutPage(id);
     if (!pageData) {
         return { title: 'Page not found - ORKG' };
     }

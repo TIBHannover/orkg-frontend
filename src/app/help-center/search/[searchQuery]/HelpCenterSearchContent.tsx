@@ -82,7 +82,7 @@ export default async function HelpCenterSearchContent({ params }: HelpCenterSear
                                 <li key={article.id}>
                                     <Link
                                         href={reverseWithSlug(ROUTES.HELP_CENTER_ARTICLE, {
-                                            id: article.id.toString(),
+                                            id: article.documentId,
                                             slug: article.attributes?.title,
                                         })}
                                         className="hover:underline"

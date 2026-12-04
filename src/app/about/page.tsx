@@ -14,13 +14,13 @@ const About = async () => {
     } catch {
         return notFound();
     }
-    const id = pages?.data?.[0]?.id;
+    const documentId = pages?.data?.[0]?.documentId;
     const title = pages?.data?.[0]?.attributes.title;
 
-    if (!id) {
+    if (!documentId) {
         return <NotFound />;
     }
-    return redirect(reverse(ROUTES.ABOUT, { id, slug: slugify(title ?? '') }));
+    return redirect(reverse(ROUTES.ABOUT, { id: documentId, slug: slugify(title ?? '') }));
 };
 
 export default About;

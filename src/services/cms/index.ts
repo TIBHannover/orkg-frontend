@@ -14,11 +14,20 @@ import {
     FeedbackType,
     HelpArticle,
     HelpCategory,
+    LegacyIdCollection,
     NewsCard,
 } from '@/services/cms/types';
 
 export const url = env('NEXT_PUBLIC_CMS_URL');
-const cmsApi = ky.create({ prefixUrl: url });
+// Strapi 5 returns flattened entries; this header keeps the Strapi 4 shape (fields wrapped in `attributes`) that the types here describe
+const cmsApi = ky.create({ prefixUrl: url, headers: { 'Strapi-Response-Format': 'v4' } });
+
+// an entry keeps its Strapi 4 number only until it is published again
+export const getDocumentIdByNumericId = async (collection: LegacyIdCollection, numericId: string) => {
+    const query = qs.stringify({ filters: { id: { $eq: numericId } } }, { encodeValuesOnly: true });
+    const entries = await cmsApi.get<CmsResponsePaginated<{ documentId: string }>>(collection, { searchParams: query }).json();
+    return entries.data[0]?.documentId ?? null;
+};
 
 export const getPageByUrl = (_url: string) =>
     cmsApi
@@ -27,7 +36,7 @@ export const getPageByUrl = (_url: string) =>
         })
         .json();
 
-export const getAboutPage = (id: number) => {
+export const getAboutPage = (documentId: string) => {
     const query = qs.stringify(
         {
             populate: { category: { fields: ['id'] } },
@@ -37,7 +46,7 @@ export const getAboutPage = (id: number) => {
         },
     );
     return cmsApi
-        .get<CmsResponseSingle<HelpArticle>>(`about-pages/${id}`, {
+        .get<CmsResponseSingle<HelpArticle>>(`about-pages/${documentId}`, {
             searchParams: query,
         })
         .json();
@@ -61,10 +70,11 @@ export const getAboutPageCategories = () => {
         .catch(() => {});
 };
 
-export const getAboutPages = (categoryId = null) => {
+export const getAboutPages = (categoryDocumentId?: string) => {
     const query = qs.stringify(
         {
-            sort: 'order',
+            // pages can share an order value; without the id their sequence is up to the database
+            sort: ['order', 'id'],
             pagination: {
                 pageSize: 100,
             },
@@ -75,12 +85,12 @@ export const getAboutPages = (categoryId = null) => {
                 },
             },
 
-            ...(categoryId
+            ...(categoryDocumentId
                 ? {
                       filters: {
                           category: {
-                              id: {
-                                  $eq: categoryId,
+                              documentId: {
+                                  $eq: categoryDocumentId,
                               },
                           },
                       },
@@ -100,7 +110,7 @@ export const getAboutPages = (categoryId = null) => {
         .catch(() => {});
 };
 
-export const getHelpArticle = (id: string) => {
+export const getHelpArticle = (documentId: string) => {
     const query = qs.stringify(
         { populate: { help_category: { fields: ['id', 'title'] } } },
         {
@@ -108,7 +118,7 @@ export const getHelpArticle = (id: string) => {
         },
     );
     return cmsApi
-        .get<CmsResponseSingle<HelpArticle>>(`help-articles/${id}`, {
+        .get<CmsResponseSingle<HelpArticle>>(`help-articles/${documentId}`, {
             searchParams: query,
         })
         .json();
@@ -135,7 +145,7 @@ export const getHelpCategories = () => {
         .json();
 };
 
-export const getHelpCategory = (id: string) => {
+export const getHelpCategory = (documentId: string) => {
     const query = qs.stringify(
         {
             populate: {
@@ -156,7 +166,7 @@ export const getHelpCategory = (id: string) => {
         },
     );
     return cmsApi
-        .get<CmsResponseSingle<HelpCategory>>(`help-categories/${id}`, {
+        .get<CmsResponseSingle<HelpCategory>>(`help-categories/${documentId}`, {
             searchParams: query,
         })
         .json();
@@ -168,7 +178,7 @@ export const getHomeAlerts = () =>
         .json()
         .catch(() => {});
 
-export const getNewsCards = ({ limit = 10, sort = 'created_at', filters = {} }) => {
+export const getNewsCards = ({ limit = 10, sort = 'createdAt', filters = {} }) => {
     const query = qs.stringify(
         {
             pagination: { pageSize: limit },
