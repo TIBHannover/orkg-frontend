@@ -11,7 +11,6 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Button, Dropdown } from '@heroui/react';
-import dayjs from 'dayjs';
 import { useRouter } from 'next/navigation';
 import { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
 import { usePrevious } from 'react-use';
@@ -53,7 +52,6 @@ const TitleBar: FC<TitleBarProps> = ({ isOpenHistoryModal, setIsOpenHistoryModal
     const isLoadingInline = isLoading || isValidating;
 
     const version = review?.versions?.published.find((_version) => _version.id === review?.id);
-    const publicationDate = version ? dayjs(version.createdAt)?.format('DD MMMM YYYY') : null;
     const versionNumber = review?.versions?.published.length
         ? review.versions.published.length - review.versions.published.findIndex((_version) => _version.id === review?.id)
         : null;
@@ -90,11 +88,9 @@ const TitleBar: FC<TitleBarProps> = ({ isOpenHistoryModal, setIsOpenHistoryModal
         <>
             <TitleBarOriginal
                 titleAddition={
-                    publicationDate && (
-                        <Tooltip content={`Update message: "${version?.changelog}"`}>
-                            <SubTitle className=" mt-1">
-                                Published on <time dateTime={version?.createdAt}>{publicationDate}</time> - Version {versionNumber}
-                            </SubTitle>
+                    version && (
+                        <Tooltip content={`Update message: "${version.changelog}"`}>
+                            <SubTitle className=" mt-1">Version {versionNumber}</SubTitle>
                         </Tooltip>
                     )
                 }

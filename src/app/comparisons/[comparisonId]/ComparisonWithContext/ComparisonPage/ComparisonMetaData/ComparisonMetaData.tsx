@@ -1,12 +1,12 @@
-import { faCalendar, faPen, faUser } from '@fortawesome/free-solid-svg-icons';
+import { faPen, faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Button, Chip } from '@heroui/react';
-import dayjs from 'dayjs';
 import { FC, useState } from 'react';
 
 import EditMetadataModal from '@/app/comparisons/[comparisonId]/ComparisonWithContext/ComparisonPage/ComparisonHeader/EditMetadataModal/EditMetadataModel';
 import ObservatoryBox from '@/app/comparisons/[comparisonId]/ComparisonWithContext/ComparisonPage/ComparisonMetaData/ObservatoryBox/ObservatoryBox';
 import AuthorBadges from '@/components/Badges/AuthorBadges/AuthorBadges';
+import CreationDateBadge from '@/components/Badges/CreationDateBadge/CreationDateBadge';
 import PublishedBadge from '@/components/Badges/PublishedBadge/PublishedBadge';
 import ResearchFieldBadge from '@/components/Badges/ResearchFieldBadge/ResearchFieldBadge';
 import useComparison from '@/components/Comparison/hooks/useComparison';
@@ -48,12 +48,7 @@ const ComparisonMetaData: FC<{ comparisonId: string }> = ({ comparisonId }) => {
                                         )}
                                     </h2>
                                     <div className="mb-2">
-                                        {isPublished && comparison.createdAt && (
-                                            <Chip color="default" className="mr-2 mb-2">
-                                                <FontAwesomeIcon icon={faCalendar} /> {dayjs(comparison.createdAt).format('MMMM')}{' '}
-                                                {dayjs(comparison.createdAt).format('YYYY')}
-                                            </Chip>
-                                        )}
+                                        {isPublished && <CreationDateBadge date={comparison.createdAt} />}
                                         {isPublished && <PublishedBadge />}
                                         {comparison.researchFields?.[0] && <ResearchFieldBadge researchField={comparison.researchFields?.[0]} />}
                                         {comparison.authors?.length > 0 && !isAnonymized && <AuthorBadges authors={comparison.authors} />}

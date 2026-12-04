@@ -1,12 +1,12 @@
-import { faCalendar, faLink } from '@fortawesome/free-solid-svg-icons';
+import { faLink } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Button, Checkbox, Chip, Modal, Popover, Radio, RadioGroup, Separator, Tooltip } from '@heroui/react';
-import dayjs from 'dayjs';
+import { Button, Checkbox, Modal, Popover, Radio, RadioGroup, Separator, Tooltip } from '@heroui/react';
 import Link from 'next/link';
 import { FC, ReactNode, useState } from 'react';
 import useSWR from 'swr';
 
 import AuthorBadges from '@/components/Badges/AuthorBadges/AuthorBadges';
+import CreationDateBadge from '@/components/Badges/CreationDateBadge/CreationDateBadge';
 import ROUTES from '@/constants/routes';
 import THING_TYPES from '@/constants/thingTypes';
 import { reverse } from '@/lib/namedRoute';
@@ -84,10 +84,7 @@ const ViewVisualizationModal: FC<ViewVisualizationModalProps> = ({ isOpen, toggl
                         </div>
                         {visualization.description ?? 'No Description'}
                         <div className="mt-2">
-                            <Chip color="default" className="mr-2 mb-2">
-                                <FontAwesomeIcon icon={faCalendar} className="text-accent" />{' '}
-                                {visualization.createdAt ? dayjs(visualization.createdAt).format('DD MMMM YYYY') : ''}
-                            </Chip>
+                            <CreationDateBadge date={visualization.createdAt} />
                             <AuthorBadges authors={visualization.authors} />
                         </div>
                         <Separator className="my-4" />

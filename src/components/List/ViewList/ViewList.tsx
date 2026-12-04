@@ -4,6 +4,7 @@ import { FC } from 'react';
 
 import MarkdownRenderer from '@/components/ArticleBuilder/MarkdownEditor/MarkdownRenderer';
 import AuthorBadges from '@/components/Badges/AuthorBadges/AuthorBadges';
+import CreationDateBadge from '@/components/Badges/CreationDateBadge/CreationDateBadge';
 import PublishedBadge from '@/components/Badges/PublishedBadge/PublishedBadge';
 import ResearchFieldBadge from '@/components/Badges/ResearchFieldBadge/ResearchFieldBadge';
 import PaperCard from '@/components/Cards/PaperCard/PaperCard';
@@ -92,6 +93,7 @@ const ViewList: FC<ListProps> = ({ setIsOpenHistoryModal }) => {
                                     )}
                                 </div>
                                 <div className="my-4">
+                                    {list.published && <CreationDateBadge date={list.createdAt} />}
                                     {list.published && <PublishedBadge />}
                                     <ResearchFieldBadge researchField={list.researchFields?.[0]} />
                                     <ListEntryAmount />

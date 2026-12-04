@@ -7,6 +7,7 @@ import { FC } from 'react';
 
 import { SectionStyled } from '@/components/ArticleBuilder/styled';
 import AuthorBadges from '@/components/Badges/AuthorBadges/AuthorBadges';
+import CreationDateBadge from '@/components/Badges/CreationDateBadge/CreationDateBadge';
 import PublishedBadge from '@/components/Badges/PublishedBadge/PublishedBadge';
 import ResearchFieldBadge from '@/components/Badges/ResearchFieldBadge/ResearchFieldBadge';
 import Tooltip from '@/components/FloatingUI/Tooltip';
@@ -113,6 +114,7 @@ const ViewReview: FC<ViewReviewProps> = ({ setIsOpenHistoryModal }) => {
                                         </Alert.Description>
                                     </Alert.Content>
                                 </Alert>
+                                {review.published && <CreationDateBadge date={review.createdAt} />}
                                 {review.published && <PublishedBadge />}
                                 <ResearchFieldBadge researchField={review.researchFields?.[0]} />
                                 <AuthorBadges authors={review.authors} />{' '}
