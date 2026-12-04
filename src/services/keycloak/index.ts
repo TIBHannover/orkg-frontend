@@ -1,5 +1,5 @@
 import { env } from '@orkg/runtime-env';
-import jwt, { JwtPayload } from 'jsonwebtoken';
+import { jwtDecode, JwtPayload } from 'jwt-decode';
 import { signOut } from 'next-auth/react';
 
 export const ROLES = {
@@ -23,12 +23,13 @@ export const federatedLogout = async ({ redirectUri }: { redirectUri: string }) 
     }
 };
 
-export const decodeToken = (token: string) => {
-    const decodedToken = jwt.decode(token) as JwtPayload;
-    return decodedToken;
-};
+type RealmAccess = { roles: string[] };
 
-export const hasRealmRole = (role: string, access: { roles: string[] }) => {
+type KeycloakTokenPayload = JwtPayload & { realm_access?: RealmAccess };
+
+export const decodeToken = (token: string) => jwtDecode<KeycloakTokenPayload>(token);
+
+export const hasRealmRole = (role: string, access?: RealmAccess) => {
     return !!access && access.roles?.indexOf?.(role) >= 0;
 };
 

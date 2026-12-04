@@ -1,8 +1,4 @@
 import type { StorybookConfig } from '@storybook/nextjs-vite';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * Gets a list of environment variables that start with `NEXT_PUBLIC_`.
@@ -37,21 +33,6 @@ const config: StorybookConfig = {
     env: (envConfig) => ({
         ...envConfig,
         STORYBOOK_ENVS: getPublicEnv(JSON.stringify(envConfig)),
-    }),
-    /*
-     * `jsonwebtoken` is Node-only (uses util.inherits via jws) and breaks Vite's
-     * browser bundle. Alias it to a tiny browser-safe stub for Storybook only —
-     * the real package is still used in production via Next.js.
-     */
-    viteFinal: async (viteConfig) => ({
-        ...viteConfig,
-        resolve: {
-            ...(viteConfig.resolve ?? {}),
-            alias: {
-                ...(viteConfig.resolve?.alias ?? {}),
-                jsonwebtoken: path.resolve(dirname, './jsonwebtoken-stub.ts'),
-            },
-        },
     }),
 };
 
