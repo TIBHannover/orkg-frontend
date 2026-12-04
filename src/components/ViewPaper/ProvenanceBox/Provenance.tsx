@@ -114,7 +114,7 @@ const Provenance: FC<ProvenanceProps> = ({
                     <div className="mb-1">
                         <b>Added on</b>
                     </div>
-                    {paperResource.createdAt && dayjs(paperResource.createdAt).format('DD MMM YYYY')}
+                    {paperResource.createdAt && dayjs(paperResource.createdAt).format('DD MMM YYYY HH:mm')}
                 </ProvenanceItem>
                 {createdBy && createdBy.id && (
                     <ProvenanceItem>

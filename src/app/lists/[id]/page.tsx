@@ -3,7 +3,6 @@
 import { faCheckCircle, faEllipsisV, faHistory, faPen, faSpinner, faTimes, faUpload } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Button, Dropdown } from '@heroui/react';
-import dayjs from 'dayjs';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -41,7 +40,6 @@ const List = () => {
 
     const isLoadingInline = isLoading || isValidating;
     const version = list?.versions?.published.find((_version) => _version.id === id);
-    const publicationDate = version ? dayjs(version.createdAt).format('DD MMMM YYYY') : null;
     const versionNumber = list?.versions?.published.length
         ? list.versions.published.length - list.versions.published.findIndex((_version) => _version.id === id)
         : null;
@@ -88,11 +86,9 @@ const List = () => {
             {list.researchFields?.[0] && <Breadcrumbs researchFieldId={list.researchFields?.[0]?.id} />}
             <TitleBar
                 titleAddition={
-                    publicationDate && (
-                        <Tooltip content={`Update message: "${version?.changelog}"`}>
-                            <SubTitle className=" mt-1">
-                                Published on <time dateTime={version?.createdAt}>{publicationDate}</time> - Version {versionNumber}
-                            </SubTitle>
+                    version && (
+                        <Tooltip content={`Update message: "${version.changelog}"`}>
+                            <SubTitle className=" mt-1">Version {versionNumber}</SubTitle>
                         </Tooltip>
                     )
                 }
