@@ -28,8 +28,9 @@ export default async function HelpCenterArticleContent({ params }: HelpCenterArt
 
     const title = pageData.attributes?.title ?? '';
     const expectedSlug = slugify(title);
-    if (title && decodeURIComponent(slugParam) !== expectedSlug) {
-        redirect(reverseWithSlug(ROUTES.HELP_CENTER_ARTICLE, { id, slug: title }));
+    const isLegacyNumericId = id !== pageData.documentId;
+    if (isLegacyNumericId || (title && decodeURIComponent(slugParam) !== expectedSlug)) {
+        redirect(reverseWithSlug(ROUTES.HELP_CENTER_ARTICLE, { id: pageData.documentId, slug: title }));
     }
 
     const rawContent = pageData.attributes?.content ?? '';
@@ -55,7 +56,7 @@ export default async function HelpCenterArticleContent({ params }: HelpCenterArt
                         {pageData.attributes?.help_category?.data && (
                             <Breadcrumbs.Item
                                 href={reverse(ROUTES.HELP_CENTER_CATEGORY, {
-                                    id: pageData.attributes.help_category.data?.id,
+                                    id: pageData.attributes.help_category.data?.documentId,
                                 })}
                             >
                                 {pageData.attributes.help_category.data?.attributes?.title}

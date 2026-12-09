@@ -1,10 +1,11 @@
 import { Breadcrumbs } from '@heroui/react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 
 import { loadHelpCategory } from '@/app/help-center/category/[id]/help-category-data';
 import TitleBar from '@/components/TitleBar/TitleBar';
 import ROUTES from '@/constants/routes';
+import { reverse } from '@/lib/namedRoute';
 import { reverseWithSlug } from '@/utilsTyped';
 
 type HelpCenterCategoryContentProps = {
@@ -20,6 +21,11 @@ export default async function HelpCenterCategoryContent({ params }: HelpCenterCa
     const category = await loadHelpCategory(id);
     if (!category) {
         notFound();
+    }
+
+    const isLegacyNumericId = id !== category.documentId;
+    if (isLegacyNumericId) {
+        redirect(reverse(ROUTES.HELP_CENTER_CATEGORY, { id: category.documentId }));
     }
 
     const articles = category.attributes?.help_articles?.data ?? [];
@@ -41,7 +47,7 @@ export default async function HelpCenterCategoryContent({ params }: HelpCenterCa
                             <li key={article.id}>
                                 <Link
                                     href={reverseWithSlug(ROUTES.HELP_CENTER_ARTICLE, {
-                                        id: article.id,
+                                        id: article.documentId,
                                         slug: article.attributes?.title,
                                     })}
                                     className="hover:underline"

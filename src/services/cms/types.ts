@@ -15,9 +15,12 @@ export type CmsResponseSingle<T> = {
     meta: object;
 };
 
+export type LegacyIdCollection = 'about-pages' | 'about-page-categories' | 'help-articles' | 'help-categories';
+
 export type HelpArticleSubData = {
     data: {
         id: string;
+        documentId: string;
         attributes: {
             order: string;
             title: string;
@@ -28,6 +31,7 @@ export type HelpArticleSubData = {
 export type HelpCategorySubData = {
     data: {
         id: number;
+        documentId: string;
         attributes: {
             title: string;
         };
@@ -36,6 +40,7 @@ export type HelpCategorySubData = {
 
 export type HelpArticle = {
     id: number;
+    documentId: string;
     data: HelpArticle[];
     category: {
         label: string;
@@ -52,6 +57,7 @@ export type HelpArticle = {
             attrributes: { id: string; title: string };
             data: {
                 id: null | undefined;
+                documentId?: string;
                 attributes: object;
             };
         };
@@ -75,6 +81,7 @@ export type HelpArticle = {
 
 export type AboutPageCategory = {
     id: number;
+    documentId: string;
     attributes: {
         label: string;
     };
@@ -86,6 +93,7 @@ export type GetHelpArticlesParams = {
 
 export type HelpCategory = {
     id: number;
+    documentId: string;
     attributes: {
         title: string;
         content: string;

@@ -53,7 +53,7 @@ export default async function HelpCenterContent() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
                             {categories.map((category) => {
                                 const articles = category.attributes?.help_articles?.data ?? [];
-                                const categoryHref = reverse(ROUTES.HELP_CENTER_CATEGORY, { id: category.id });
+                                const categoryHref = reverse(ROUTES.HELP_CENTER_CATEGORY, { id: category.documentId });
                                 return (
                                     <section key={category.id} className="flex flex-col">
                                         <h2 className="text-xl font-semibold mb-3">
@@ -66,7 +66,7 @@ export default async function HelpCenterContent() {
                                                 <li key={article.id}>
                                                     <Link
                                                         href={reverseWithSlug(ROUTES.HELP_CENTER_ARTICLE, {
-                                                            id: article.id,
+                                                            id: article.documentId,
                                                             slug: article.attributes.title,
                                                         })}
                                                         className="hover:underline"
