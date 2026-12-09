@@ -79,7 +79,15 @@ const useDiff = () => {
     }, []);
 
     const comparisonToPlainText = useCallback(
-        ({ comparison, comparisonContents }: { comparison: Comparison; comparisonContents: ComparisonContents }) => {
+        ({
+            comparison,
+            comparisonContents,
+            includeAuthors = true,
+        }: {
+            comparison: Comparison;
+            comparisonContents: ComparisonContents;
+            includeAuthors?: boolean;
+        }) => {
             const predicates = uniqBy(flattenPaths(comparisonContents.selectedPaths ?? []), 'id');
             let comparisonText = '';
             comparisonText += `Title: ${comparison.title}\n\n`;
@@ -92,8 +100,10 @@ const useDiff = () => {
                 comparisonText += `Description: ${comparison.description}\n\n`;
             }
 
-            for (const [index, author] of comparison.authors.entries()) {
-                comparisonText += `Author ${index + 1}: ${author.name}\n`;
+            if (includeAuthors) {
+                for (const [index, author] of comparison.authors.entries()) {
+                    comparisonText += `Author ${index + 1}: ${author.name}\n`;
+                }
             }
 
             if (comparison.identifiers?.doi?.[0]) {

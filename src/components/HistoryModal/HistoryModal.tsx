@@ -46,6 +46,7 @@ type HistoryModalProps = {
     versions?: Version[];
     routeDiff?: string;
     showFeaturedButtons?: boolean;
+    showCreators?: boolean;
     isLoading?: boolean;
 };
 
@@ -57,6 +58,7 @@ const HistoryModal: FC<HistoryModalProps> = ({
     versions = [],
     routeDiff,
     showFeaturedButtons = true,
+    showCreators = true,
     isLoading = false,
 }) => {
     const [selectedVersion1, setSelectedVersion1] = useState<VersionOption | null>(null);
@@ -166,9 +168,11 @@ const HistoryModal: FC<HistoryModalProps> = ({
                                             >
                                                 {version.created_at ? dayjs(version.created_at)?.format('DD MMMM YYYY - H:mm') : ''}{' '}
                                                 {id === version.id && <>(This version)</>}
-                                                <span className="ml-2">
-                                                    <UserAvatar userId={version.created_by} />
-                                                </span>
+                                                {showCreators && (
+                                                    <span className="ml-2">
+                                                        <UserAvatar userId={version.created_by} />
+                                                    </span>
+                                                )}
                                             </div>
                                             <div className="text-foreground">
                                                 Version {versions.length - i}
