@@ -4,11 +4,10 @@ import { Button, Card } from '@heroui/react';
 import React, { useState } from 'react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import useSWR from 'swr';
 
 import RelatedPaperModal from '@/app/grid-editor/components/RelatedPapers/RelatedPaperModal';
-import { getSimilarPapers, GetSimilarPapersParams, similarPaperURL } from '@/services/orkgSimpaper';
-import { SimilarPaper } from '@/services/orkgSimpaper/types';
+import useRelatedPapers from '@/app/grid-editor/hooks/useRelatedPapers';
+import { RelatedPaper } from '@/services/orkgAsk/types';
 
 type RelatedPapersCarouselProps = {
     contributionIds: string[];
@@ -17,16 +16,11 @@ type RelatedPapersCarouselProps = {
 
 const RelatedPapersCarousel: React.FC<RelatedPapersCarouselProps> = ({ handleAddContributions, contributionIds }) => {
     const [isOpenRelatedPaperModal, setIsOpenRelatedPaperModal] = useState(false);
-    const [currentSimilarPaper, setCurrentSimilarPaper] = useState<SimilarPaper>();
+    const [currentRelatedPaper, setCurrentRelatedPaper] = useState<RelatedPaper>();
 
-    const params: GetSimilarPapersParams = {
-        contributionIds,
-        mode: 'DYNAMIC',
-    };
+    const { relatedPapers, isLoading } = useRelatedPapers(contributionIds);
 
-    const { data: similarPaperList, isLoading } = useSWR([params, similarPaperURL, 'getSimilarPapers'], ([_params]) => getSimilarPapers(_params));
-
-    if (isLoading || !similarPaperList || similarPaperList.length === 0) {
+    if (isLoading || relatedPapers.length === 0) {
         return null;
     }
 
@@ -36,8 +30,8 @@ const RelatedPapersCarousel: React.FC<RelatedPapersCarouselProps> = ({ handleAdd
                 <h5 className="m-0">Add related papers</h5>
                 <span className="text-sm text-muted">
                     Search supported by{' '}
-                    <a href="https://www.semanticscholar.org/" target="_blank" rel="noreferrer" className="font-medium">
-                        Semantic Scholar
+                    <a href="https://ask.orkg.org/" target="_blank" rel="noreferrer" className="font-medium">
+                        ORKG Ask
                     </a>
                 </span>
             </header>
@@ -54,25 +48,26 @@ const RelatedPapersCarousel: React.FC<RelatedPapersCarouselProps> = ({ handleAdd
                 modules={[Pagination, Navigation]}
                 className="orkgSwiper"
             >
-                {similarPaperList.map((paper) => (
-                    <SwiperSlide className="pb-10 h-auto" key={paper?.title}>
+                {relatedPapers.map((paper) => (
+                    <SwiperSlide className="pb-10 h-auto" key={paper.id}>
                         <Card className="h-full min-h-[180px] flex flex-col gap-2 bg-smart text-white border-0">
                             <Card.Header className="gap-1">
-                                <Card.Title className="text-sm font-semibold leading-snug line-clamp-2 text-white pr-2">{paper?.title}</Card.Title>
+                                <Card.Title className="text-sm font-semibold leading-snug line-clamp-2 text-white pr-2">{paper.title}</Card.Title>
+                                {paper.year && <span className="text-xs text-white/75">{paper.year}</span>}
                             </Card.Header>
-                            {paper?.abstract && (
+                            {paper._abstract && (
                                 <Card.Content className="flex-1">
-                                    <p className="text-xs leading-relaxed line-clamp-3 text-white/85">{paper.abstract}</p>
+                                    <p className="text-xs leading-relaxed line-clamp-3 text-white/85">{paper._abstract}</p>
                                 </Card.Content>
                             )}
                             <Card.Footer className="mt-auto flex items-center justify-between gap-2">
-                                {paper?.abstract ? (
+                                {paper._abstract ? (
                                     <Button
                                         variant="ghost"
                                         size="sm"
                                         className="!bg-transparent !p-0 h-auto min-h-0 text-white/90 hover:text-white no-underline"
                                         onPress={() => {
-                                            setCurrentSimilarPaper(paper);
+                                            setCurrentRelatedPaper(paper);
                                             setIsOpenRelatedPaperModal(true);
                                         }}
                                     >
@@ -85,10 +80,7 @@ const RelatedPapersCarousel: React.FC<RelatedPapersCarouselProps> = ({ handleAdd
                                 <Button
                                     size="sm"
                                     className="!bg-smart-darker text-white hover:!brightness-110"
-                                    onPress={() => {
-                                        setCurrentSimilarPaper(paper);
-                                        handleAddContributions(paper.title);
-                                    }}
+                                    onPress={() => handleAddContributions(paper.title)}
                                 >
                                     <FontAwesomeIcon icon={faPlus} />
                                     Add
@@ -101,7 +93,7 @@ const RelatedPapersCarousel: React.FC<RelatedPapersCarouselProps> = ({ handleAdd
 
             {isOpenRelatedPaperModal && (
                 <RelatedPaperModal
-                    paper={currentSimilarPaper}
+                    paper={currentRelatedPaper}
                     isOpen={isOpenRelatedPaperModal}
                     toggle={() => setIsOpenRelatedPaperModal((v) => !v)}
                 />

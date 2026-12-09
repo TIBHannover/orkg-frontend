@@ -46,7 +46,7 @@ The **environment variables** descriptions:
 | NEXTAUTH_SECRET                     | ✅ Used     | ✅ Used     | Used to encrypt the NextAuth.js JWT                                                                                                             |
 | NEXT_PUBLIC_BACKEND_URL             | ✅ Used     | ✅ Used     | ORKG backend endpoint (use http://localhost:8080/ when running the backend locally)                                                             |
 | NEXT_PUBLIC_SIMILARITY_SERVICE_URL  | ✅ Used     | ✅ Used     | ORKG similarity service endpoint (use http://localhost:5000/ when running the service locally)                                                  |
-| NEXT_PUBLIC_SIMILAR_PAPER_URL       | ✅ Used     | ✅ Used     | ORKG [similar papers](https://gitlab.com/TIBHannover/orkg/orkg-simpaper-api) service endpoint                                                   |
+| NEXT_PUBLIC_ORKG_ASK_API_URL        | ✅ Used     | ✅ Used     | ORKG [Ask](https://ask.orkg.org) API endpoint. Used to recommend related papers in the grid editor                                              |
 | NEXT_PUBLIC_NLP_SERVICE_URL         | ✅ Used     | ✅ Used     | ORKG [NLP service](https://gitlab.com/TIBHannover/orkg/nlp/orkg-nlp-api) endpoint                                                               |
 | NEXT_PUBLIC_SMART_FILTERS_URL       | ✅ Used     | ✅ Used     | ORKG [Smart Filters](https://gitlab.com/TIBHannover/orkg/smart-filters) api endpoint                                                            |
 | NEXT_PUBLIC_GROBID_URL              | ✅ Used     | ✅ Used     | GROBID service endpoint (More details in ORKG annotation repository)                                                                            |

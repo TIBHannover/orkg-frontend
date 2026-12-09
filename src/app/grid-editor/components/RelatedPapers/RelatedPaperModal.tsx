@@ -1,12 +1,12 @@
 import { Modal } from '@heroui/react';
 import React from 'react';
 
-import { SimilarPaper } from '@/services/orkgSimpaper/types';
+import { RelatedPaper } from '@/services/orkgAsk/types';
 
 interface RelatedPaperModalProps {
     isOpen: boolean;
     toggle: () => void;
-    paper: SimilarPaper | undefined;
+    paper: RelatedPaper | undefined;
 }
 
 const RelatedPaperModal: React.FC<RelatedPaperModalProps> = ({ isOpen, toggle, paper }) => (
@@ -19,10 +19,20 @@ const RelatedPaperModal: React.FC<RelatedPaperModalProps> = ({ isOpen, toggle, p
                 </Modal.Header>
                 <Modal.Body>
                     <h5 className="font-semibold mb-3">{paper?.title}</h5>
-                    {paper?.abstract && (
+                    {(paper?.year || paper?.doi) && (
+                        <p className="text-sm text-muted mb-3 flex flex-wrap gap-x-3">
+                            {paper.year && <span>{paper.year}</span>}
+                            {paper.doi && (
+                                <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer">
+                                    https://doi.org/{paper.doi}
+                                </a>
+                            )}
+                        </p>
+                    )}
+                    {paper?._abstract && (
                         <p className="text-sm leading-relaxed text-foreground">
                             <strong className="block mb-1 text-muted">Abstract</strong>
-                            {paper.abstract}
+                            {paper._abstract}
                         </p>
                     )}
                 </Modal.Body>
