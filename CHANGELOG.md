@@ -2,6 +2,14 @@ All notable changes to the ORKG will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and we adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [v0.194.1](https://gitlab.com/TIBHannover/orkg/orkg-frontend/compare/v0.194.0...v0.194.1) - 2026-12-09
+
+### Changes
+
+- fix(cms): add Strapi legacy ID map [`#1815`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1815)
+- chore(deps): update node.js [`#1812`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1812)
+
+---
 ## [v0.194.0](https://gitlab.com/TIBHannover/orkg/orkg-frontend/compare/v0.193.0...v0.194.0) - 2026-12-09
 
 ### Changes
