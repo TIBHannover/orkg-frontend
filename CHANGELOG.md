@@ -2,6 +2,19 @@ All notable changes to the ORKG will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and we adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [v0.194.0](https://gitlab.com/TIBHannover/orkg/orkg-frontend/compare/v0.193.0...v0.194.0) - 2026-12-09
+
+### Changes
+
+- feat(related-papers): integrate ORKG Ask API for related papers recommendations [`#1809`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1809)
+- chore(cms): support Strapi 5 document ids [`#1811`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1811)
+- feat(metadata): display creation dates in Comparison, List, and Review [`#1807`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1807)
+- chore(deps): update node.js [`#1805`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1805)
+- fix(deps): update next.js to v16.5.0 [`#1808`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1808)
+- feat(header): show curator role in user popup [`#1804`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1804)
+- refactor(resources): replace deprecated shared property with statement-count metric [`#1786`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1786)
+
+---
 ## [v0.193.0](https://gitlab.com/TIBHannover/orkg/orkg-frontend/compare/v0.192.2...v0.193.0) - 2026-11-19
 
 ### Changes
