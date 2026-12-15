@@ -13,7 +13,7 @@ type HistoryModalProps = {
 };
 
 const HistoryModal: FC<HistoryModalProps> = ({ comparedComparisonId, toggle, showDialog = true, comparisonId }) => {
-    const { comparison } = useComparison(comparisonId);
+    const { comparison, isAnonymized } = useComparison(comparisonId);
 
     if (!comparison) {
         return null;
@@ -36,6 +36,7 @@ const HistoryModal: FC<HistoryModalProps> = ({ comparedComparisonId, toggle, sho
             title="Comparison history"
             versions={versions}
             routeDiff={ROUTES.COMPARISON_DIFF}
+            showCreators={!isAnonymized}
         />
     );
 };

@@ -27,6 +27,10 @@ export const flattenPaths = (items: ComparisonSelectedPathFlattened[], parentPat
     return result;
 };
 
+export const isDoubleBlindUntilConferenceStart = (conferenceSeries?: ConferenceSeries) =>
+    conferenceSeries?.metadata.review_process === CONFERENCE_REVIEW_MISC.DOUBLE_BLIND &&
+    dayjs().format('YYYY-MM-DD') < conferenceSeries?.metadata?.start_date;
+
 const useComparison = (comparisonId?: string, isEmbeddedProp?: boolean) => {
     const { id: contextId, isEmbedded: contextIsEmbedded } = useComparisonState();
     const isEmbedded = isEmbeddedProp ?? contextIsEmbedded;
@@ -120,11 +124,7 @@ const useComparison = (comparisonId?: string, isEmbeddedProp?: boolean) => {
         ([params]) => getObservatoryById(params),
     );
 
-    const isConferenceDoubleBlind =
-        conferenceSeries?.metadata.review_process === CONFERENCE_REVIEW_MISC.DOUBLE_BLIND &&
-        dayjs().format('YYYY-MM-DD') < conferenceSeries?.metadata?.start_date;
-
-    const isAnonymized = isConferenceDoubleBlind || comparison?.isAnonymized;
+    const isAnonymized = isDoubleBlindUntilConferenceStart(conferenceSeries) || comparison?.isAnonymized;
 
     const selectedPathsFlattened = useMemo(() => (comparisonContents ? flattenPaths(comparisonContents.selectedPaths) : []), [comparisonContents]);
 
