@@ -14,6 +14,7 @@ import ListPaginatedContent from '@/components/PaginatedContent/ListPaginatedCon
 import TemplateTooltip from '@/components/TemplateTooltip/TemplateTooltip';
 import { CLASSES, ENTITIES } from '@/constants/graphSettings';
 import ROUTES from '@/constants/routes';
+import getContentTypeEditRestriction from '@/helpers/contentTypeEditing';
 import { reverse } from '@/lib/namedRoute';
 import { updateResource } from '@/services/backend/resources';
 import { Thing } from '@/services/backend/things';
@@ -145,6 +146,7 @@ const SelectEntities: FC<AddEntityProps> = ({ showDialog, toggle, allowCreate = 
                     await Promise.all(
                         newEntities
                             .filter((newEntity) => newEntity && 'classes' in newEntity)
+                            .filter((newEntity) => !getContentTypeEditRestriction(newEntity))
                             .map((newEntity) => updateResource(newEntity.id, { classes: uniq([...newEntity.classes, ...classesNeedToApply]) })),
                     );
                 }

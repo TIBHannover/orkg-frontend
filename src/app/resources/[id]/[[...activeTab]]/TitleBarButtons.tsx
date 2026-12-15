@@ -12,7 +12,7 @@ import useIsEditMode from '@/components/Utils/hooks/useIsEditMode';
 import ROUTES from '@/constants/routes';
 import { reverse } from '@/lib/namedRoute';
 import { Resource } from '@/services/backend/types';
-import { getDedicatedLink, reverseWithSlug } from '@/utilsTyped';
+import { getDedicatedPage } from '@/utilsTyped';
 
 type TitleBarButtonsProps = {
     resource: Resource;
@@ -33,7 +33,7 @@ const TitleBarButtons = ({
     setIsOpenGraphViewModal,
 }: TitleBarButtonsProps) => {
     const { isEditMode, toggleIsEditMode } = useIsEditMode();
-    const dedicatedLink = getDedicatedLink(resource?.classes);
+    const dedicatedPage = getDedicatedPage(resource);
     return (
         <>
             {isEditMode ? (
@@ -55,17 +55,9 @@ const TitleBarButtons = ({
                     {additionalContentTypes.find((c) => c.id === contentType)?.label || 'resource'}
                 </RequireAuthentication>
             )}
-            {dedicatedLink && contentType === 'Resource' && (
-                <Link
-                    data-slot="button"
-                    className={`${buttonVariants({ size: 'sm' })} button--orkg-secondary`}
-                    href={reverseWithSlug(dedicatedLink.route, {
-                        ...(dedicatedLink.getParams
-                            ? dedicatedLink.getParams(resource)
-                            : { [dedicatedLink.routeParams!]: resource.id, slug: dedicatedLink.hasSlug ? resource.label : undefined }),
-                    })}
-                >
-                    <FontAwesomeIcon icon={faExternalLinkAlt} className="mr-1" /> {dedicatedLink.label} view
+            {dedicatedPage && contentType === 'Resource' && (
+                <Link data-slot="button" className={`${buttonVariants({ size: 'sm' })} button--orkg-secondary`} href={dedicatedPage.href}>
+                    <FontAwesomeIcon icon={faExternalLinkAlt} className="mr-1" /> {dedicatedPage.label} view
                 </Link>
             )}
             {!isEditMode && (

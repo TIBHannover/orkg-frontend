@@ -4,6 +4,7 @@ import { Alert, Button, Popover } from '@heroui/react';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 
+import ContentTypeEditRestrictionAlert from '@/components/ContentType/ContentTypeEditRestrictionAlert/ContentTypeEditRestrictionAlert';
 import Breadcrumbs from '@/components/DataBrowser/components/Header/Breadcrumbs/Breadcrumbs';
 import Metadata from '@/components/DataBrowser/components/Header/Metadata/Metadata';
 import Preferences from '@/components/DataBrowser/components/Header/Preferences/Preferences';
@@ -19,7 +20,7 @@ const Header = () => {
     const { config } = useDataBrowserState();
     const { error } = useEntity();
     const { isEditMode, snapshotCreatedAt } = config;
-    const { canEdit } = useCanEdit();
+    const { canEdit, editRestriction } = useCanEdit();
 
     const [preferencesPopover, setPreferencesPopover] = useState(false);
 
@@ -68,8 +69,8 @@ const Header = () => {
                     </Button>
                 </div>
             </div>
-            {!canEdit && isEditMode && (
-                <Alert status="accent" className="mb-0 p-2 rounded-none border-t border-border">
+            {!canEdit && !editRestriction && isEditMode && (
+                <Alert status="accent" className="mb-0 p-2 rounded-none">
                     <Alert.Indicator />
                     <Alert.Content>
                         <Alert.Title>A shared resource cannot be edited directly</Alert.Title>
@@ -87,6 +88,7 @@ const Header = () => {
                     </Alert.Content>
                 </Alert>
             )}
+            {editRestriction && isEditMode && <ContentTypeEditRestrictionAlert restriction={editRestriction} className="mb-0 p-2 rounded-none" />}
             <Metadata />
         </div>
     );

@@ -34,6 +34,7 @@ export const CERTAINTY: { [key: string]: Certainty } = {
     HIGH: 'HIGH',
 };
 
+// Owned by a content-type endpoint, not PUT /api/resources. Keep in sync with orkg-backend!1191.
 export const CONTENT_TYPES_WITH_SPECIAL_SCHEMA: string[] = [
     CLASSES.PAPER,
     CLASSES.PAPER_VERSION,
@@ -45,8 +46,23 @@ export const CONTENT_TYPES_WITH_SPECIAL_SCHEMA: string[] = [
     CLASSES.LITERATURE_LIST_PUBLISHED,
     CLASSES.NODE_SHAPE,
     CLASSES.ROSETTA_NODE_SHAPE,
+    CLASSES.ROSETTA_STONE_STATEMENT,
+    CLASSES.PROPERTY_SHAPE,
+    CLASSES.SECTION,
+    CLASSES.COMPARISON_SECTION,
+    CLASSES.COMPARISON_RELATED_FIGURE,
+    CLASSES.COMPARISON_RELATED_RESOURCE,
+    CLASSES.LIST_SECTION,
+    CLASSES.TEXT_SECTION,
+    CLASSES.VISUALIZATION_SECTION,
+    CLASSES.RESOURCE_SECTION,
+    CLASSES.PROPERTY_SECTION,
+    CLASSES.ONTOLOGY_SECTION,
     CLASSES.RESEARCH_FIELD,
 ];
+
+// ResearchField stays editable: its taxonomy is curated through the generic endpoints, not a content-type one.
+export const RESOURCE_UPDATE_RESTRICTED_CLASSES: string[] = CONTENT_TYPES_WITH_SPECIAL_SCHEMA.filter((c) => c !== CLASSES.RESEARCH_FIELD);
 
 export const CREATE_NEW_RESOURCE_CONTENT_TYPES: { [key: string]: string } = {
     [CLASSES.PAPER]: ROUTES.CREATE_PAPER,

@@ -6,7 +6,7 @@ import ROUTES from '@/constants/routes';
 import { canonicalTabPath } from '@/lib/namedRoute';
 import { getResource } from '@/services/backend/resources';
 import type { Resource } from '@/services/backend/types';
-import { getDedicatedLink, reverseWithSlug } from '@/utilsTyped';
+import { getDedicatedPage } from '@/utilsTyped';
 
 type Props = {
     params: Promise<{ id: string; activeTab?: string[] }>;
@@ -25,16 +25,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     } catch (error) {
         return notFound();
     }
-    const link = getDedicatedLink(resource.classes);
-    if (noRedirect === undefined && link) {
-        return redirect(
-            reverseWithSlug(link.route, {
-                ...(link.getParams
-                    ? link.getParams(resource)
-                    : { [link.routeParams!]: resource.id, slug: link.hasSlug ? resource.label : undefined }),
-                slug: link.hasSlug ? resource.label : undefined,
-            }),
-        );
+    const dedicatedPage = getDedicatedPage(resource);
+    if (noRedirect === undefined && dedicatedPage) {
+        return redirect(dedicatedPage.href);
     }
     return {
         title: resource.label || 'Resource',
