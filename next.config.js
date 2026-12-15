@@ -121,6 +121,13 @@ const nextConfig = {
     async redirects() {
         return [
             {
+                // serve TIB's security.txt so contact details and the expiry date stay up to date without maintenance
+                // permanent: false, so it isn't cached in case ORKG gets its own security.txt later
+                source: '/.well-known/security.txt',
+                destination: 'https://tib.eu/.well-known/security.txt',
+                permanent: false,
+            },
+            {
                 source: '/contribution-editor',
                 destination: '/grid-editor',
                 permanent: true,
