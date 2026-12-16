@@ -2,6 +2,19 @@ All notable changes to the ORKG will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and we adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [v0.195.0](https://gitlab.com/TIBHannover/orkg/orkg-frontend/compare/v0.194.1...v0.195.0) - 2026-12-16
+
+### Changes
+
+- chore(deps): update dependency @types/react to v19.3.4 [`#1806`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1806)
+- fix(deps): update next.js to v16.5.2 [`#1813`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1813)
+- feat: add redirect for security.txt [`#1817`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1817)
+- feat(resource): prevent editing content-type resources outside their own endpoints [`#1799`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1799)
+- refactor(auth): replace jsonwebtoken with jwt-decode [`#1810`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1810)
+- feat(comparison): hide creators in history modal and version diff when anonymized [`#1814`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1814)
+- chore(deps): update node.js to v24.24.0 [`#1816`](https://gitlab.com/TIBHannover/orkg/orkg-frontend/merge_requests/1816)
+
+---
 ## [v0.194.1](https://gitlab.com/TIBHannover/orkg/orkg-frontend/compare/v0.194.0...v0.194.1) - 2026-12-09
 
 ### Changes
