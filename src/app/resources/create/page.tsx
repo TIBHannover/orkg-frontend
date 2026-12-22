@@ -88,9 +88,13 @@ const CreateResourcePage = () => {
             const doi = values.label;
             try {
                 const responseJson = await Cite.async(doi);
-                setValue('label', responseJson.data[0].title);
+                const [{ title }] = responseJson.data;
+                if (!title) {
+                    throw new Error('No title found for this DOI');
+                }
+                setValue('label', title);
                 const newResourceId = await createResource({
-                    label: responseJson.data[0].title,
+                    label: title,
                     classes: classesData ? classesData.map((c) => c.id) : [],
                     uri: values.uri || undefined,
                 });

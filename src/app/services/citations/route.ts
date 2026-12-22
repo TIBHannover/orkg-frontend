@@ -17,21 +17,20 @@ export async function GET(request: NextRequest) {
 
     // Parse all references to get their IDs
     const parsedCitation = await Cite.async(references);
-    const allReferenceIds = parsedCitation.data?.map((reference: { id: string }) => reference.id) || [];
+    const allReferenceIds = parsedCitation.data.map((reference) => String(reference.id));
 
     // Filter to only include references that are in usedReferences
-    const filteredReferenceIds = allReferenceIds.filter((_id: string) => usedReferences?.includes(_id));
+    const filteredReferenceIds = allReferenceIds.filter((_id) => usedReferences.includes(_id));
 
     // Get only the references that match the used IDs
-    const filteredReferences = parsedCitation.data?.filter((reference: { id: string }) => filteredReferenceIds.includes(reference.id)) || [];
+    const filteredReferences = parsedCitation.data.filter((reference) => filteredReferenceIds.includes(String(reference.id)));
 
     // Create a new Cite instance with only the filtered references
     const filteredCitation = new Cite(filteredReferences);
     const bibliography = filteredCitation.format('bibliography', {
         format: 'html',
-        template: 'apa',
+        style: 'apa',
         lang: 'en-US',
-        // @ts-expect-error citation-js is not typed
         prepend: (data) => `<li id="reference${data.id}">`,
         append: () => '</li>',
     });

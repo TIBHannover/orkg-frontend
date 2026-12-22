@@ -22,7 +22,7 @@ const References = () => {
             .join('');
 
         const usedReferencesCite = await Cite.async(bibtex);
-        const usedReferencesIds = usedReferencesCite.data?.map((reference: { id: string }) => reference?.id);
+        const usedReferencesIds = usedReferencesCite.data.map((reference) => reference.id).join(',');
         if (!bibtex) {
             return null;
         }

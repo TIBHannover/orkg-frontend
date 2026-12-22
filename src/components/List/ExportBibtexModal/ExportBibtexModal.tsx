@@ -11,13 +11,6 @@ import useList from '@/components/List/hooks/useList';
 import { MAX_LENGTH_INPUT } from '@/constants/misc';
 import { Paper } from '@/services/backend/types';
 
-const bibtexOptions = {
-    output: {
-        type: 'string',
-        style: 'bibtex',
-    },
-};
-
 type ExportBibtexModalProps = {
     toggle: () => void;
 };
@@ -51,7 +44,7 @@ const ExportBibtexModal: FC<ExportBibtexModalProps> = ({ toggle }) => {
                     : [];
             Promise.all(bibtexPromises)
                 .then((citations) => {
-                    const result = citations.map((citation) => citation.options(bibtexOptions).get()).join('\n');
+                    const result = citations.map((citation) => citation.format('bibtex')).join('\n');
                     setBibtex(result);
                     setIsLoading(false);
                 })
@@ -88,7 +81,8 @@ const ExportBibtexModal: FC<ExportBibtexModalProps> = ({ toggle }) => {
                         />
                         <div className="mt-2 flex justify-end">
                             <Button isDisabled={isLoading} variant="primary" size="sm" onPress={() => copy(bibtex)}>
-                                <FontAwesomeIcon icon={isCopied ? faCheck : faClipboard} className="mr-1" /> {isCopied ? 'Copied!' : 'Copy to clipboard'}
+                                <FontAwesomeIcon icon={isCopied ? faCheck : faClipboard} className="mr-1" />{' '}
+                                {isCopied ? 'Copied!' : 'Copy to clipboard'}
                             </Button>
                         </div>
                     </Modal.Body>

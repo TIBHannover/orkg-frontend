@@ -16,10 +16,10 @@ import { CLASSES, PREDICATES, RESOURCES } from '@/constants/graphSettings';
 import ROUTES from '@/constants/routes';
 import createPaperMergeIfExists from '@/helpers/createPaperMergeIfExists';
 import { reverse } from '@/lib/namedRoute';
-import { Author, CreateContributionData } from '@/services/backend/types';
+import { CreateContributionData, UpdateAuthor } from '@/services/backend/types';
 import { deleteAnnotation, updateAnnotationIsExtractionModalOpen } from '@/slices/pdfAnnotationSlice';
 import { RootStore } from '@/slices/types';
-import { parseCiteResult } from '@/utils';
+import { parseCiteResult } from '@/utilsTyped';
 
 type SaveProps = {
     toggle: () => void;
@@ -39,7 +39,7 @@ const Save: FC<SaveProps> = ({ toggle, isOpen }) => {
 
     const [paperData, setPaperData] = useState<{
         paperTitle: string | null;
-        paperAuthors: Author[];
+        paperAuthors: UpdateAuthor[];
         paperPublicationMonth: number | null;
         paperPublicationYear: number | null;
         doi: string | null;
@@ -157,7 +157,6 @@ const Save: FC<SaveProps> = ({ toggle, isOpen }) => {
                 setDoiIsFetching(false);
                 return null;
             })
-            // @ts-expect-error legacy untyped Cite return
             .then((paper) => {
                 if (paper) {
                     const parseResult = parseCiteResult(paper);
@@ -166,8 +165,8 @@ const Save: FC<SaveProps> = ({ toggle, isOpen }) => {
                     setPaperData({
                         paperTitle,
                         paperAuthors,
-                        paperPublicationMonth: parseInt(paperPublicationMonth, 10) || null,
-                        paperPublicationYear: parseInt(paperPublicationYear, 10) || null,
+                        paperPublicationMonth: parseInt(String(paperPublicationMonth), 10) || null,
+                        paperPublicationYear: parseInt(String(paperPublicationYear), 10) || null,
                         doi: _doi,
                         publishedIn,
                     });

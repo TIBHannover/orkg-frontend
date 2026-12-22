@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Author, PublishedIn } from '@/components/PaperForm/types';
 
 const toStringOrEmpty = (value: unknown): string => (value == null || value === '' ? '' : String(value));
-import { parseCiteResult } from '@/utils';
+import { parseCiteResult } from '@/utilsTyped';
 
 const PLACEHOLDER = `@book{texbook,
     author = {Donald E. Knuth},
@@ -43,7 +43,7 @@ const BibTexModal = ({ toggle, onUpdateData }: BibTexModalProps) => {
             onUpdateData({
                 doi: parseResult.doi,
                 title: parseResult.paperTitle,
-                authors: parseResult.paperAuthors,
+                authors: parseResult.paperAuthors as Author[],
                 publicationMonth: toStringOrEmpty(parseResult.paperPublicationMonth),
                 publicationYear: toStringOrEmpty(parseResult.paperPublicationYear),
                 publishedIn: parseResult.publishedIn ? { label: parseResult.publishedIn } : null,

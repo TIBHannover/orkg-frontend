@@ -16,7 +16,6 @@ import pluralize from 'pluralize';
 import { FC } from 'react';
 import { IHighlight } from 'react-pdf-highlighter';
 import { useDispatch, useSelector } from 'react-redux';
-import tokenizer from 'sbd';
 
 import ActionButton from '@/components/ActionButton/ActionButton';
 import ExtractionModal from '@/components/PdfAnnotation/ExtractionModal';
@@ -27,6 +26,9 @@ import { Annotation, RootStore } from '@/slices/types';
 
 const DEFAULT_HIGHLIGHT_COLOR = '#FFE28F';
 const MAX_SENTENCES_PER_ANNOTATION = 2;
+const sentenceSegmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
+
+const countSentences = (text: string) => Array.from(sentenceSegmenter.segment(text)).filter(({ segment }) => segment.trim()).length;
 
 const updateHash = (highlight: IHighlight) => {
     document.location.hash = `annotation-${highlight.id}`;
@@ -90,8 +92,7 @@ const AnnotationCategory: FC<AnnotationCategoryProps> = ({ annotationClass, hide
                 )}
             </h2>
             {annotationsFiltered.map((annotation, index) => {
-                const sentences = tokenizer.sentences(annotation.content?.text ?? '');
-                const sentenceAmount = sentences.length;
+                const sentenceAmount = countSentences(annotation.content?.text ?? '');
                 const hasTooManySentences = sentenceAmount > MAX_SENTENCES_PER_ANNOTATION;
                 const isTable = annotationClass.iri === SURVEY_TABLES_IRI || annotationClass.iri === CSVW_TABLE_IRI;
                 const icon = isTable ? faTable : faQuoteLeft;

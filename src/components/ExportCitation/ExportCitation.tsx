@@ -21,27 +21,17 @@ type ExportCitationProps = {
 };
 
 const ExportCitation: FC<ExportCitationProps> = ({ isOpen, toggle, id, title, authors, classId }) => {
-    const bibtexOptions = {
-        output: {
-            type: 'string',
-            style: 'bibtex',
-        },
-    };
-
     const link = `${env('NEXT_PUBLIC_URL')}${getResourceLink(classId, id)}`;
-    const latex = new Cite(
-        {
-            type: 'misc',
-            _id: id,
-            title,
-            author: authors.length > 0 ? authors : null,
-            URL: link,
-            accessed: {
-                'date-parts': [[dayjs().year(), dayjs().month() + 1, dayjs().date()]],
-            },
+    const bibtex = new Cite({
+        type: 'misc',
+        id,
+        title,
+        author: authors.length > 0 ? authors : null,
+        URL: link,
+        accessed: {
+            'date-parts': [[dayjs().year(), dayjs().month() + 1, dayjs().date()]],
         },
-        bibtexOptions,
-    );
+    }).format('bibtex');
 
     const { isCopied, copy } = useCopyWithFeedback();
 
@@ -60,9 +50,9 @@ const ExportCitation: FC<ExportCitationProps> = ({ isOpen, toggle, id, title, au
                     </Modal.Header>
                     <Modal.Body>
                         <div className="p-1">
-                            <TextArea fullWidth readOnly value={latex.get()} rows={10} maxLength={MAX_LENGTH_INPUT} className="font-mono text-sm" />
+                            <TextArea fullWidth readOnly value={bibtex} rows={10} maxLength={MAX_LENGTH_INPUT} className="font-mono text-sm" />
                             <div className="mt-3 flex justify-end">
-                                <Button size="sm" variant="primary" onPress={() => copy(latex.get())}>
+                                <Button size="sm" variant="primary" onPress={() => copy(bibtex)}>
                                     <FontAwesomeIcon icon={isCopied ? faCheck : faClipboard} /> {isCopied ? 'Copied!' : 'Copy to clipboard'}
                                 </Button>
                             </div>
