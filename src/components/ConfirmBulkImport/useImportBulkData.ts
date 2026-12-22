@@ -27,7 +27,7 @@ import { createResource, getResources } from '@/services/backend/resources';
 import { getStatements } from '@/services/backend/statements';
 import { getThing } from '@/services/backend/things';
 import { ExtractionMethod } from '@/services/backend/types';
-import { parseCiteResult } from '@/utils';
+import { parseCiteResult } from '@/utilsTyped';
 
 type ImportBulkDataProps = {
     data: string[][];
@@ -76,8 +76,8 @@ const useImportBulkData = ({ data, onFinish }: ImportBulkDataProps) => {
             let title = getFirstValue(rowObject, 'title');
             const _authors = getFirstValue(rowObject, PREDICATES.HAS_AUTHORS, '');
             let authors = _authors.length ? _authors.split(';').map((name: string) => ({ name })) : [];
-            let publicationMonth = getFirstValue(rowObject, PREDICATES.HAS_PUBLICATION_MONTH);
-            let publicationYear = getFirstValue(rowObject, PREDICATES.HAS_PUBLICATION_YEAR);
+            let publicationMonth: string | number = getFirstValue(rowObject, PREDICATES.HAS_PUBLICATION_MONTH);
+            let publicationYear: string | number = getFirstValue(rowObject, PREDICATES.HAS_PUBLICATION_YEAR);
             const doi = getFirstValue(rowObject, PREDICATES.HAS_DOI);
             let url = getFirstValue(rowObject, PREDICATES.URL);
             let researchField = getFirstValue(rowObject, PREDICATES.HAS_RESEARCH_FIELD, RESOURCES.RESEARCH_FIELD_MAIN);

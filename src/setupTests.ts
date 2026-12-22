@@ -85,6 +85,14 @@ vi.mock('next/navigation', () => {
     };
 });
 
+// jsdom has no layout, so offsetParent is always null; ag-grid dereferences it for popups now that jsdom 31 computes `position: static`
+Object.defineProperty(HTMLElement.prototype, 'offsetParent', {
+    configurable: true,
+    get(this: HTMLElement) {
+        return this.parentElement;
+    },
+});
+
 // required due to the usage of react-use and react-slick https://github.com/akiran/ts/issues/742
 window.matchMedia =
     window.matchMedia ||

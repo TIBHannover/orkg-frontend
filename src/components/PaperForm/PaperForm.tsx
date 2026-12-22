@@ -16,7 +16,7 @@ import ResearchFieldInput from '@/components/Input/ResearchFieldInput/ResearchFi
 import useOverwriteValuesModal from '@/components/PaperForm/hooks/useOverwriteValuesModal';
 import { Author, PublishedIn, ResearchField } from '@/components/PaperForm/types';
 import { getAbstractByDoi } from '@/services/semanticScholar';
-import { parseCiteResult } from '@/utils';
+import { parseCiteResult } from '@/utilsTyped';
 
 const FieldHint = ({ text, children }: { text: string; children: ReactNode }) => (
     <span className="inline-flex items-center gap-1.5">
@@ -141,7 +141,7 @@ const PaperForm = ({
             ) {
                 setDoi(parseResult.doi);
                 setTitle(parseResult.paperTitle);
-                setAuthors(parseResult.paperAuthors);
+                setAuthors(parseResult.paperAuthors as Author[]);
                 setPublicationMonth(parseResult.paperPublicationMonth == null ? '' : String(parseResult.paperPublicationMonth));
                 setPublicationYear(parseResult.paperPublicationYear == null ? '' : String(parseResult.paperPublicationYear));
                 setPublishedIn(parseResult.publishedIn ? { label: parseResult.publishedIn } : null);

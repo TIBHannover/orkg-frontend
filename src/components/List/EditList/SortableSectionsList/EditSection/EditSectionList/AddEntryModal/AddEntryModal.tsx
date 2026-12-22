@@ -18,7 +18,7 @@ import { reverse } from '@/lib/namedRoute';
 import { getPaper, getPaperByDoi, getPaperByTitle } from '@/services/backend/papers';
 import { Author, LiteratureListSectionList, Paper, Resource, UpdateAuthor } from '@/services/backend/types';
 import { SemanticScholarResult } from '@/services/semanticScholar';
-import { parseCiteResult } from '@/utils';
+import { parseCiteResult } from '@/utilsTyped';
 
 type AddEntryModalProps = {
     section: LiteratureListSectionList;

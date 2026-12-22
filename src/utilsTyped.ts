@@ -1,8 +1,13 @@
+import type { CSL, CSLName } from '@citation-js/core';
+import { unescape } from 'he';
+import { isString } from 'lodash';
 import { MouseEvent } from 'react';
 import slugifyString from 'slugify';
 
 import DEDICATED_PAGE_LINKS from '@/components/Resource/hooks/redirectionSettings';
+import REGEX from '@/constants/regex';
 import { reverse } from '@/lib/namedRoute';
+import type { UpdateAuthor } from '@/services/backend/types';
 
 /**
  * True when a click should be left to the browser / next-link default
@@ -79,4 +84,75 @@ export const asyncLocalStorage = {
                 /* storage unavailable */
             }
         }),
+};
+
+// Crossref returns fields that are not part of the CSL schema
+type CiteEntry = Omit<CSL, 'author'> & {
+    subtitle?: string[];
+    author?: (CSLName & { ORCID?: string })[];
+};
+
+// Crossref titles can contain line breaks and indentation, which the backend rejects in labels
+const normalizeWhitespace = (value?: string) => (value ?? '').replace(/\s+/g, ' ').trim();
+
+// TODO: could be part of a 'parseDoi' hook when the add paper wizard is refactored to support hooks
+export const parseCiteResult = (paper?: { data: CiteEntry[] } | null) => {
+    let paperTitle = '';
+    let paperAuthors: UpdateAuthor[] = [];
+    let paperPublicationMonth: string | number = '';
+    let paperPublicationYear: string | number = '';
+    let doi = '';
+    let publishedIn = '';
+    let url = '';
+
+    try {
+        if (!paper?.data?.[0]) {
+            return { paperTitle, paperAuthors, paperPublicationMonth, paperPublicationYear, doi, publishedIn, url };
+        }
+        const [{ title, subtitle, author, issued, DOI, URL, 'container-title': containerTitle }] = paper.data;
+
+        paperTitle = normalizeWhitespace(title);
+        if (subtitle && subtitle.length > 0) {
+            // include the subtitle
+            paperTitle = unescape(`${paperTitle}: ${normalizeWhitespace(subtitle[0])}`);
+        }
+        if (author) {
+            paperAuthors = author.map((_author) => {
+                let fullname = [_author.given, _author.family].join(' ').trim();
+                if (!fullname) {
+                    fullname = _author.literal ? _author.literal : '';
+                }
+                const orcid = _author.ORCID?.match(REGEX.ORCID)?.[0];
+                return {
+                    name: unescape(fullname),
+                    ...(orcid ? { identifiers: { orcid: [orcid] } } : {}),
+                };
+            });
+        }
+        const [year, month]: (string | number)[] = issued?.['date-parts']?.[0] ?? [];
+
+        if (month) {
+            paperPublicationMonth = month;
+        }
+        if (year) {
+            paperPublicationYear = year;
+        }
+        doi = DOI || '';
+        url = URL || '';
+        if (containerTitle && isString(containerTitle)) {
+            publishedIn = unescape(normalizeWhitespace(containerTitle));
+        }
+    } catch (e) {
+        console.error('Error setting paper data: ', e);
+    }
+
+    return {
+        paperTitle,
+        paperAuthors,
+        paperPublicationMonth,
+        paperPublicationYear,
+        doi,
+        publishedIn,
+        url,
+    };
 };

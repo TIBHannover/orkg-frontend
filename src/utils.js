@@ -1,6 +1,5 @@
 import { env } from '@orkg/runtime-env';
-import { unescape } from 'he';
-import { isNaN, isString } from 'lodash';
+import { isNaN } from 'lodash';
 
 import { CLASSES, ENTITIES, PREDICATES } from '@/constants/graphSettings';
 import ROUTES from '@/constants/routes';
@@ -148,76 +147,6 @@ export const mergeAlternate = (array1, array2) => {
     }
     result.push(...array1.slice(l), ...array2.slice(l));
     return result;
-};
-
-// Crossref titles can contain line breaks and indentation, which the backend rejects in labels
-const normalizeWhitespace = (value) => (value ?? '').replace(/\s+/g, ' ').trim();
-
-// TODO: could be part of a 'parseDoi' hook when the add paper wizard is refactored to support hooks
-export const parseCiteResult = (paper) => {
-    let paperTitle = '';
-    let paperAuthors = [];
-    let paperPublicationMonth = '';
-    let paperPublicationYear = '';
-    let doi = '';
-    let publishedIn = '';
-    let url = '';
-
-    try {
-        if (!paper?.data?.[0]) {
-            return { paperTitle, paperAuthors, paperPublicationMonth, paperPublicationYear, doi, publishedIn, url };
-        }
-        const { title, subtitle, author, issued, DOI, URL, 'container-title': containerTitle } = paper.data[0];
-
-        paperTitle = normalizeWhitespace(title);
-        if (subtitle && subtitle.length > 0) {
-            // include the subtitle
-            paperTitle = unescape(`${paperTitle}: ${normalizeWhitespace(subtitle[0])}`);
-        }
-        if (author) {
-            paperAuthors = author.map((_author) => {
-                let fullname = [_author.given, _author.family].join(' ').trim();
-                if (!fullname) {
-                    fullname = _author.literal ? _author.literal : '';
-                }
-                return {
-                    name: unescape(fullname),
-                    ...(_author.ORCID
-                        ? {
-                              identifiers: {
-                                  orcid: [_author.ORCID?.split('/')?.[1]],
-                              },
-                          }
-                        : {}),
-                };
-            });
-        }
-        const [year, month] = issued['date-parts'][0];
-
-        if (month) {
-            paperPublicationMonth = month;
-        }
-        if (year) {
-            paperPublicationYear = year;
-        }
-        doi = DOI || '';
-        url = URL || '';
-        if (containerTitle && isString(containerTitle)) {
-            publishedIn = unescape(normalizeWhitespace(containerTitle));
-        }
-    } catch (e) {
-        console.log('Error setting paper data: ', e);
-    }
-
-    return {
-        paperTitle,
-        paperAuthors,
-        paperPublicationMonth,
-        paperPublicationYear,
-        doi,
-        publishedIn,
-        url,
-    };
 };
 
 /**
