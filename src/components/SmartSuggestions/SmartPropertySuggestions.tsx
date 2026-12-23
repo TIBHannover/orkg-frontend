@@ -22,10 +22,15 @@ type SuggestedProperty = {
 type SmartPropertySuggestionsProps = {
     properties: string[];
     handleCreate: (property: Predicate) => void;
+    /**
+     * Called with the label of a suggested property that does not exist yet, instead of creating it here.
+     * For callers that store nothing before their own save (the template editor).
+     */
+    onCreateRequest?: (label: string) => void;
     className?: string;
 };
 
-const SmartPropertySuggestions: FC<SmartPropertySuggestionsProps> = ({ properties, handleCreate, className = '' }) => {
+const SmartPropertySuggestions: FC<SmartPropertySuggestionsProps> = ({ properties, handleCreate, onCreateRequest, className = '' }) => {
     const [isOpenSmartTooltip, setIsOpenSmartTooltip] = useState(false);
 
     const {
@@ -47,12 +52,12 @@ const SmartPropertySuggestions: FC<SmartPropertySuggestionsProps> = ({ propertie
     });
 
     const handleProblemClick = async (property: SuggestedProperty) => {
-        let selectedId = property.id;
-        if (!selectedId) {
-            selectedId = await createPredicate(property.label);
+        if (!property.id && onCreateRequest) {
+            onCreateRequest(property.label);
+        } else {
+            handleCreate({ id: property.id ?? (await createPredicate(property.label)), label: property.label } as Predicate);
         }
         sendEvent({ category: 'smart-suggestions', action: 'click-suggestion', name: LLM_TASK_NAMES.RECOMMEND_PROPERTIES });
-        handleCreate({ id: selectedId, label: property.label } as Predicate);
         setIsOpenSmartTooltip(false);
     };
 

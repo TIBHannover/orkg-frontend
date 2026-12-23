@@ -79,7 +79,14 @@ const Autocomplete = <IsMulti extends boolean = false>(props: AutocompleteCompon
         onFailure,
     } = props;
 
-    const { value: incomingValue, onChange, noOptionsMessage, getNewOptionData: originalGetNewOptionData, ...restProps } = props;
+    const {
+        value: incomingValue,
+        onChange,
+        noOptionsMessage,
+        getNewOptionData: originalGetNewOptionData,
+        deferExternalImport = false,
+        ...restProps
+    } = props;
 
     const [defaultValue, setValue] = useState<OptionType[] | OptionType | null>(null);
 
@@ -202,7 +209,7 @@ const Autocomplete = <IsMulti extends boolean = false>(props: AutocompleteCompon
                 getOptionLabel={props.getOptionLabel ?? ((option) => option.label || (option.__isNew__ ? '' : getMissingLabelText(option)))}
                 onChange={async (newValue: OnChangeValue<OptionType, IsMulti>, actionMeta: ActionMeta<OptionType>) => {
                     if (!onChange) return;
-                    if (actionMeta.action === 'select-option') {
+                    if (actionMeta.action === 'select-option' && !deferExternalImport) {
                         if (isMulti && actionMeta.option) {
                             try {
                                 const v = await importExternalSelectedOption(entityType, actionMeta.option);

@@ -15,6 +15,7 @@ import AutomaticContributionWarning from '@/components/ViewPaper/Contributions/A
 import useContributions from '@/components/ViewPaper/Contributions/hooks/useContributions';
 import usePaperSectionStats from '@/components/ViewPaper/Contributions/hooks/usePaperSectionStats';
 import PaperSectionTabLabel from '@/components/ViewPaper/Contributions/PaperSectionTabLabel/PaperSectionTabLabel';
+import ContributionTemplatesBox from '@/components/ViewPaper/ContributionTemplates/ContributionTemplatesBox';
 import useFetchAbstract from '@/components/ViewPaper/hooks/useFetchAbstract';
 import useViewPaper from '@/components/ViewPaper/hooks/useViewPaper';
 import Mentionings from '@/components/ViewPaper/Mentionings/Mentionings';
@@ -232,6 +233,15 @@ const Contributions: FC<ContributionsProps> = ({ enableEdit }) => {
                         <div className="flex w-full rounded px-4 py-2 border border-border">
                             <AddToComparison showLabel paper={{ id: resourceId, label: paper?.title, contributions }} />
                         </div>
+                    )}
+
+                    {selectedContributionId && !failedContributionId && (
+                        <ContributionTemplatesBox
+                            contributionId={selectedContributionId}
+                            isEditMode={enableEdit}
+                            paperTitle={paper?.title}
+                            abstract={abstract}
+                        />
                     )}
 
                     {selectedContributionId && contributionId !== 'statements' && contributionId !== 'mentions' && enableEdit && (

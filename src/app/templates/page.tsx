@@ -69,7 +69,7 @@ const Templates = () => {
                 }
                 buttonGroup={
                     <>
-                        <RequireAuthentication component={Button} size="sm" className="button--orkg-secondary" href={reverse(ROUTES.ADD_TEMPLATE)}>
+                        <RequireAuthentication component={Button} size="sm" className="button--orkg-secondary" href={reverse(ROUTES.TEMPLATE_NEW)}>
                             <FontAwesomeIcon icon={faPlus} /> Create template
                         </RequireAuthentication>
                         <Dropdown>

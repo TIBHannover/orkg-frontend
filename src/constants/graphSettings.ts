@@ -200,6 +200,20 @@ export const CLASSES: {
     BYTE: 'Byte',
 };
 
+/**
+ * Classes that are not in `CLASSES` (the backend does not seed them) but whose templates the ORKG
+ * relies on, so they are protected like the system classes: only curators may edit these
+ * templates or give a template one of these classes (see `helpers/systemTemplates.ts`).
+ */
+export const PROTECTED_TEMPLATE_CLASSES: {
+    [key: string]: string;
+} = {
+    // Leaderboard template (R107801), behind the benchmarks pages
+    LEADERBOARD: 'C17002',
+    // Quantity Value template (R166623), behind the unit conversion in comparisons
+    QUANTITY_VALUE: 'C23008',
+};
+
 export const RESOURCES: {
     [key: string]: string;
 } = {

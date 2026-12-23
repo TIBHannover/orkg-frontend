@@ -24,6 +24,8 @@ const templates = [
             R44415: templateR44415,
             R40006: templateR0TemplateR40006,
             StrictTemplateResource: strictTemplate,
+            // answers the re-fetch after a create in the editor
+            R_NEW_TEMPLATE: { ...templateR44415, id: 'R_NEW_TEMPLATE' },
         };
         if (MAPPING[id]) {
             return HttpResponse.json(MAPPING[id]);
@@ -33,6 +35,8 @@ const templates = [
             statusText: 'Not Found',
         });
     }),
+    http.post(templatesUrl, () => new HttpResponse(null, { status: 201, headers: { Location: `${templatesUrl}/R_NEW_TEMPLATE` } })),
+    http.put(`${templatesUrl}/:id`, () => new HttpResponse(null, { status: 204 })),
     http.get(templatesUrl, ({ request }) => {
         const url = new URL(request.url);
         const targetClass = url.searchParams.get('target_class') as string | null;

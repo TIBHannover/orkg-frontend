@@ -2,12 +2,16 @@ import { env } from '@orkg/runtime-env';
 import { jwtDecode, JwtPayload } from 'jwt-decode';
 import { signOut } from 'next-auth/react';
 
+import { clearAllDrafts } from '@/components/Templates/TemplateEditor/helpers/draftStorage';
+
 export const ROLES = {
     ROLE_ADMIN: 'admin',
     ROLE_CURATOR: 'curator',
 };
 
 export const federatedLogout = async ({ redirectUri }: { redirectUri: string }) => {
+    // the parked template drafts are this user's unsaved work: the next user of this browser must not inherit them
+    clearAllDrafts();
     try {
         const response = await fetch(`${env('NEXT_PUBLIC_URL')}/auth/federated-logout?redirect_uri=${redirectUri}`);
         const data = await response.json();

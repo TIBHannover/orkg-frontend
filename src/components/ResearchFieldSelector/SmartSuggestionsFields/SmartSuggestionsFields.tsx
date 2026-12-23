@@ -4,7 +4,6 @@ import { Button, Skeleton, toast, Tooltip } from '@heroui/react';
 import { FC } from 'react';
 import useSWR from 'swr';
 
-import { SuggestionsBox } from '@/components/ViewPaper/SmartSuggestions/styled';
 import { CLASSES } from '@/constants/graphSettings';
 import { getResources } from '@/services/backend/resources';
 import { Node } from '@/services/backend/types';
@@ -42,7 +41,7 @@ const SmartSuggestionsFields: FC<SmartSuggestionsFieldsProps> = ({ handleFieldSe
 
     return (
         (fields.length > 0 || isLoading) && (
-            <SuggestionsBox className="mb-4 rounded px-4">
+            <div className="mb-4 rounded border border-smart/18 bg-[color-mix(in_srgb,var(--color-smart)_5%,var(--surface))] px-2.5 py-3">
                 <h3 className="font-bold text-lg mt-1">
                     <Tooltip delay={0}>
                         <Tooltip.Trigger>
@@ -77,7 +76,7 @@ const SmartSuggestionsFields: FC<SmartSuggestionsFieldsProps> = ({ handleFieldSe
                         <Skeleton className="w-[220px] h-8 rounded-full bg-smart" />
                     </div>
                 )}
-            </SuggestionsBox>
+            </div>
         )
     );
 };

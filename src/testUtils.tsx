@@ -11,11 +11,17 @@ import { ThemeProvider } from 'styled-components';
 import { SWRConfig } from 'swr';
 
 import theme from '@/assets/css/ThemeVariables';
+import { HOME_TOUR_SEEN_KEY, PDF_ANNOTATION_TOUR_SEEN_KEY, TEMPLATE_EDITOR_TOUR_SEEN_KEY } from '@/constants/localStorageKeys';
 import { RootStore } from '@/slices/types';
 import { AppStore, setupStore } from '@/store';
 
 dayjs.extend(relativeTime);
 dayjs.extend(localeData);
+
+// the guided tours never start by themselves in tests; a tour test unsets the key it needs
+const seedToursAsSeen = () => {
+    [HOME_TOUR_SEEN_KEY, PDF_ANNOTATION_TOUR_SEEN_KEY, TEMPLATE_EDITOR_TOUR_SEEN_KEY].forEach((key) => window.localStorage.setItem(key, 'true'));
+};
 
 type WrapperProps = {
     initialState?: Partial<RootStore>;
@@ -52,6 +58,8 @@ interface ExtendedRenderOptions extends Omit<RenderOptions, 'queries'> {
 // redux part based on: https://redux.js.org/recipes/writing-tests#connected-components
 const render = (ui: ReactElement, extendedRenderOptions: ExtendedRenderOptions = {}) => {
     const { initialState, store, nuqsOptions, ...renderOptions } = extendedRenderOptions;
+
+    seedToursAsSeen();
 
     const rendered = rtlRender(ui, {
         wrapper: ({ children }: PropsWithChildren) => Wrapper({ children, store, initialState, nuqsOptions }),

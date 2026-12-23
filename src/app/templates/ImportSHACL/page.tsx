@@ -1,92 +1,55 @@
 'use client';
 
-import { faFile } from '@fortawesome/free-regular-svg-icons';
-import { faQuestionCircle, faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { faQuestionCircle } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Accordion, Alert, Button, toast } from '@heroui/react';
-import { useEffect, useState } from 'react';
-import { useDropzone } from 'react-dropzone';
-import styled from 'styled-components';
+import { Accordion, Alert, Button } from '@heroui/react';
+import { countBy } from 'lodash';
+import Link from 'next/link';
+import pluralize from 'pluralize';
+import { useEffect } from 'react';
 
+import FileDropzone from '@/app/templates/ImportSHACL/FileDropzone/FileDropzone';
+import ShapeReview from '@/app/templates/ImportSHACL/ShapeReview/ShapeReview';
 import TemplateCard from '@/components/Cards/TemplateCard/TemplateCard';
 import Tooltip from '@/components/FloatingUI/Tooltip';
 import StepContainer from '@/components/StepContainer';
-import useImportSHACL, { ParsedTemplate } from '@/components/Templates/ImportSHACL/hooks/useImportSHACL';
-import ViewShapes from '@/components/Templates/ImportSHACL/ViewShapes';
+import { shapeStatus } from '@/components/Templates/Shacl/helpers/resolveShapes';
+import useImportSHACL, { shapesToImport } from '@/components/Templates/Shacl/hooks/useImportSHACL';
+import { collectPendingEntities } from '@/components/Templates/TemplateEditor/helpers/pendingEntities';
+import { getTemplateLabel } from '@/components/Templates/TemplateEditor/helpers/toTemplateDraft';
+import ROUTES from '@/constants/routes';
+import { reverse } from '@/lib/namedRoute';
 import requireAuthentication from '@/requireAuthentication';
-import { Template } from '@/services/backend/types';
 
-const DragRDF = styled.div`
-    margin: 0 auto 0;
-    width: 300px;
-    text-align: center;
-    border: 4px dashed #bbbdc0;
-    padding: 40px 20px;
-    border-radius: 15px;
-    font-weight: 500;
-    color: #a4a0a0;
-    transition:
-        border-color 0.2s,
-        color 0.2s;
-    outline: 0;
+const HELP_URL = 'https://orkg.org/help-center/article/ym4v9ettnkxr5wminiyedzk6/Import_SHACL_shapes_in_ORKG';
 
-    &:not(.loading) {
-        cursor: pointer;
+const LIST = new Intl.ListFormat('en-GB', { type: 'conjunction' });
 
-        &:hover,
-        &:focus,
-        &.active {
-            border-color: #8d8f91;
-            color: #636363;
-        }
-    }
-`;
-
-const FilePlaceholder = styled(FontAwesomeIcon)`
-    margin-bottom: 15px;
-    color: inherit;
-`;
+/** What importing the remaining shapes creates, in a sentence. */
+const describeImport = (templates: number, classes: number, properties: number): string =>
+    `Importing creates ${LIST.format([
+        pluralize('template', templates, true),
+        ...(classes > 0 ? [pluralize('class', classes, true)] : []),
+        ...(properties > 0 ? [pluralize('property', properties, true)] : []),
+    ])}.`;
 
 const ImportSHACL = () => {
-    const [data, setData] = useState<ParsedTemplate[] | null>(null);
-    const [importedTemplates, setImportedTemplates] = useState<Template[]>([]);
-    const [isLoading, setIsLoading] = useState(false);
-    const [isImporting, setIsImporting] = useState(false);
-    const [uploadedFile, setUploadedFile] = useState<File | null>(null);
-    const [expandedKeys, setExpandedKeys] = useState<Set<string | number>>(new Set(['0']));
-    const { parseTemplates, importTemplates } = useImportSHACL();
-
-    const onDrop = async ([file]: File[]) => {
-        setIsLoading(true);
-        const reader = new FileReader();
-        reader.onload = async (e) => {
-            const content = e.target?.result;
-            try {
-                const parsed = await parseTemplates(content as string);
-                setData(parsed);
-                setIsLoading(false);
-            } catch (error) {
-                console.error(error);
-                toast.danger(error instanceof Error ? error.message : 'Unknown error');
-                setIsLoading(false);
-            }
-        };
-        reader.readAsText(file);
-        setUploadedFile(file);
-    };
-
-    const onDropRejected = () => {
-        toast.danger('Error uploading your file, only N-Triples (.n3) files are accepted');
-        setIsLoading(false);
-    };
-
-    const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop, onDropRejected, accept: { 'text/n3': ['.n3'] } });
+    const { data, readError, isReading, isImporting, read, reset, importShapes } = useImportSHACL();
 
     useEffect(() => {
         document.title = 'Import SHACL - ORKG';
-    });
+    }, []);
 
-    const activeImport = data?.some((nodesShape) => !nodesShape.targetClassHasAlreadyTemplate);
+    const shapes = data?.shapes ?? [];
+    const remaining = data ? shapesToImport(data) : [];
+    const imported = shapes.flatMap((shape) => {
+        const result = data?.imported[shape.draft.id];
+        return result ? [{ shape, result }] : [];
+    });
+    const hasFailures = !!data && Object.keys(data.errors).length > 0;
+    const counts = countBy(shapes, shapeStatus);
+    const newEntities = countBy(collectPendingEntities(remaining.map((shape) => shape.draft)), (entity) => entity.pending.kind);
+
     return (
         <>
             <StepContainer
@@ -98,108 +61,92 @@ const ImportSHACL = () => {
                         Import SHACL
                         <Tooltip content="Open help center">
                             <span className="ml-4">
-                                <a
-                                    href="https://orkg.org/help-center/article/ym4v9ettnkxr5wminiyedzk6/Import_SHACL_shapes_in_ORKG"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <FontAwesomeIcon
-                                        icon={faQuestionCircle}
-                                        style={{ fontSize: 22, lineHeight: 1, marginTop: -4 }}
-                                        className="text-secondary p-0"
-                                    />
+                                <a href={HELP_URL} target="_blank" rel="noopener noreferrer" aria-label="Open help center">
+                                    <FontAwesomeIcon icon={faQuestionCircle} className="p-0 text-[22px] leading-none text-secondary" />
                                 </a>
                             </span>
                         </Tooltip>
                     </>
                 }
             >
-                <>
-                    {!isLoading && !data && (
-                        <DragRDF {...getRootProps()} className={isDragActive ? 'active' : undefined}>
-                            <FilePlaceholder icon={faFile} style={{ fontSize: 70 }} /> <br />
-                            Drag 'n' drop a N-Triples file here, or click here to upload one
-                            <input {...getInputProps()} />
-                        </DragRDF>
-                    )}
-                    {isLoading && (
-                        <DragRDF className="loading">
-                            <FilePlaceholder spin icon={faSpinner} style={{ fontSize: 70 }} /> <br />
-                            Parsing your RDF...
-                        </DragRDF>
-                    )}
-                    {!isLoading && data && uploadedFile && (
-                        <div className="flex">
-                            <div className="pt-1 grow">
-                                Filename: <b>{uploadedFile.name}</b>
-                            </div>
-                            <Button
-                                size="sm"
-                                onPress={() => {
-                                    setData(null);
-                                    setUploadedFile(null);
-                                    setImportedTemplates([]);
-                                }}
-                            >
-                                Reset
-                            </Button>
+                {data ? (
+                    <div className="flex items-center gap-2">
+                        <div className="grow">
+                            File: <b>{data.fileName}</b>
                         </div>
-                    )}
-                </>
+                        <Button size="sm" variant="secondary" isDisabled={isImporting} onPress={reset}>
+                            Choose another file
+                        </Button>
+                    </div>
+                ) : (
+                    <div className="flex flex-col gap-4">
+                        {readError && (
+                            <Alert status="danger">
+                                <Alert.Indicator />
+                                <Alert.Content>
+                                    <Alert.Title>The file could not be read</Alert.Title>
+                                    <Alert.Description>{readError}</Alert.Description>
+                                </Alert.Content>
+                            </Alert>
+                        )}
+                        <FileDropzone isReading={isReading} onFile={read} />
+                    </div>
+                )}
             </StepContainer>
-            <StepContainer bottomLine step="2" topLine title="View shapes" active={!!data}>
-                {data && data?.length === 0 && (
+            <StepContainer bottomLine step="2" topLine title="Review shapes" active={!!data}>
+                {shapes.length === 0 ? (
                     <Alert status="accent">
                         <Alert.Indicator />
                         <Alert.Content>
-                            No data to import
-                            <br />
-                            <b>Please upload a valid N-Triples file that contains SHACL shapes</b>
+                            <Alert.Title>The file holds no SHACL node shapes</Alert.Title>
+                            <Alert.Description>A template is made from a node shape with a target class and property shapes.</Alert.Description>
                         </Alert.Content>
                     </Alert>
+                ) : (
+                    <div className="flex flex-col gap-4">
+                        <p className="m-0 text-sm text-muted">
+                            {pluralize('shape', shapes.length, true)}: {counts.new ?? 0} new
+                            {counts.existing ? `, ${counts.existing} skipped (their class already has a template)` : ''}
+                            {counts.invalid ? `, ${counts.invalid} that cannot be imported` : ''}.
+                        </p>
+                        <Accordion allowsMultipleExpanded defaultExpandedKeys={[shapes[0].draft.id]}>
+                            <div className="flex flex-col gap-2">
+                                {shapes.map((shape) => (
+                                    <ShapeReview
+                                        key={shape.draft.id}
+                                        shape={shape}
+                                        imported={data?.imported[shape.draft.id]}
+                                        error={data?.errors[shape.draft.id]}
+                                    />
+                                ))}
+                            </div>
+                        </Accordion>
+                        {remaining.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-3">
+                                <Button variant="primary" isDisabled={isImporting} isPending={isImporting} onPress={importShapes}>
+                                    {isImporting && 'Importing…'}
+                                    {!isImporting && (hasFailures ? 'Try again' : `Import ${pluralize('template', remaining.length, true)}`)}
+                                </Button>
+                                <span className="text-sm text-muted">
+                                    {describeImport(remaining.length, newEntities.class ?? 0, newEntities.predicate ?? 0)}
+                                </span>
+                            </div>
+                        )}
+                    </div>
                 )}
-                {data && data?.length > 0 && (
-                    <Accordion expandedKeys={expandedKeys} onExpandedChange={setExpandedKeys}>
-                        <ViewShapes data={data} />
-                    </Accordion>
-                )}
-
-                <Button
-                    isDisabled={!activeImport || isImporting || importedTemplates?.length > 0}
-                    className="mt-4"
-                    variant="primary"
-                    onPress={async () => {
-                        setIsImporting(true);
-                        try {
-                            const result = await importTemplates(data as ParsedTemplate[]);
-                            setImportedTemplates(result);
-                            setIsImporting(false);
-                        } catch {
-                            toast.danger('Error while importing templates');
-                            setIsImporting(false);
-                        }
-                    }}
-                >
-                    Import
-                </Button>
             </StepContainer>
-            <StepContainer
-                step="3"
-                title="Import templates"
-                topLine
-                active={(data && data?.length > 0 && (isImporting || importedTemplates?.length > 0)) ?? false}
-            >
-                {isImporting && 'Importing...'}
-                {!isImporting && importedTemplates.length > 0 && (
-                    <>
-                        Imported templates:
-                        <ul className="mt-2 flex flex-col bg-surface border border-border rounded overflow-hidden divide-y divide-border list-none p-0 m-0">
-                            {importedTemplates.map((template) => (
-                                <TemplateCard key={template.id} template={template} />
-                            ))}
-                        </ul>
-                    </>
-                )}
+            <StepContainer step="3" title="Imported templates" topLine active={imported.length > 0}>
+                <ul className="m-0 flex list-none flex-col divide-y divide-border overflow-hidden rounded border border-border bg-surface p-0">
+                    {imported.map(({ shape, result }) =>
+                        result.saved ? (
+                            <TemplateCard key={result.id} template={result.saved} />
+                        ) : (
+                            <li key={result.id} className="px-4 py-3">
+                                <Link href={reverse(ROUTES.TEMPLATE, { id: result.id })}>{getTemplateLabel(shape.draft)}</Link>
+                            </li>
+                        ),
+                    )}
+                </ul>
             </StepContainer>
         </>
     );

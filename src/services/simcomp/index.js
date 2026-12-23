@@ -40,8 +40,11 @@ export const getThing = ({ thingType, thingKey }) => {
 /**
  * Create thing
  *
- * @param {String} thingKey Key
- * @param {String} thingType Type (Available values : UNKNOWN, COMPARISON, DIAGRAM, VISUALIZATION, DRAFT_COMPARISON, LIST, REVIEW, QUALITY_REVIEW, PAPER_VERSION, ANY)
+ * @param {Object} params
+ * @param {string} [params.thingKey] Key
+ * @param {string} [params.thingType] Type (Available values : UNKNOWN, COMPARISON, DIAGRAM, VISUALIZATION, DRAFT_COMPARISON, LIST, REVIEW, QUALITY_REVIEW, PAPER_VERSION, ANY)
+ * @param {Object} [params.config]
+ * @param {*} [params.data] The thing itself: any JSON value
  */
 export const createThing = ({ thingType = 'UNKNOWN', thingKey = '', config = {}, data = {} }) =>
     simCompServiceApi

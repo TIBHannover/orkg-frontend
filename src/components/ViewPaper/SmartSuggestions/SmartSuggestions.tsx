@@ -7,8 +7,6 @@ import AbstractAnnotatorModal from '@/components/ViewPaper/AbstractAnnotatorModa
 import AbstractModal from '@/components/ViewPaper/AbstractModal/AbstractModal';
 import Bioassays from '@/components/ViewPaper/BioassaysModal/Bioassays';
 import NERSuggestions from '@/components/ViewPaper/SmartSuggestions/NERSuggestions';
-import { SuggestionsBox } from '@/components/ViewPaper/SmartSuggestions/styled';
-import TemplatesRecommendations from '@/components/ViewPaper/SmartSuggestions/TemplatesRecommendations';
 
 type SmartSuggestionsProps = {
     isLoadingAbstract?: boolean;
@@ -37,7 +35,7 @@ const SmartSuggestions: FC<SmartSuggestionsProps> = ({ isLoadingAbstract, title 
     const showAbstractWarning = !isLoadingAbstract && !abstract;
 
     return (
-        <SuggestionsBox className="rounded">
+        <div className="rounded border border-smart/18 bg-[color-mix(in_srgb,var(--color-smart)_5%,var(--surface))] px-2.5 py-3">
             <div className="text-base font-semibold mb-3 inline-flex items-center gap-1">
                 Suggestions
                 <Tooltip delay={0}>
@@ -86,12 +84,11 @@ const SmartSuggestions: FC<SmartSuggestionsProps> = ({ isLoadingAbstract, title 
                 <Bioassays resourceId={resourceId} />
             </div>
             <NERSuggestions title={title} abstract={abstract} resourceId={resourceId} />
-            <TemplatesRecommendations title={title} abstract={abstract} resourceId={resourceId} />
             {isOpenAbstractModal && <AbstractModal toggle={() => setIsOpenAbstractModal((v) => !v)} />}
             {isOpenAbstractAnnotationModal && (
                 <AbstractAnnotatorModal resourceId={resourceId} toggle={() => setIsOpenAbstractAnnotationModal((v) => !v)} />
             )}
-        </SuggestionsBox>
+        </div>
     );
 };
 

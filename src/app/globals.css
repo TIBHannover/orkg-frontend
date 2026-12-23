@@ -1,3 +1,6 @@
+/* React Flow ships its styles in the `xyflow` layer: above the Tailwind base, below the utilities that override it */
+@layer theme, base, xyflow, components, utilities;
+
 @import 'tailwindcss';
 @import '@heroui/styles';
 @plugin '@tailwindcss/typography';
@@ -36,6 +39,12 @@
 :root {
     --tooltip-delay: 700ms;
     --tooltip-close-delay: 0ms;
+}
+
+/* HeroUI's .tooltip sets break-all, which splits words mid-way. Wrap at word boundaries; unlayered so it wins. */
+.tooltip {
+    word-break: normal;
+    overflow-wrap: anywhere;
 }
 
 /*
@@ -197,6 +206,14 @@
     --db-level-9: oklch(79.5% 0.0015 22.81);
     --db-level-10: oklch(77.5% 0.0015 22.81);
 
+    /*
+     * Diagram canvas (template editor and Diagram tab) — deliberately a step below both the page
+     * (--background) and the white cards (--surface): the graph reads as a surface of its own
+     * instead of dissolving into the page background. `--canvas-dot` is its dotted grid.
+     */
+    --canvas-background: oklch(89.5% 0.013 275.5);
+    --canvas-dot: oklch(76% 0.02 275.5);
+
     /* Home hero graph banner (light) — the original graph-background.svg colors */
     --graph-banner-bg: #5f6474;
     --graph-edge: #6d7184;
@@ -274,6 +291,10 @@
     --db-level-8: oklch(37% 0.003 22.81);
     --db-level-9: oklch(39% 0.003 22.81);
     --db-level-10: oklch(41% 0.003 22.81);
+
+    /* Diagram canvas (dark) — between the page (12%) and the cards (--surface), see the light block */
+    --canvas-background: oklch(16.5% 0.004 272.8);
+    --canvas-dot: oklch(31% 0.009 272.8);
 
     /* Home hero graph banner (dark) */
     --graph-banner-bg: oklch(23% 0.022 272.8);
@@ -572,6 +593,10 @@ Example:
         background-color: var(--background);
     }
 
+    :is(button, [role='button']):not(:disabled, [aria-disabled='true']) {
+        cursor: pointer;
+    }
+
     a {
         color: var(--accent);
         text-decoration: none;
@@ -602,8 +627,9 @@ Example:
 }
 
 @layer components {
+    /* alerts sit on surfaces of the same colour (modals, boxes): give every status a surface and a border of its own */
     .alert {
-        @apply shadow-none rounded text-foreground;
+        @apply shadow-none rounded border border-border text-foreground;
     }
     .alert__description {
         @apply text-inherit;
@@ -611,14 +637,24 @@ Example:
     .alert__title {
         @apply text-inherit!;
     }
+    .alert--default {
+        background: var(--surface-secondary);
+    }
     .alert--accent {
         background: color-mix(in oklab, var(--color-info) 30%, var(--surface));
+        border-color: color-mix(in oklab, var(--color-info) 60%, transparent);
+    }
+    .alert--success {
+        background: color-mix(in oklab, var(--success) 12%, var(--surface));
+        border-color: color-mix(in oklab, var(--success) 40%, transparent);
     }
     .alert--warning {
         background: color-mix(in oklab, var(--warning) 15%, var(--surface));
+        border-color: color-mix(in oklab, var(--warning) 45%, transparent);
     }
     .alert--danger {
         background: color-mix(in oklab, var(--danger) 15%, var(--surface));
+        border-color: color-mix(in oklab, var(--danger) 40%, transparent);
     }
     .card {
         @apply rounded;
@@ -627,7 +663,12 @@ Example:
         border-width: var(--field-border-width);
     }
     .modal__backdrop {
-        z-index: 1031; /* above ORKG header (1030) */
+        /* above ORKG header (1030); HeroUI popovers and tooltips sit at 100000 (inline, React Aria), so a modal opened from
+           inside a popover needs a z-index of its own (the sources dialog of the autocomplete, 100001) */
+        z-index: 1031;
+    }
+    .toast-region {
+        z-index: 100002; /* above every overlay, popovers (100000) and the sources dialog (100001) included: feedback stays visible */
     }
 }
 
@@ -671,21 +712,6 @@ Example:
 }
 .dark .page {
     box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.4);
-}
-
-/* intro.js */
-.introjs-ORKG-tooltip .introjs-bullets ul li a,
-.introjs-ORKG-tooltip .introjs-bullets ul li a.active {
-    background-color: var(--accent);
-}
-.introjs-ORKG-tooltip {
-    max-width: 550px !important;
-}
-
-/* react-contexify */
-.contexify_item:not(.contexify_item-disabled):hover > .contexify_itemContent,
-.contexify_item:not(.contexify_item-disabled):focus > .contexify_itemContent {
-    background-color: var(--accent);
 }
 
 /*
@@ -885,4 +911,42 @@ Example:
 .drawer__content:not([data-entering], [data-exiting]) .drawer__dialog {
     translate: none;
     will-change: auto;
+}
+
+/*
+ * React Flow (template diagram) — map the library's theme variables onto the ORKG tokens so the
+ * canvas, controls and minimap follow the app theme in both color modes.
+ */
+.react-flow {
+    --xy-background-color: var(--canvas-background);
+    --xy-background-pattern-color: var(--canvas-dot);
+    --xy-edge-stroke: var(--color-secondary);
+    --xy-edge-stroke-selected: var(--accent);
+    --xy-edge-stroke-width: 2;
+    --xy-connectionline-stroke: var(--accent);
+    --xy-connectionline-stroke-width: 2;
+    --xy-handle-background-color: var(--accent);
+    --xy-handle-border-color: var(--surface);
+    --xy-controls-button-background-color: var(--surface);
+    --xy-controls-button-background-color-hover: var(--surface-secondary);
+    --xy-controls-button-color: var(--foreground);
+    --xy-controls-button-color-hover: var(--foreground);
+    --xy-controls-button-border-color: var(--border);
+    --xy-controls-box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+    --xy-minimap-background-color: var(--surface);
+    --xy-minimap-mask-background-color: color-mix(in oklch, var(--surface-secondary) 70%, transparent);
+    --xy-minimap-node-background-color: var(--color-secondary);
+    --xy-node-boxshadow-selected: none;
+    --xy-selection-background-color: color-mix(in oklch, var(--accent) 10%, transparent);
+    --xy-selection-border: 1px dashed var(--accent);
+    --xy-attribution-background-color: transparent;
+}
+
+/* the template node draws its own border and shadow */
+.react-flow__node-templateNode {
+    border-radius: 0.5rem;
+}
+
+.react-flow__node-templateNode.selected {
+    box-shadow: none;
 }

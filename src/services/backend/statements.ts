@@ -1,10 +1,9 @@
 import { StatementsApi, StatementsApiFindAllRequest, SubgraphsApi, UpdateStatementRequest } from '@orkg/orkg-client';
 
-import { CLASSES, PREDICATES, RESOURCES } from '@/constants/graphSettings';
+import { PREDICATES, RESOURCES } from '@/constants/graphSettings';
 import { urlNoTrailingSlash } from '@/constants/misc';
 import { configuration, FORMATTED_LABELS_ACCEPT, getCreatedId, transformPaginationParams } from '@/services/backend/backendApi';
-import { getTemplate } from '@/services/backend/templates';
-import { ExtractionMethod, Pagination, PropertyShapeResourceType, Resource, Statement, WithPaginationParams } from '@/services/backend/types';
+import { ExtractionMethod, Pagination, Resource, Statement, WithPaginationParams } from '@/services/backend/types';
 
 export const statementsUrl = `${urlNoTrailingSlash}/statements`;
 
@@ -102,53 +101,4 @@ export const getParentResearchFields = (researchFieldId: string, parents: Resour
         }
         return Promise.resolve(parents);
     });
-};
-
-/**
- * Get Template by Class
- *
- * @param {String} classID class ID
- */
-export const getTemplatesByClass = (classID: string): Promise<string[]> =>
-    getStatements({
-        objectId: classID,
-        predicateId: PREDICATES.SHACL_TARGET_CLASS,
-    })
-        .then((statements) =>
-            (statements as Statement[])
-                .filter((statement: Statement) => statement.subject._class === 'resource' && statement.subject.classes?.includes(CLASSES.NODE_SHAPE))
-                .map((st) => st.subject.id)
-                .filter((c) => c),
-        )
-        .catch(() => []);
-
-/**
- * Load template flow by ID
- *
- * @param {String} id template ID
- * @param {Array} loadedNodes Set of templates {id: String, ...restOfProperties, neighbors}
- * @returns {Promise<object>} Promise resolving to a object containing loaded template flow
- */
-export const loadTemplateFlowByID = (id: string, loadedNodes: Set<any>): Promise<object> => {
-    if (!loadedNodes.has(id)) {
-        loadedNodes.add(id);
-        return getTemplate(id).then((t) => {
-            const promises: Promise<any>[] = t.properties
-                // the generated client escapes the wire field 'class' as '_class'
-                .filter((ps) => ps.type === 'resource' && ps._class !== undefined)
-                .map((ps) =>
-                    getTemplatesByClass((ps as PropertyShapeResourceType)._class?.id ?? '').then((templateIds) => {
-                        if (templateIds.length) {
-                            return loadTemplateFlowByID(templateIds[0], loadedNodes);
-                        }
-                        return Promise.resolve({});
-                    }),
-                );
-            return Promise.all(promises).then((neighborNodes) => ({
-                ...t,
-                neighbors: neighborNodes,
-            }));
-        });
-    }
-    return Promise.resolve({});
 };

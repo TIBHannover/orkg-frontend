@@ -61,4 +61,9 @@ export type AutocompleteProps = {
     onOntologySelectorModalStatusChange?: (v: boolean) => void;
     onEffectiveBaseClassChange?: (effectiveBaseClass: string | undefined) => void;
     fixedOptions?: string[];
+    /**
+     * Hands an option of an external source to `onChange` as it is (`external: true`) instead of importing it
+     * first. For callers that store nothing before their own save and import the option then.
+     */
+    deferExternalImport?: boolean;
 } & OptionsSettings;

@@ -1,6 +1,5 @@
 import '@/app/globals.css';
 import 'fast-text-encoding/text.min';
-import 'intro.js/introjs.css';
 import 'katex/dist/katex.min.css';
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -40,7 +39,7 @@ const RootLayout: FC<Props> = ({ children }) => {
                 <link rel="manifest" href="/manifest.json" />
                 <link rel="shortcut icon" href="/favicon.ico" />
                 <link href="https://mastodon.social/@orkg" rel="me" />
-                {env('NEXT_PUBLIC_IS_TESTING_SERVER') === 'true' && <meta name="robots" content="noindex" />}
+                {env('NEXT_PUBLIC_IS_TESTING_SERVER') === 'true' && <meta name="robots" content="noindex, nofollow" />}
                 <meta property="og:image" content={ogImageUrl} />
                 <link
                     rel="stylesheet"

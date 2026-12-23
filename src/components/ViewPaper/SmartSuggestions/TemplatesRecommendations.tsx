@@ -10,6 +10,7 @@ type TemplatesRecommendationsProps = {
     abstract?: string;
 };
 
+/** The templates the NLP service suggests for the contribution (from the paper's title and abstract) that it does not use yet. */
 const TemplatesRecommendations: FC<TemplatesRecommendationsProps> = ({ title = '', abstract = '', resourceId }) => {
     const { recommendedTemplates, isContributionLevel } = useTemplatesRecommendation({ title, abstract, resourceId });
 
@@ -18,9 +19,9 @@ const TemplatesRecommendations: FC<TemplatesRecommendationsProps> = ({ title = '
     }
 
     return (
-        <div className="mt-4 pt-3 border-t border-border">
-            <div className="text-sm font-semibold mb-2">Templates</div>
-            <div className="flex flex-wrap min-w-0">
+        <div className="flex flex-col gap-1">
+            <div className="text-xs font-medium text-muted">Suggested for this contribution</div>
+            <div className="flex min-w-0 flex-wrap">
                 <AnimatePresence>
                     {recommendedTemplates.map((template, index) => (
                         <motion.div

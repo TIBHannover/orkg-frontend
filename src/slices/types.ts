@@ -1,7 +1,5 @@
 import type { IHighlight, Position } from 'react-pdf-highlighter';
 
-import { OptionType } from '@/components/Autocomplete/types';
-import { ExtractionMethod, PropertyShape } from '@/services/backend/types';
 import type { AppStore } from '@/store';
 
 export type Range = {
@@ -27,34 +25,6 @@ export type ViewPaper = {
     };
     abstract: string;
     nerProperties: Record<string, { id: string; label: string }>;
-};
-
-export type TemplateEditor = {
-    id: string;
-    diagramMode: boolean;
-    isSaving: boolean;
-    isLoading: boolean;
-    failureStatus: number | null;
-    hasFailed: boolean;
-    hasFailedSaving?: boolean;
-    label: string;
-    description: string;
-    targetClass: OptionType | null;
-    relations: {
-        researchFields?: OptionType[];
-        researchProblems?: OptionType[];
-    };
-    isClosed: boolean;
-    hasLabelFormat: boolean;
-    formattedLabel: string;
-    properties: PropertyShape[];
-    templateFlow: unknown;
-    error: unknown;
-    createdBy: string | null;
-    createdAt: string | null;
-    extractionMethod: ExtractionMethod;
-    observatories: string[];
-    organizations: string[];
 };
 
 export type Annotation = IHighlight & {
@@ -85,7 +55,6 @@ export type PdfAnnotation = {
 // TODO: add additional slices here when they are migrated to TypeScript
 export type RootStore = {
     viewPaper: ViewPaper;
-    templateEditor: TemplateEditor;
     pdfAnnotation: PdfAnnotation;
 };
 

@@ -55,7 +55,6 @@ const WriteFeedbackModal: FC<WriteFeedbackModalProps> = ({ toggle }) => {
         try {
             const feedbackResourceId = await createResource({ label: 'feedback', classes: [CLASSES.QUALITY_FEEDBACK] });
             createResourceStatement(comparison.id, PREDICATES.QUALITY_FEEDBACK, feedbackResourceId);
-            // @ts-expect-error awaiting migration simcomp
             createThing({ thingType: THING_TYPES.QUALITY_REVIEW, thingKey: feedbackResourceId, data });
             setIsSubmitted(true);
         } catch (e) {

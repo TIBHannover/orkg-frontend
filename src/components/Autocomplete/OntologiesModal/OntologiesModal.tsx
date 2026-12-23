@@ -2,7 +2,7 @@ import { faArrowRotateLeft } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Button, Label, Modal, toast } from '@heroui/react';
 import { isEqual } from 'lodash';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { MultiValue } from 'react-select';
 import { AsyncPaginate } from 'react-select-async-paginate';
 
@@ -23,7 +23,12 @@ const OntologiesModal = () => {
     const { selectedOntologies, isOntologySelectorIsOpen } = useAutocompleteState();
     const toggle = () => dispatch({ type: 'toggleOntologySelector', payload: null });
 
-    const [value, setValue] = useState<MultiValue<Ontology>>([]);
+    const [value, setValue] = useState<MultiValue<Ontology>>(selectedOntologies);
+    const [prevSelectedOntologies, setPrevSelectedOntologies] = useState(selectedOntologies);
+    if (selectedOntologies !== prevSelectedOntologies) {
+        setPrevSelectedOntologies(selectedOntologies);
+        setValue(selectedOntologies);
+    }
 
     const defaultSelection = DEFAULT_SOURCES.filter(
         (ontology) => ontology.id === AUTOCOMPLETE_SOURCE.ORKG || ontology.id === AUTOCOMPLETE_SOURCE.WIKIDATA,
@@ -43,12 +48,10 @@ const OntologiesModal = () => {
         setValue(defaultSelection);
     };
 
-    useEffect(() => {
-        setValue(selectedOntologies);
-    }, [selectedOntologies]);
-
     return (
-        <Modal.Backdrop isOpen={isOntologySelectorIsOpen} onOpenChange={(open) => !open && toggle()} isDismissable>
+        // opened from pickers that may sit in a HeroUI popover, which React Aria stacks at z-index 100000 (inline): the dialog must
+        // outrank the popover, and with it the picker's menu (portaled into the popover), or it opens behind them
+        <Modal.Backdrop isOpen={isOntologySelectorIsOpen} onOpenChange={(open) => !open && toggle()} isDismissable className="z-[100001]">
             <Modal.Container>
                 <Modal.Dialog>
                     <Modal.Header>

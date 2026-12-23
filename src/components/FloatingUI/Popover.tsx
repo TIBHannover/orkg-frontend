@@ -19,6 +19,7 @@ import {
 } from '@floating-ui/react';
 import { cloneElement, createContext, forwardRef, isValidElement, useContext, useMemo, useRef, useState } from 'react';
 
+import overlayPortalRoot from '@/components/FloatingUI/overlayPortalRoot';
 import { BaseFloatingOptions, FloatingComponentProps, FloatingContentProps, FloatingTriggerProps } from '@/components/FloatingUI/types';
 
 type PopoverOptions = BaseFloatingOptions & {
@@ -157,9 +158,12 @@ export const PopoverContent = forwardRef<HTMLDivElement, FloatingContentProps>(f
 
     if (!floatingContext.open) return null;
 
+    // inside a HeroUI modal or popover the popover lives in that dialog, not in the inert body
+    const root = overlayPortalRoot(context.refs.domReference.current);
+
     return (
         isMounted && (
-            <FloatingPortal>
+            <FloatingPortal root={root}>
                 <FloatingFocusManager context={floatingContext} modal={context.modal}>
                     <div
                         className="popover p-2 w-max max-w-[calc(100vw-10px)] z-[99999] transition-opacity duration-300 data-[status=initial]:opacity-0 data-[status=close]:opacity-0 data-[status=close]:duration-[250ms]"

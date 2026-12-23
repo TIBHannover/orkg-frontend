@@ -5,11 +5,13 @@ import { env } from '@orkg/runtime-env';
 import { detect } from 'detect-browser';
 import { usePathname } from 'next/navigation';
 import { useCookies } from 'next-client-cookies';
+import { match } from 'path-to-regexp';
 import { Suspense, useEffect, useState } from 'react';
 
 import ComparisonPopup from '@/components/ComparisonPopup/ComparisonPopup';
 import Footer from '@/components/Layout/Footer';
 import Header from '@/components/Layout/Header/Header';
+import TestingEnvironmentBanner from '@/components/Layout/TestingEnvironmentBanner/TestingEnvironmentBanner';
 import ROUTES from '@/constants/routes';
 import { isCookieInfoDismissed } from '@/lib/cookieHelpers';
 
@@ -61,7 +63,8 @@ const CookieConsentBanner = ({ onDismiss }: { onDismiss: () => void }) => {
 
 const DefaultLayout = ({ children }: { children: React.ReactNode }) => {
     const pathname = usePathname();
-    const showFooter = pathname !== ROUTES.PDF_ANNOTATION;
+    const isTemplateEditorPage = pathname === ROUTES.TEMPLATE_NEW || !!match(ROUTES.TEMPLATE_EDIT)(pathname);
+    const showFooter = pathname !== ROUTES.PDF_ANNOTATION && !isTemplateEditorPage;
     const cookies = useCookies();
     const cookieDismissed = isCookieInfoDismissed(cookies.get(COOKIE_INFO_DISMISSED));
     const [visible, setVisible] = useState(false);
@@ -78,17 +81,17 @@ const DefaultLayout = ({ children }: { children: React.ReactNode }) => {
         setVisible(!cookieDismissed);
     }, [cookieDismissed]);
 
-    const topBannerClass = 'm-0 shadow';
-    const hasTopBanner = showBrowserWarning || env('NEXT_PUBLIC_IS_TESTING_SERVER') === 'true';
+    const isTestingServer = env('NEXT_PUBLIC_IS_TESTING_SERVER') === 'true';
 
     return (
-        <div className="flex min-h-screen flex-col gap-y-2">
+        <div className={cn('flex flex-col', isTemplateEditorPage ? 'h-dvh' : 'min-h-screen')}>
             <Toast.Provider placement="top end" className="top-[88px]" />
+            {isTestingServer && <TestingEnvironmentBanner />}
             <Header />
-            {hasTopBanner && (
-                <div className="flex flex-col gap-2 w-full max-w-container mx-auto px-3">
-                    {showBrowserWarning && (
-                        <Alert status="danger" role="alert" className={topBannerClass}>
+            <div className={cn('flex flex-col', isTemplateEditorPage ? 'min-h-0 flex-1' : 'flex-[1_0_auto] gap-y-2 pt-2')}>
+                {showBrowserWarning && (
+                    <div className="w-full max-w-container mx-auto px-3">
+                        <Alert status="danger" role="alert" className="m-0 shadow">
                             <Alert.Indicator />
                             <Alert.Content className="text-center">
                                 <Alert.Title>Outdated browser</Alert.Title>
@@ -97,28 +100,24 @@ const DefaultLayout = ({ children }: { children: React.ReactNode }) => {
                                 </Alert.Description>
                             </Alert.Content>
                         </Alert>
-                    )}
-                    {env('NEXT_PUBLIC_IS_TESTING_SERVER') === 'true' && (
-                        <Alert status="warning" role="alert" className={topBannerClass}>
-                            <Alert.Indicator />
-                            <Alert.Content className="text-center">
-                                <Alert.Title>Testing environment</Alert.Title>
-                                <Alert.Description>
-                                    You are using a testing environment. Data you enter in the system can be deleted without any notice.
-                                </Alert.Description>
-                            </Alert.Content>
-                        </Alert>
-                    )}
-                </div>
-            )}
-            <Suspense fallback={<div className="mt-12 mb-2 text-center">Loading...</div>}>
-                <main className={`flex-[1_0_auto] ${hasTopBanner ? '' : 'pt-[30px]'}`}>{children}</main>
-            </Suspense>
-            {showFooter && (
-                <div className="shrink-0">
-                    <Footer />
-                </div>
-            )}
+                    </div>
+                )}
+                <Suspense fallback={<div className="mt-12 mb-2 text-center">Loading...</div>}>
+                    <main
+                        className={cn(
+                            isTemplateEditorPage ? 'min-h-0 flex-1' : 'flex-[1_0_auto]',
+                            !showBrowserWarning && !isTemplateEditorPage && 'pt-[30px]',
+                        )}
+                    >
+                        {children}
+                    </main>
+                </Suspense>
+                {showFooter && (
+                    <div className="shrink-0">
+                        <Footer />
+                    </div>
+                )}
+            </div>
             {visible && <CookieConsentBanner onDismiss={onDismissCookieInfo} />}
             <ComparisonPopup />
         </div>

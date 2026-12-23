@@ -2,12 +2,7 @@ import { http, HttpResponse } from 'msw';
 
 import { statementsUrl } from '@/services/backend/statements';
 import db from '@/services/mocks/db';
-import { createMSWStatement, findEntityById } from '@/services/mocks/helpers';
-
-const findPredicateById = (id: string) => db.predicates.findFirst((q) => q.where({ id }));
-
-const serializeEntity = (entity: ReturnType<typeof findEntityById>) =>
-    entity && 'classes' in entity ? { ...entity, classes: entity.classes.split(',').filter((c) => c !== '') } : entity;
+import { createMSWStatement, formatMSWStatement } from '@/services/mocks/helpers';
 
 const statements = [
     http.get(statementsUrl, ({ request }) => {
@@ -30,12 +25,7 @@ const statements = [
         );
 
         return HttpResponse.json({
-            content: currentStatements.map((s) => ({
-                ...s,
-                subject: serializeEntity(findEntityById(s.subject)),
-                predicate: findPredicateById(s.predicate),
-                object: serializeEntity(findEntityById(s.object)),
-            })),
+            content: currentStatements.map(formatMSWStatement),
             page: {
                 total_pages: Math.ceil(allStatements.length / size),
                 total_elements: allStatements,
@@ -63,12 +53,7 @@ const statements = [
             return new HttpResponse(null, { status: 404 });
         }
 
-        return HttpResponse.json({
-            ...statement,
-            subject: serializeEntity(findEntityById(statement.subject)),
-            predicate: findPredicateById(statement.predicate),
-            object: serializeEntity(findEntityById(statement.object)),
-        });
+        return HttpResponse.json(formatMSWStatement(statement));
     }),
     http.put(`${statementsUrl}/:id`, async ({ params, request }) => {
         const { id } = params as { id: string };
@@ -96,12 +81,7 @@ const statements = [
             return new HttpResponse(null, { status: 404 });
         }
 
-        return HttpResponse.json({
-            ...updatedStatement,
-            subject: serializeEntity(findEntityById(updatedStatement.subject)),
-            predicate: findPredicateById(updatedStatement.predicate),
-            object: serializeEntity(findEntityById(updatedStatement.object)),
-        });
+        return HttpResponse.json(formatMSWStatement(updatedStatement));
     }),
     http.delete(`${statementsUrl}/:id`, ({ params }) => {
         const { id } = params as { id: string };

@@ -28,10 +28,20 @@ type ConfirmCreatePropertyModalProps = {
     label: string;
     isOpen: boolean;
     toggle: () => void;
-    onCreate?: (property: { description?: string; label?: string; id: string; uri?: string }) => void;
-};
+} & (
+    | {
+          /** Create the predicate (and its description) and report it. */
+          defer?: false;
+          onCreate?: (property: { description?: string; label?: string; id: string; uri?: string }) => void;
+      }
+    | {
+          /** Only collect the values: the caller creates the predicate later. */
+          defer: true;
+          onCreate: (property: { label: string; description: string; uri?: string }) => void;
+      }
+);
 
-const ConfirmCreatePropertyModal: FC<ConfirmCreatePropertyModalProps> = ({ label, isOpen, toggle, onCreate }) => {
+const ConfirmCreatePropertyModal: FC<ConfirmCreatePropertyModalProps> = ({ label, isOpen, toggle, defer, onCreate }) => {
     const {
         control,
         handleSubmit,
@@ -46,6 +56,11 @@ const ConfirmCreatePropertyModal: FC<ConfirmCreatePropertyModalProps> = ({ label
     const { requestClose } = useConfirmDiscardChanges({ isDirty, onClose: toggle });
 
     const onSubmit = async ({ uri, description }: CreatePropertyFormValues) => {
+        if (defer) {
+            onCreate({ label: label.trim(), description: description.trim(), uri: uri || undefined });
+            toggle();
+            return;
+        }
         try {
             const propertyId = await createPredicate(label, undefined, uri || undefined);
             if (description.trim() !== '') {
@@ -86,6 +101,7 @@ const ConfirmCreatePropertyModal: FC<ConfirmCreatePropertyModalProps> = ({ label
                             <FormRootError message={errors.root?.server?.message} />
                             <p className="text-sm text-muted">
                                 Often there are existing properties that you can use as well. It is better to use existing properties than new ones.
+                                {defer && ' The property is only created when you save.'}
                             </p>
                             <TextField fullWidth isDisabled value={label}>
                                 <Label>Label</Label>
