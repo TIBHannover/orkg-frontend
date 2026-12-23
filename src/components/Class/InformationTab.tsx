@@ -194,7 +194,7 @@ const InformationTab: FC<InformationTabProps> = ({ id, classObject, editMode, ca
                         ) : (
                             <span className="inline-flex items-center gap-2 italic text-muted">
                                 Not defined
-                                <Link href={`${reverse(ROUTES.ADD_TEMPLATE)}?classID=${id}`} className="not-italic">
+                                <Link href={`${reverse(ROUTES.TEMPLATE_NEW)}?classID=${id}`} className="not-italic">
                                     Create a template
                                 </Link>
                             </span>

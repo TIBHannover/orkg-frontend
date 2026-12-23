@@ -9,6 +9,8 @@ type ControlledTextFieldProps<T extends FieldValues> = ControlledFieldProps<T> &
     maxLength?: number;
     type?: 'text' | 'url' | 'email' | 'password' | 'tel' | 'search';
     prefix?: ReactNode;
+    /** Focus the field when it mounts, e.g. the only field of a dialog. */
+    autoFocus?: boolean;
 };
 
 const ControlledTextField = <T extends FieldValues>({
@@ -23,6 +25,7 @@ const ControlledTextField = <T extends FieldValues>({
     maxLength,
     type = 'text',
     prefix,
+    autoFocus,
 }: ControlledTextFieldProps<T>) => {
     const { field, fieldState } = useController({ control, name });
 
@@ -35,6 +38,7 @@ const ControlledTextField = <T extends FieldValues>({
             isDisabled={isDisabled}
             isRequired={isRequired}
             className={className}
+            autoFocus={autoFocus}
         >
             {label && <Label>{label}</Label>}
             {prefix ? (

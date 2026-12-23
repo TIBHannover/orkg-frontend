@@ -6,6 +6,7 @@ import { useState } from 'react';
 
 import ContentTypeEditRestrictionAlert from '@/components/ContentType/ContentTypeEditRestrictionAlert/ContentTypeEditRestrictionAlert';
 import Breadcrumbs from '@/components/DataBrowser/components/Header/Breadcrumbs/Breadcrumbs';
+import ExtractTemplateButton from '@/components/DataBrowser/components/Header/ExtractTemplateButton/ExtractTemplateButton';
 import Metadata from '@/components/DataBrowser/components/Header/Metadata/Metadata';
 import Preferences from '@/components/DataBrowser/components/Header/Preferences/Preferences';
 import NotFound from '@/components/DataBrowser/components/NotFound/NotFound';
@@ -45,6 +46,7 @@ const Header = () => {
             )}
             <div className="flex border-b border-border p-2 items-center gap-2">
                 <Breadcrumbs />
+                <ExtractTemplateButton />
                 <div className="ml-auto shrink-0 flex">
                     <Popover isOpen={preferencesPopover} onOpenChange={setPreferencesPopover}>
                         <Button variant="outline" size="sm" isIconOnly aria-label="Preferences" className="!rounded-e-none !border-r-0 text-muted">

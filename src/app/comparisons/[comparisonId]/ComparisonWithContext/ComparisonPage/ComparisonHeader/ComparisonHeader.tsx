@@ -4,7 +4,7 @@ import { Alert, Button, Description, Dropdown, Header, Label, Modal, Separator, 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import pluralize from 'pluralize';
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 
 import ColumnWidth from '@/app/comparisons/[comparisonId]/ComparisonWithContext/ComparisonPage/ComparisonHeader/ColumnWidth/ColumnWidth';
 import ExportCitation from '@/app/comparisons/[comparisonId]/ComparisonWithContext/ComparisonPage/ComparisonHeader/Export/ExportCitation';
@@ -21,13 +21,13 @@ import SelectEntities from '@/app/grid-editor/components/SelectEntities/SelectEn
 import Breadcrumbs from '@/components/Breadcrumbs/Breadcrumbs';
 import useComparisonTable from '@/components/Comparison/ComparisonTable/hooks/useComparisonTable';
 import useComparison from '@/components/Comparison/hooks/useComparison';
+import useComparisonExtractTemplate from '@/components/Comparison/hooks/useComparisonExtractTemplate';
 import Confirm from '@/components/Confirmation/Confirmation';
 import Tooltip from '@/components/FloatingUI/Tooltip';
 import GraphViewModal from '@/components/GraphView/GraphViewModal';
 import AddPaperModal from '@/components/PaperForm/AddPaperModal';
 import RequireAuthentication from '@/components/RequireAuthentication/RequireAuthentication';
 import ShareLinkMarker from '@/components/ShareLinkMarker/ShareLinkMarker';
-import { SubTitle } from '@/components/styled';
 import TitleBar from '@/components/TitleBar/TitleBar';
 import ComparisonAuthorsModel from '@/components/TopAuthors/ComparisonAuthorsModel';
 import Container from '@/components/Ui/Structure/Container';
@@ -54,6 +54,8 @@ const ComparisonHeader = () => {
     const { columns, activeColumns } = useComparisonTable();
     const { columnWidth } = useColumnWidth();
     const { isEditMode, toggleIsEditMode } = useIsEditMode();
+    const { isVisible: canExtractTemplate, reason: extractTemplateReason, href: extractTemplateHref } = useComparisonExtractTemplate();
+    const extractTemplateDescriptionId = useId();
     const { generateRdfDataVocabularyFile } = useRdfExport();
     const numberOfSources = comparison?.sources.length ?? 0;
     const selectEntitiesInitial = useMemo(
@@ -197,6 +199,11 @@ const ComparisonHeader = () => {
                             buttonProps={{ className: 'button--orkg-secondary shrink-0' }}
                         />
 
+                        {extractTemplateReason && (
+                            <span id={extractTemplateDescriptionId} className="sr-only">
+                                {extractTemplateReason}
+                            </span>
+                        )}
                         <Dropdown isOpen={isOpenDropdown} onOpenChange={setIsOpenDropdown}>
                             <Button className="button--orkg-secondary shrink-0" size="sm">
                                 <span className="mr-2">Actions</span> <FontAwesomeIcon icon={faEllipsisV} />
@@ -229,6 +236,11 @@ const ComparisonHeader = () => {
                                             case 'view-graph':
                                                 setIsOpenGraphViewModal(true);
                                                 break;
+                                            case 'extract-template':
+                                                if (extractTemplateHref) {
+                                                    router.push(extractTemplateHref);
+                                                }
+                                                break;
                                             default:
                                                 break;
                                         }
@@ -236,6 +248,7 @@ const ComparisonHeader = () => {
                                     disabledKeys={[
                                         ...(!isEditMode ? ['grid-editor'] : []),
                                         ...((comparison.versions?.published.length ?? 0) < 1 ? ['history'] : []),
+                                        ...(extractTemplateReason ? ['extract-template'] : []),
                                     ]}
                                 >
                                     <Dropdown.SubmenuTrigger>
@@ -375,6 +388,17 @@ const ComparisonHeader = () => {
 
                                     <Dropdown.Section>
                                         <Header>Tools</Header>
+                                        {canExtractTemplate && (
+                                            <Dropdown.Item
+                                                id="extract-template"
+                                                textValue="Extract template"
+                                                aria-describedby={extractTemplateReason ? extractTemplateDescriptionId : undefined}
+                                            >
+                                                <Tooltip disabled={!extractTemplateReason} content={extractTemplateReason ?? ''}>
+                                                    <Label>Extract template</Label>
+                                                </Tooltip>
+                                            </Dropdown.Item>
+                                        )}
                                         <Dropdown.Item id="history" textValue="History">
                                             <Tooltip
                                                 disabled={(comparison.versions?.published.length ?? 0) > 0}
@@ -408,7 +432,11 @@ const ComparisonHeader = () => {
                         </Dropdown>
                     </>
                 }
-                titleAddition={numberOfSources > 1 && <SubTitle>{pluralize('contribution', numberOfSources, true)}</SubTitle>}
+                titleAddition={
+                    numberOfSources > 1 && (
+                        <div className="mr-5 mt-[3px] min-w-0 truncate text-secondary">{pluralize('contribution', numberOfSources, true)}</div>
+                    )
+                }
             >
                 Comparison
             </TitleBar>

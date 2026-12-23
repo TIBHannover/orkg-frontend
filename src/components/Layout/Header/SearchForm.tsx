@@ -10,6 +10,7 @@ import { MAX_LENGTH_INPUT } from '@/constants/misc';
 import REGEX from '@/constants/regex';
 import ROUTES from '@/constants/routes';
 import { reverse } from '@/lib/namedRoute';
+import { confirmNavigation } from '@/lib/navigationGuard';
 import { getThing } from '@/services/backend/things';
 import { getLinkByEntityType } from '@/utils';
 
@@ -33,6 +34,10 @@ const SearchForm: FC<SearchFormProps> = ({ placeholder, onSearch = undefined }) 
     const router = useRouter();
 
     const handleSubmit = async (submittedValue: string) => {
+        // the header is on every page: one with unsaved work is asked before the search leaves it
+        if (!(await confirmNavigation())) {
+            return;
+        }
         if (isString(submittedValue) && submittedValue.length >= REGEX.MINIMUM_LENGTH_PATTERN && submittedValue.startsWith('#')) {
             const id = submittedValue.substring(1);
             const entity = await getThing(id);

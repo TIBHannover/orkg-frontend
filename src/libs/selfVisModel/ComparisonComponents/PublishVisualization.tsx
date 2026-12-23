@@ -85,8 +85,7 @@ const PublishVisualization: FC<PublishVisualizationProps> = ({ showDialog, toggl
 
     const createReconstructionModelInBackend = async (resourceId: string, model: unknown) => {
         try {
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            await (createThing as any)({ thingType: THING_TYPES.VISUALIZATION, thingKey: resourceId, data: model });
+            await createThing({ thingType: THING_TYPES.VISUALIZATION, thingKey: resourceId, data: model });
         } catch (error) {
             toast.danger(`Error publishing a visualization : ${await getBackendErrorMessage(error, 'please try again')}`);
         }

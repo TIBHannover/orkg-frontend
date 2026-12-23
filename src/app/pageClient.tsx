@@ -1,7 +1,5 @@
 'use client';
 
-import { env } from '@orkg/runtime-env';
-
 import Benefits from '@/components/Home/Benefits';
 import HelpTour from '@/components/Home/HelpTour';
 import HomeTabsContainer from '@/components/Home/HomeTabsContainer';
@@ -20,7 +18,7 @@ export default function Home() {
     const { selectedFieldId, selectedFieldLabel, researchFields, isLoadingFields } = useResearchFieldSelector();
 
     return (
-        <Container style={{ marginTop: env('NEXT_PUBLIC_IS_TESTING_SERVER') === 'true' ? 0 : -70 }}>
+        <Container style={{ marginTop: -70 }}>
             <HomeAlerts />
             <div className="relative z-10 box rounded-lg p-4" id="research-field-cards">
                 <ResearchFieldCards

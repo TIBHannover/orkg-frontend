@@ -63,7 +63,7 @@ src/
 ├── services/
 │   ├── backend/      # ORKG API calls (one file per resource type)
 │   └── ...           # Third-party service clients (ols, semanticScholar, etc.)
-├── slices/           # Redux slices (legacy — pdfAnnotation, templateEditor, viewPaper)
+├── slices/           # Redux slices (legacy — pdfAnnotation, viewPaper)
 ├── constants/        # App-wide constants (routes, graph settings, data types)
 │   └── graphSettings.ts  # ORKG ontology IDs: CLASSES, PREDICATES, etc.
 ├── lib/              # namedRoute.ts (reverse() for building typed URLs)
@@ -90,23 +90,36 @@ import ROUTES from '@/constants/routes';
 <Link href={reverse(ROUTES.PAPER, { resourceId })}>View Paper</Link>
 ```
 
+**Template editor**: the template page (`src/app/templates/[id]/[[...activeTab]]/`) is read-only (tabs Overview, Diagram, Instances). Editing happens only on the two full-page editors, `/templates/:id/edit` (`ROUTES.TEMPLATE_EDIT`) and `/templates/new` (`ROUTES.TEMPLATE_NEW`, where every "Create template" leads), which share the `TemplateEditorPage` frame and force edit mode through `EditModeContext`. The rules that matter most:
+
+- **One store.** `TemplateEditorProvider` holds the drafts in a store outside React (`src/components/Templates/TemplateEditor/TemplateEditorProvider/editorStore.ts`). Read and edit drafts only through its hooks (`useTemplateDraft`, `usePropertyShape`, `useTemplateEditor`, `useSaveTemplates`, `useEditorHistory`); never keep a second copy in local state. The inspector and the canvas are two views of the same draft.
+- **Per-row components select a slice** (`useEditorSelector`, `useTemplateDraft`, `usePropertyShape`). `useTemplateEditor` re-renders on every change: fine for the toolbar, the inspector and the dialogs, never for something repeated per row.
+- **Property shapes are addressed by their client `key`**, never by array index.
+- **Pure logic lives in the editor's `helpers/`** and is unit-tested in its `__tests__/`.
+- **The store's `dispatch` enforces the guards**: system templates (target class in `CLASSES`) are locked for non-curators (a frontend-only safeguard), no action changes a draft while a save runs, and a template has one property per predicate.
+- **Classes and properties created in the editor's pickers stay pending** (`tmp-` ids, `createPendingRef`) until Save; `useSaveTemplates` creates them first. Every save goes through `useEditorActions`, which shows the save review first.
+- **Unsaved drafts are parked in localStorage only on `/templates/new`** (`draftScope`); `/templates/:id/edit` deliberately passes none, because a parked draft would shadow the backend copy.
+- **Overlays**: the canvas is never shown in a modal; a picker on it takes its `menuPortalTarget` from `useOverlayPortalTarget`; nothing on a node stops click propagation (`isBackgroundClick` decides whether a click moves the selection).
+- **Fit and zoom go through `useAutoLayout`** (`fitViewOptionsFor`, `focusTemplate`); no other component builds `fitView` options.
+
+**Templates from a resource's structure**: signed-in users start an extraction from "Extract template" on the DataBrowser header (`ExtractTemplateButton`) or, for a comparison, from the Actions menu and the Select properties modal (`useComparisonExtractTemplate`); both lead to `/templates/new?extractFrom=<id>` (`extractTemplateHref`). The analysis is the pure, synchronous `extractTemplateProposals` (its rules are documented on the function) and runs only on that page: `useTemplateProposals` loads the input through `loadExtractionSource` (the subgraph of a resource, or the comparison table via `comparisonToProposalSource`) and returns `TemplateDraft`-shaped proposals that are saved like any editor draft. Moving the analysis to the backend means replacing `loadExtractionSource` and keeping the `ExtractionResult` shape.
 **DataBrowser dialog & history state**: a plain `DataBrowserDialog` needs only `id`/`show`/`toggleModal` — it keeps navigation history provider-local and derives its own header from the browsed entity (no `label`, `type`, or `historyStorage` props). Embedded `DataBrowser`s and scoped comparison dialogs keep history in the `?history=` URL param instead; never combine `historyStorage="local"` with `scopeKey`. Render in-browser navigation links with `HistoryLink` (`@/components/DataBrowser/components/HistoryLink`) rather than hand-rolled anchors, and never subscribe to the `history` param from per-cell comparison components. The schema doc lives on `schemaHistory` in `src/components/DataBrowser/types/DataBrowserTypes.ts`; the contract tests in `src/components/DataBrowser/hooks/__tests__/useHistory.test.ts` are the executable spec.
 
 **Server vs. client components**: Default to server components for data fetching and static content. Add `'use client'` only when using hooks, browser APIs, or event handlers.
 
-**Styling**: Tailwind CSS is the current standard. `styled-components` is still present for legacy code but being phased out — do not use it for new code.
+**Styling**: Tailwind CSS is the current standard. `styled-components` is still present for legacy code but being phased out — do not use it for new code. The theme has no `primary` colour: `text-primary`, `bg-primary`, `border-primary` and `var(--color-primary)` compile to nothing (the ORKG additions to the HeroUI tokens are the `@theme` block in `src/app/globals.css`: `secondary`, `secondary-darker`, `secondary-solid`, `dark`, `smart`, `info`, `accent-darker`). Use `accent` for the brand highlight and `secondary-solid` for a grey-blue fill that carries white text. HeroUI's own tokens are inline, so in plain CSS and inline styles reference them as `var(--accent)`, not `var(--color-accent)`. HeroUI alerts get their surface and border per status from the `.alert--*` rules in `src/app/globals.css` (they sit on surfaces of their own colour, so the default HeroUI alert would be invisible): use `status`, not custom backgrounds.
 
 **File conventions**: Each component lives in its own PascalCase folder (e.g. `LoadingComponent/LoadingComponent.tsx`). One component per file. Components and hooks use a default export. Colocate components in `app/` if not reused elsewhere; move to `components/` when shared.
 
 **TypeScript**: Avoid `any`; use `unknown` or proper types. Use types from `@orkg/orkg-client` where available.
 
-**UI Components**: `src/components/Ui/` contains wrappers that were created during the migration from reactstrap to HeroUI (the wrappers originally used reactstrap and blocked direct reactstrap imports). The migration to HeroUI is complete but the wrappers are now overly complex and partially broken. **Import HeroUI directly** (`@heroui/react`) rather than using these wrappers. The wrappers are being phased out — do not add new usage of them, and prefer replacing wrapper usage with direct HeroUI components when touching existing code.
+**UI Components**: `src/components/Ui/` contains deprecated wrappers around HeroUI components; they are overly complex and partially broken. **Import HeroUI directly** (`@heroui/react`) rather than using these wrappers. The wrappers are being phased out — do not add new usage of them, and prefer replacing wrapper usage with direct HeroUI components when touching existing code.
 
 **Forms**: Build new forms with react-hook-form + zod via `useZodForm` (`@/components/Form/hooks/useZodForm`) and the `Controlled*` field components in `src/components/Form/`. Feed source data through the reactive `values` option, not `defaultValues`. Surface backend (RFC 9457) submit errors with `applyServerErrorsToForm` (`@/components/Form/utils/applyServerErrors`) + `<FormRootError>` (`@/components/Form/FormRootError`) rather than a generic toast. For forms rendered in a modal, guard the close paths against unsaved input with `useConfirmDiscardChanges` (`@/components/Form/hooks/useConfirmDiscardChanges`) — pass `formState.isDirty` and the modal's close callback, then route the modal's `onOpenChange` through the returned `requestClose`. See the examples under "Rules with examples".
 
 ### Testing
 
-Tests use **Vitest** + **React Testing Library** + **MSW** for API mocking. Import `render` from `@/testUtils` (not `@testing-library/react`) — it wraps components with Redux, ThemeProvider, SWR, MathJax, and Nuqs providers.
+Tests use **Vitest** + **React Testing Library** + **MSW** for API mocking. Import `render` from `@/testUtils` (not `@testing-library/react`) — it wraps components with the Nuqs testing adapter, Redux, ThemeProvider and SWR, and mounts the HeroUI toast provider.
 
 ### Commit Convention
 

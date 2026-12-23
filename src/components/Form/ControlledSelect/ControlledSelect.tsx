@@ -11,6 +11,8 @@ type SelectOption = {
 type ControlledSelectProps<T extends FieldValues> = ControlledFieldProps<T> & {
     options: SelectOption[];
     placeholder?: string;
+    /** Called after the form value changed, e.g. to reset a field that depends on this one. */
+    onChange?: () => void;
 };
 
 const ControlledSelect = <T extends FieldValues>({
@@ -23,6 +25,7 @@ const ControlledSelect = <T extends FieldValues>({
     className,
     options,
     placeholder,
+    onChange,
 }: ControlledSelectProps<T>) => {
     const { field, fieldState } = useController({ control, name });
 
@@ -30,7 +33,10 @@ const ControlledSelect = <T extends FieldValues>({
         <Select
             name={field.name}
             value={field.value ?? null}
-            onChange={field.onChange}
+            onChange={(value) => {
+                field.onChange(value);
+                onChange?.();
+            }}
             onBlur={field.onBlur}
             isInvalid={fieldState.invalid}
             isDisabled={isDisabled}

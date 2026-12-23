@@ -17,14 +17,42 @@ import { Class } from '@/services/backend/types';
 
 const CREATE_CLASS_FALLBACK_ERROR = 'Something went wrong while creating the class, please try again';
 
+/** What the dialog collects; in `defer` mode it is returned as is and nothing is written. */
+export type NewClassValues = {
+    label: string;
+    uri: string | null;
+    description: string;
+    parentClass: { id: string; label: string } | null;
+};
+
 type NewClassConfirmationModalProps = {
     label: string;
     uri?: string;
-    onClose: (result: Class | false) => void;
     showParentField?: boolean;
-};
+    /** Extra options of the parent class field (e.g. classes the caller has not created yet). */
+    parentClassOptions?: OptionType[];
+} & (
+    | {
+          /** Create the class (with its description and parent class) and close with it. */
+          defer?: false;
+          onClose: (result: Class | false) => void;
+      }
+    | {
+          /** Only collect the values: the caller creates the class later. */
+          defer: true;
+          onClose: (result: NewClassValues | false) => void;
+      }
+);
 
-const NewClassConfirmationModal = ({ label: newLabel, uri: newUri, onClose, showParentField = true }: NewClassConfirmationModalProps) => {
+const NewClassConfirmationModal = ({
+    label: newLabel,
+    uri: newUri,
+    showParentField = true,
+    parentClassOptions,
+    defer,
+    onClose,
+}: NewClassConfirmationModalProps) => {
+    const onCancel = () => onClose(false);
     const isURI = new RegExp(REGEX.URL).test(newLabel.trim());
     const [uri, setUri] = useState(newUri || (isURI ? newLabel.trim() : ''));
     const [label, setLabel] = useState(isURI ? '' : newLabel.trim());
@@ -40,6 +68,15 @@ const NewClassConfirmationModal = ({ label: newLabel, uri: newUri, onClose, show
         }
         if (uri && !new RegExp(REGEX.URL).test(uri.trim())) {
             toast.danger('Please enter a valid URI of the class');
+            return;
+        }
+        if (defer) {
+            onClose({
+                label: label.trim(),
+                uri: uri.trim() || null,
+                description: description.trim(),
+                parentClass: parentClass ? { id: parentClass.id, label: parentClass.label } : null,
+            });
             return;
         }
         try {
@@ -75,7 +112,7 @@ const NewClassConfirmationModal = ({ label: newLabel, uri: newUri, onClose, show
         <Modal.Backdrop
             isOpen
             onOpenChange={(open) => {
-                if (!open) onClose(false);
+                if (!open) onCancel();
             }}
         >
             <Modal.Container size="lg">
@@ -93,6 +130,7 @@ const NewClassConfirmationModal = ({ label: newLabel, uri: newUri, onClose, show
                         <Modal.Body className="flex flex-col gap-5 [&_svg]:text-muted">
                             <p className="text-sm text-muted">
                                 Often there are existing classes that you can use as well. It is better to use existing classes than new ones.
+                                {defer && ' The class is only created when you save.'}
                             </p>
 
                             <FormRootError title="Could not create the class" message={errors?.root} />
@@ -140,6 +178,7 @@ const NewClassConfirmationModal = ({ label: newLabel, uri: newUri, onClose, show
                                                 openMenuOnFocus
                                                 isClearable
                                                 allowCreate={false}
+                                                additionalOptions={parentClassOptions}
                                                 inputId="parent-class"
                                             />
                                         </div>
@@ -161,7 +200,7 @@ const NewClassConfirmationModal = ({ label: newLabel, uri: newUri, onClose, show
                             </TextField>
                         </Modal.Body>
                         <Modal.Footer>
-                            <Button variant="ghost" type="button" onPress={() => onClose(false)}>
+                            <Button variant="ghost" type="button" onPress={onCancel}>
                                 Cancel
                             </Button>
                             <Button variant="primary" type="submit">

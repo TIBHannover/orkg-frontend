@@ -1,12 +1,8 @@
 import { TemplatePropertyRequest } from '@orkg/orkg-client';
 
+import { NUMBER_DATATYPE_CLASS_IDS } from '@/constants/DataTypes';
 import { CLASSES } from '@/constants/graphSettings';
 import { PropertyShapeCreateParams } from '@/services/backend/types';
-
-// the editor and the payload builders only produce number constraints for these two datatypes
-// (see ValidationRulesNumber's gate); keep this set in sync with them, since listing a datatype
-// here makes the mapper emit explicit nulls that clear existing constraints on the backend
-const NUMBER_DATATYPES = new Set<string>([CLASSES.INTEGER, CLASSES.DECIMAL]);
 
 const toNumber = <Empty extends null | undefined>(value: number | string | null | undefined, empty: Empty): number | Empty => {
     if (value === null || value === undefined || value === '') {
@@ -44,7 +40,8 @@ export const toTemplatePropertyRequest = (property: PropertyShapeCreateParams): 
         };
     }
 
-    if (property.datatype && NUMBER_DATATYPES.has(property.datatype)) {
+    // listing a datatype here makes the mapper emit explicit nulls that clear existing constraints on the backend
+    if (property.datatype && NUMBER_DATATYPE_CLASS_IDS.has(property.datatype)) {
         return {
             ...base,
             datatype: property.datatype,

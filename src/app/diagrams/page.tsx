@@ -16,7 +16,7 @@ import { Resource } from '@/services/backend/types';
 const Diagrams = () => {
     useEffect(() => {
         document.title = 'Diagrams - ORKG';
-    });
+    }, []);
 
     const renderListItem = (diagram: Resource) => <DiagramCard key={diagram?.id} diagram={diagram} />;
 

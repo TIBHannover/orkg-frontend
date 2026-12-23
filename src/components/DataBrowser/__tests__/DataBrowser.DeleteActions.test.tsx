@@ -20,7 +20,8 @@ const setup = async (
     });
     render(<DataBrowser {...props} />);
     expect(await screen.findByText(/resource label 1/i)).toBeInTheDocument();
-    await waitFor(() => expect(screen.getAllByText(/property 1/i)).toHaveLength(2));
+    // the extract button's description also names the uncovered property
+    await waitFor(() => expect(screen.getAllByText(/property 1/i).filter((element) => !element.classList.contains('sr-only'))).toHaveLength(2));
 };
 
 const clickOnDeleteValueButton = async (sc: Screen) => {

@@ -3,7 +3,7 @@
 import { faChevronDown, faQuestionCircle, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Alert, Button, ButtonGroup, Dropdown, Kbd } from '@heroui/react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import AnnotationCategory from '@/components/PdfAnnotation/AnnotationCategory';
@@ -12,14 +12,17 @@ import isApple from '@/components/PdfAnnotation/helpers/isApple';
 import useOntology, { CSVW_TABLE_IRI, SURVEY_TABLES_IRI } from '@/components/PdfAnnotation/hooks/useOntology';
 import Completion from '@/components/PdfAnnotation/ProgressBar';
 import Save from '@/components/PdfAnnotation/Save';
+import useFirstVisitTour from '@/components/Tour/useFirstVisitTour/useFirstVisitTour';
+import { PDF_ANNOTATION_TOUR_SEEN_KEY } from '@/constants/localStorageKeys';
 import { discardChanges } from '@/slices/pdfAnnotationSlice';
 import { RootStore } from '@/slices/types';
 
 const SideBar = () => {
     const { recommendedClasses, nonRecommendedClasses } = useOntology();
     const [saveModalIsOpen, setSaveModalIsOpen] = useState(false);
-    const [helpIsOpen, setHelpIsOpen] = useState(false);
     const isLoadedPdfViewer = useSelector((state: RootStore) => state.pdfAnnotation.isLoadedPdfViewer);
+    // the tour starts once the viewer (and with it the steps' targets) is loaded, on the first visit
+    const helpTour = useFirstVisitTour(PDF_ANNOTATION_TOUR_SEEN_KEY);
     const dispatch = useDispatch();
 
     const toggleSaveModal = () => {
@@ -28,7 +31,7 @@ const SideBar = () => {
 
     const handleMenuAction = (key: React.Key) => {
         if (key === 'help') {
-            setHelpIsOpen(true);
+            helpTour.start();
             return;
         }
         if (key === 'discard') {
@@ -37,14 +40,6 @@ const SideBar = () => {
             }
         }
     };
-
-    useEffect(() => {
-        if (!isLoadedPdfViewer) {
-            return;
-        }
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setHelpIsOpen(true);
-    }, [isLoadedPdfViewer]);
 
     return (
         <aside className="h-[calc(100vh-73px)] w-[380px] bg-default px-4 pt-4 pb-6 overflow-y-auto flex flex-col gap-3">
@@ -129,7 +124,7 @@ const SideBar = () => {
                     </section>
                 </>
             )}
-            <Help isOpen={helpIsOpen} setIsOpen={setHelpIsOpen} />
+            <Help run={helpTour.run && isLoadedPdfViewer} onStop={helpTour.stop} />
             <Save isOpen={saveModalIsOpen} toggle={toggleSaveModal} />
         </aside>
     );

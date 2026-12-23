@@ -104,3 +104,13 @@ export const createMSWStatement = async (
         ...rest,
     });
 };
+
+/** A stored statement in the wire shape the generated client deserialises (entities resolved, classes as an array). */
+export const formatMSWStatement = (statement: { subject: string; predicate: string; object: string }) => {
+    const subjectRef = findEntityById(statement.subject);
+    const predicateRef = db.predicates.findFirst((q) => q.where({ id: statement.predicate }));
+    const objectRef = findEntityById(statement.object);
+    const withClasses = (entity: ReturnType<typeof findEntityById>) =>
+        entity && 'classes' in entity ? { ...entity, classes: entity.classes.split(',').filter((c) => c !== '') } : entity;
+    return { ...statement, subject: withClasses(subjectRef), predicate: predicateRef, object: withClasses(objectRef) };
+};

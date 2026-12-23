@@ -31,6 +31,7 @@ import {
     useState,
 } from 'react';
 
+import overlayPortalRoot from '@/components/FloatingUI/overlayPortalRoot';
 import { BaseFloatingOptions, FloatingComponentProps, FloatingContentProps, FloatingTriggerProps } from '@/components/FloatingUI/types';
 
 export function useTooltip({
@@ -159,9 +160,12 @@ export const TooltipContent = forwardRef<HTMLDivElement, FloatingContentProps>(f
 
     if (!context.open) return null;
 
+    // inside a HeroUI modal or popover the tooltip lives in that dialog, not in the inert body
+    const root = overlayPortalRoot(context.refs.domReference.current);
+
     return (
         isMounted && (
-            <FloatingPortal>
+            <FloatingPortal root={root}>
                 <div
                     ref={ref}
                     className="tooltip w-max max-w-[calc(100vw-10px)] z-[99999] transition-opacity duration-300 data-[status=initial]:opacity-0 data-[status=close]:opacity-0 data-[status=close]:duration-[250ms]"

@@ -9,9 +9,19 @@ type ConfirmationProps = {
     message?: ReactNode;
     proceed: (result: boolean) => void;
     enableEscape?: boolean;
+    /** Extra classes for the dialog, e.g. a wider max width for rich content. */
+    dialogClassName?: string;
 };
 
-const Confirmation = ({ proceedLabel, cancelLabel, title, message, proceed, enableEscape = true }: ConfirmationProps) => (
+const Confirmation = ({
+    proceedLabel,
+    cancelLabel,
+    title,
+    message,
+    proceed,
+    enableEscape = true,
+    dialogClassName = 'sm:max-w-md',
+}: ConfirmationProps) => (
     <Modal.Backdrop
         isOpen
         isDismissable={enableEscape}
@@ -22,7 +32,7 @@ const Confirmation = ({ proceedLabel, cancelLabel, title, message, proceed, enab
         }}
     >
         <Modal.Container>
-            <Modal.Dialog className="sm:max-w-md">
+            <Modal.Dialog className={dialogClassName}>
                 <Modal.CloseTrigger />
                 <Modal.Header>
                     <Modal.Heading>{title}</Modal.Heading>

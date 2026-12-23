@@ -9,13 +9,37 @@ import REGEX from '@/constants/regex';
 import { reverse } from '@/lib/namedRoute';
 import type { UpdateAuthor } from '@/services/backend/types';
 
+/** The click fields `isModifiedClickEvent` reads, so a React and a native MouseEvent both fit. */
+type ModifierKeys = Pick<MouseEvent, 'metaKey' | 'ctrlKey' | 'shiftKey' | 'altKey' | 'button'>;
+
 /**
  * True when a click should be left to the browser / next-link default
  * (open in new tab/window, download): a modifier key is held or a
  * non-primary button was used. Mirrors next/link's internal isModifiedEvent.
  * Use in Links that intercept plain left-clicks for shallow URL updates.
  */
-export const isModifiedClickEvent = (event: MouseEvent) => event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
+export const isModifiedClickEvent = (event: ModifierKeys) => event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
+
+/**
+ * Saves `href` (an object URL, a data URL or any downloadable link) as `fileName`.
+ * The anchor is attached to the document because Firefox ignores a click on a detached one.
+ */
+export const downloadFromHref = (href: string, fileName: string) => {
+    const anchor = document.createElement('a');
+    anchor.href = href;
+    anchor.download = fileName;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+};
+
+/** Saves `content` as a file. */
+export const downloadTextFile = (content: string, fileName: string, type = 'text/plain') => {
+    const url = URL.createObjectURL(new Blob([content], { type }));
+    downloadFromHref(url, fileName);
+    // revoked on the next task: some browsers cancel a download whose object URL is released in the same one
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+};
 
 /**
  * Use reverse from '@/lib/namedRoute' and automatically slugifies the slug param

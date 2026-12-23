@@ -393,4 +393,7 @@ export const checkDataTypeIsInValid = ({ value, dataType }: CheckDataType) => !!
 
 export const LITERAL_DATA_TYPES_CLASS_IDS = DATA_TYPES.filter((dt) => dt._class === ENTITIES.LITERAL).map((t) => t.classId);
 
+/** The backend's number literals, the only datatypes with minInclusive/maxInclusive constraints. */
+export const NUMBER_DATATYPE_CLASS_IDS = new Set<string>([CLASSES.INTEGER, CLASSES.DECIMAL, CLASSES.FLOAT]);
+
 export default DATA_TYPES;
