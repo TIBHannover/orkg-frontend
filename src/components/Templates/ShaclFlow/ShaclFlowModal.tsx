@@ -107,7 +107,7 @@ const ShaclFlowModal = () => {
                             <Tooltip>
                                 <Tooltip.Trigger>
                                     <a
-                                        href="https://orkg.org/help-center/article/50/Template_Visualization_Diagram"
+                                        href="https://orkg.org/help-center/article/pat99cs5kf4k5yq7r42v3c4w/Template_Visualization_Diagram"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center"

@@ -84,7 +84,11 @@ const ResearchFields = () => {
             <div className="mx-auto mb-4 max-w-container px-3">
                 <div className="rounded bg-surface-tertiary p-4">
                     The ORKG research fields taxonomy facilitates browsing and exploring the research knowledge graph.{' '}
-                    <a href="https://www.orkg.org/help-center/article/20/ORKG_Research_fields_taxonomy" target="_blank" rel="noreferrer">
+                    <a
+                        href="https://orkg.org/help-center/article/w71ls57hqezfuv1pqmdfi3pr/ORKG_Research_fields_taxonomy"
+                        target="_blank"
+                        rel="noreferrer"
+                    >
                         Learn more in the help center
                     </a>
                     .

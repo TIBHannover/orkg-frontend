@@ -26,14 +26,14 @@ export default async function HelpCenterArticleContent({ params }: HelpCenterArt
         notFound();
     }
 
-    const title = pageData.attributes?.title ?? '';
+    const title = pageData.title ?? '';
     const expectedSlug = slugify(title);
     const isLegacyNumericId = id !== pageData.documentId;
     if (isLegacyNumericId || (title && decodeURIComponent(slugParam) !== expectedSlug)) {
         redirect(reverseWithSlug(ROUTES.HELP_CENTER_ARTICLE, { id: pageData.documentId, slug: title }));
     }
 
-    const rawContent = pageData.attributes?.content ?? '';
+    const rawContent = pageData.content ?? '';
 
     // Some legacy CMS articles use <meta http-equiv="refresh"> to redirect to a new URL.
     // DOMPurify strips <meta> tags, so we handle this server-side before rendering.
@@ -53,18 +53,18 @@ export default async function HelpCenterArticleContent({ params }: HelpCenterArt
                 <div className="box rounded pt-6 pb-6 pl-12 pr-12">
                     <Breadcrumbs className="gap-1">
                         <Breadcrumbs.Item href={ROUTES.HELP_CENTER}>Help center</Breadcrumbs.Item>
-                        {pageData.attributes?.help_category?.data && (
+                        {pageData.help_category && (
                             <Breadcrumbs.Item
                                 href={reverse(ROUTES.HELP_CENTER_CATEGORY, {
-                                    id: pageData.attributes.help_category.data?.documentId,
+                                    id: pageData.help_category.documentId,
                                 })}
                             >
-                                {pageData.attributes.help_category.data?.attributes?.title}
+                                {pageData.help_category.title}
                             </Breadcrumbs.Item>
                         )}
-                        <Breadcrumbs.Item>{pageData.attributes?.title}</Breadcrumbs.Item>
+                        <Breadcrumbs.Item>{pageData.title}</Breadcrumbs.Item>
                     </Breadcrumbs>
-                    <h1 className="text-3xl my-6">{pageData.attributes?.title}</h1>
+                    <h1 className="text-3xl my-6">{pageData.title}</h1>
                     <div className={cmsProseClass} dangerouslySetInnerHTML={{ __html: html }} />
                 </div>
             </Container>

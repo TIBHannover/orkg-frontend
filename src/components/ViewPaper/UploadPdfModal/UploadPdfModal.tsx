@@ -100,7 +100,12 @@ const UploadPdfModal = ({ toggle, onUpdateData }: UploadPdfModalProps) => {
                                 <Alert.Description>
                                     The file is processed on our servers only to extract metadata, and is not retained afterwards. If the paper was
                                     annotated with{' '}
-                                    <a href="https://orkg.org/about/33/SciKGTeX" target="_blank" rel="noopener noreferrer" className="underline">
+                                    <a
+                                        href="https://orkg.org/about/wm4hl17tk1hcssvg15uz9jrd/SciKGTeX"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="underline"
+                                    >
                                         SciKGTeX
                                     </a>
                                     , the annotation will be imported automatically.

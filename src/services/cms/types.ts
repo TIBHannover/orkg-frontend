@@ -15,127 +15,78 @@ export type CmsResponseSingle<T> = {
     meta: object;
 };
 
-export type LegacyIdCollection = 'about-pages' | 'about-page-categories' | 'help-articles' | 'help-categories';
-
-export type HelpArticleSubData = {
-    data: {
-        id: string;
-        documentId: string;
-        attributes: {
-            order: string;
-            title: string;
-        };
-    }[];
-};
-
-export type HelpCategorySubData = {
-    data: {
-        id: number;
-        documentId: string;
-        attributes: {
-            title: string;
-        };
-    };
-};
-
-export type HelpArticle = {
+export type CmsEntry = {
     id: number;
     documentId: string;
-    data: HelpArticle[];
-    category: {
-        label: string;
-    };
-    attributes: {
+};
+
+type CmsTimestamps = {
+    createdAt: string;
+    updatedAt: string;
+    publishedAt: string | null;
+};
+
+export type LegacyIdCollection = 'about-pages' | 'about-page-categories' | 'help-articles' | 'help-categories';
+
+export type CmsPage = CmsEntry &
+    Partial<CmsTimestamps> & {
         title: string;
         content: string;
         url: string;
-        order: string;
-        createdAt: string;
-        updatedAt: string;
-        publishedAt: string | null;
-        category: {
-            attrributes: { id: string; title: string };
-            data: {
-                id: null | undefined;
-                documentId?: string;
-                attributes: object;
-            };
-        };
-        help_category?: HelpCategorySubData;
-        help_articles?: HelpArticleSubData;
-        data: [
-            {
-                id: number;
-                attributes: {
-                    title: string;
-                    content: string;
-                    order: string;
-                    createdAt: string;
-                    updatedAt: string;
-                    publishedAt: string | null;
-                };
-            },
-        ];
     };
+
+export type AboutPageCategory = CmsEntry & {
+    label: string;
 };
 
-export type AboutPageCategory = {
-    id: number;
-    documentId: string;
-    attributes: {
-        label: string;
-    };
-};
-
-export type GetHelpArticlesParams = {
-    where: string;
-};
-
-export type HelpCategory = {
-    id: number;
-    documentId: string;
-    attributes: {
+export type AboutPage = CmsEntry &
+    Partial<CmsTimestamps> & {
         title: string;
-        content: string;
+        content?: string;
         order: string;
-        createdAt: string;
-        updatedAt: string;
-        publishedAt: string | null;
-        help_articles: HelpArticleSubData;
+        category?: CmsEntry | null;
     };
+
+export type HelpArticle = CmsEntry &
+    Partial<CmsTimestamps> & {
+        title: string;
+        content?: string;
+        order?: string;
+        help_category?: (CmsEntry & { title: string }) | null;
+    };
+
+export type HelpCategory = CmsEntry &
+    Partial<CmsTimestamps> & {
+        title: string;
+        order: string;
+        help_articles?: (CmsEntry & { title: string; order: string })[];
+    };
+
+export type Alert = CmsEntry & {
+    hideAfterDate: string | null;
+    color: string;
+    message: string;
 };
 
-export type Alert = {
-    id: string;
-    attributes: { hideAfterDate: string; color: string; message: string };
-};
-
-export type NewsCard = {
-    id: number;
-    attributes: {
+export type NewsCard = CmsEntry &
+    Partial<CmsTimestamps> & {
         title: string;
         message: string;
-        updatedAt: string;
-        publishedAt: string;
     };
-};
 
-export type Feedback = {
-    id: number;
-    attributes: {
-        comments: string;
-        options: string;
-        type: string;
-        inputData: {
-            value: string;
-        };
-        outputData: {
-            feedback: string;
-        };
-        llmTask: string;
-        createdAt: string;
-        updatedAt: string;
+export type Feedback = CmsEntry & {
+    comments: string;
+    options: string;
+    type: string;
+    inputData: {
+        value: string;
     };
+    outputData: {
+        feedback: string;
+    };
+    llmTask: string;
+    createdAt: string;
+    updatedAt: string;
 };
 
 export type FeedbackType = 'positive' | 'neutral' | 'negative';

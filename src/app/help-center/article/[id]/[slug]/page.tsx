@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         return { title: 'Page not found - ORKG' };
     }
 
-    const title = `${pageData.attributes?.title ?? ''} - ORKG`;
+    const title = `${pageData.title ?? ''} - ORKG`;
     return { title };
 }
 

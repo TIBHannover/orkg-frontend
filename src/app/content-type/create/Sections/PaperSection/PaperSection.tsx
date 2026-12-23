@@ -13,7 +13,7 @@ const PaperSection = () => (
             <p>
                 ORKG Papers are structured representations of scholarly knowledge that facilitate reuse. They generally serve as a supplement to
                 existing publications.{' '}
-                <Link href="https://orkg.org/about/20/Papers" target="_blank">
+                <Link href="https://orkg.org/about/wc5l0u0unk5863d28qr3agfn/Papers" target="_blank">
                     More about papers
                 </Link>{' '}
                 or{' '}

@@ -61,7 +61,7 @@ const Menu = <OptionType, Group extends GroupBase<OptionType>, IsMulti extends b
                 </div>
                 <div className="mr-2 my-1">
                     <a
-                        href="https://www.orkg.org/help-center/article/12/Tips_for_the_ORKG_Autocomplete"
+                        href="https://orkg.org/help-center/article/d75qc43hx9eg80me714sigw8/Tips_for_the_ORKG_Autocomplete"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-accent hover:underline"

@@ -79,15 +79,15 @@ export default async function HelpCenterSearchContent({ params }: HelpCenterSear
                     {!hasFailed && articles.length > 0 && (
                         <ul className="flex flex-col gap-2 list-disc list-outside pl-5">
                             {articles.map((article) => (
-                                <li key={article.id}>
+                                <li key={article.documentId}>
                                     <Link
                                         href={reverseWithSlug(ROUTES.HELP_CENTER_ARTICLE, {
                                             id: article.documentId,
-                                            slug: article.attributes?.title,
+                                            slug: article.title,
                                         })}
                                         className="hover:underline"
                                     >
-                                        {article.attributes?.title}
+                                        {article.title}
                                     </Link>
                                 </li>
                             ))}

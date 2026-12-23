@@ -10,10 +10,8 @@ export const loadHelpArticle = cache(async (id: string): Promise<HelpArticle | n
         if (!documentId) {
             return null;
         }
-        const _page = await getHelpArticle(documentId);
-        const raw = _page.data;
-        const data: HelpArticle = Array.isArray(raw) ? raw[0] : raw;
-        return data ?? null;
+        const response = await getHelpArticle(documentId);
+        return response.data ?? null;
     } catch (e) {
         console.error(e);
         return null;

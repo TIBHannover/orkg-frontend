@@ -52,7 +52,11 @@ const MarkUnlisted = ({ unlisted = false, size = '1x', handleChangeStatus }: Mar
                 content={
                     <>
                         This resource has been automatically unlisted by the system or by a curator as it does not meet the orkg quality standards.{' '}
-                        <a href="https://orkg.org/help-center/article/49/Why_were_my_papers_unlisted" rel="noreferrer" target="_blank">
+                        <a
+                            href="https://orkg.org/help-center/article/vae75v7fyf48xnmz6mri43u9/Why_were_my_papers_unlisted"
+                            rel="noreferrer"
+                            target="_blank"
+                        >
                             Learn more in the help center
                         </a>
                         .

@@ -57,7 +57,11 @@ const SmartSuggestions: FC<SmartSuggestionsProps> = ({
                             <span className="whitespace-nowrap">Smart suggestions</span>{' '}
                             <Tooltip delay={0}>
                                 <Tooltip.Trigger>
-                                    <a href="https://orkg.org/help-center/article/53/Smart_suggestions" target="_blank" rel="noopener noreferrer">
+                                    <a
+                                        href="https://orkg.org/help-center/article/s6t34qjucyhubz4xciqys7m3/Smart_suggestions"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
                                         <FontAwesomeIcon icon={faQuestionCircle} className="ml-2 text-white opacity-75" />
                                     </a>
                                 </Tooltip.Trigger>

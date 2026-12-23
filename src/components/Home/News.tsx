@@ -54,15 +54,15 @@ export default function News() {
                         className="orkgSwiper w-full"
                     >
                         {items.map((item) => (
-                            <SwiperSlide key={`news-${item.id}`} className="px-4 mb-4">
+                            <SwiperSlide key={item.documentId} className="px-4 mb-4">
                                 <Card className="min-h-[150px]">
                                     <Card.Header>
-                                        <Card.Title>{item.attributes?.title}</Card.Title>
+                                        <Card.Title>{item.title}</Card.Title>
                                     </Card.Header>
                                     <Card.Content>
                                         <div
                                             className="prose mb-1 text-gray-500"
-                                            dangerouslySetInnerHTML={{ __html: parseMarkdown(item.attributes?.message ?? '') }}
+                                            dangerouslySetInnerHTML={{ __html: parseMarkdown(item.message ?? '') }}
                                         />
                                     </Card.Content>
                                 </Card>

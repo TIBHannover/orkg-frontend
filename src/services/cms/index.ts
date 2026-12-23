@@ -6,8 +6,11 @@ import ky from 'ky';
 import qs from 'qs';
 
 import {
+    AboutPage,
     AboutPageCategory,
     Alert,
+    CmsEntry,
+    CmsPage,
     CmsResponsePaginated,
     CmsResponseSingle,
     Feedback,
@@ -19,19 +22,18 @@ import {
 } from '@/services/cms/types';
 
 export const url = env('NEXT_PUBLIC_CMS_URL');
-// Strapi 5 returns flattened entries; this header keeps the Strapi 4 shape (fields wrapped in `attributes`) that the types here describe
-const cmsApi = ky.create({ prefixUrl: url, headers: { 'Strapi-Response-Format': 'v4' } });
+const cmsApi = ky.create({ prefixUrl: url });
 
 // an entry keeps its Strapi 4 number only until it is published again
 export const getDocumentIdByNumericId = async (collection: LegacyIdCollection, numericId: string) => {
     const query = qs.stringify({ filters: { id: { $eq: numericId } } }, { encodeValuesOnly: true });
-    const entries = await cmsApi.get<CmsResponsePaginated<{ documentId: string }>>(collection, { searchParams: query }).json();
+    const entries = await cmsApi.get<CmsResponsePaginated<CmsEntry>>(collection, { searchParams: query }).json();
     return entries.data[0]?.documentId ?? null;
 };
 
 export const getPageByUrl = (_url: string) =>
     cmsApi
-        .get<CmsResponsePaginated<HelpArticle>>('pages', {
+        .get<CmsResponsePaginated<CmsPage>>('pages', {
             searchParams: `filters[url]=${_url}`,
         })
         .json();
@@ -39,14 +41,14 @@ export const getPageByUrl = (_url: string) =>
 export const getAboutPage = (documentId: string) => {
     const query = qs.stringify(
         {
-            populate: { category: { fields: ['id'] } },
+            populate: { category: { fields: ['documentId'] } },
         },
         {
             encodeValuesOnly: true,
         },
     );
     return cmsApi
-        .get<CmsResponseSingle<HelpArticle>>(`about-pages/${documentId}`, {
+        .get<CmsResponseSingle<AboutPage>>(`about-pages/${documentId}`, {
             searchParams: query,
         })
         .json();
@@ -81,7 +83,7 @@ export const getAboutPages = (categoryDocumentId?: string) => {
             fields: ['title', 'order'],
             populate: {
                 category: {
-                    fields: ['id'],
+                    fields: ['documentId'],
                 },
             },
 
@@ -103,7 +105,7 @@ export const getAboutPages = (categoryDocumentId?: string) => {
     );
 
     return cmsApi
-        .get<CmsResponsePaginated<HelpArticle>>(`about-pages`, {
+        .get<CmsResponsePaginated<AboutPage>>(`about-pages`, {
             searchParams: query,
         })
         .json()
@@ -112,7 +114,7 @@ export const getAboutPages = (categoryDocumentId?: string) => {
 
 export const getHelpArticle = (documentId: string) => {
     const query = qs.stringify(
-        { populate: { help_category: { fields: ['id', 'title'] } } },
+        { populate: { help_category: { fields: ['documentId', 'title'] } } },
         {
             encodeValuesOnly: true,
         },
@@ -139,7 +141,7 @@ export const getHelpCategories = () => {
         },
     );
     return cmsApi
-        .get<CmsResponsePaginated<HelpArticle>>(`help-categories`, {
+        .get<CmsResponsePaginated<HelpCategory>>(`help-categories`, {
             searchParams: query,
         })
         .json();
@@ -211,5 +213,5 @@ export const createFeedback = ({
     comments: string;
     inputData: object;
     outputData: object;
-}): Promise<CmsResponsePaginated<Feedback>> =>
-    cmsApi.post<CmsResponsePaginated<Feedback>>(`feedbacks`, { json: { data: { llmTask, type, options, comments, inputData, outputData } } }).json();
+}): Promise<CmsResponseSingle<Feedback>> =>
+    cmsApi.post<CmsResponseSingle<Feedback>>(`feedbacks`, { json: { data: { llmTask, type, options, comments, inputData, outputData } } }).json();

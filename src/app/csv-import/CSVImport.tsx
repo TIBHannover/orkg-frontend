@@ -211,7 +211,7 @@ const CsvImport = ({ data, setData, onFinish, showUploadForm = true }: CsvImport
                             <Tooltip content="Open help center">
                                 <span className="ml-4">
                                     <a
-                                        href="https://www.orkg.org/help-center/article/16/Import_CSV_files_in_ORKG"
+                                        href="https://orkg.org/help-center/article/qggo6tfqlkmx76qkbp1fik1y/Import_CSV_files_in_ORKG"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >

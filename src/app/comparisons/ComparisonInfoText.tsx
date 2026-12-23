@@ -6,7 +6,7 @@ const ComparisonInfoText = () => {
             <ComparisonVideo />
             <span>
                 ORKG comparisons provide condensed overviews of the state-of-the-art for a particular research question.{' '}
-                <a href="https://orkg.org/about/15/Comparisons" rel="noreferrer" target="_blank">
+                <a href="https://orkg.org/about/raquuv3a78c2c9h6a2egdwf3/Comparisons" rel="noreferrer" target="_blank">
                     Visit the help center
                 </a>{' '}
                 or{' '}

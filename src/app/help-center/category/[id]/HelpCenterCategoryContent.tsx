@@ -28,7 +28,7 @@ export default async function HelpCenterCategoryContent({ params }: HelpCenterCa
         redirect(reverse(ROUTES.HELP_CENTER_CATEGORY, { id: category.documentId }));
     }
 
-    const articles = category.attributes?.help_articles?.data ?? [];
+    const articles = category.help_articles ?? [];
 
     return (
         <div>
@@ -37,22 +37,22 @@ export default async function HelpCenterCategoryContent({ params }: HelpCenterCa
                 <div className="box rounded p-8 md:p-12">
                     <Breadcrumbs className="mb-4">
                         <Breadcrumbs.Item href={ROUTES.HELP_CENTER}>Help center</Breadcrumbs.Item>
-                        <Breadcrumbs.Item>{category.attributes?.title}</Breadcrumbs.Item>
+                        <Breadcrumbs.Item>{category.title}</Breadcrumbs.Item>
                     </Breadcrumbs>
 
-                    <h1 className="text-2xl md:text-3xl font-semibold mb-6">{category.attributes?.title}</h1>
+                    <h1 className="text-2xl md:text-3xl font-semibold mb-6">{category.title}</h1>
 
                     <ul className="flex flex-col gap-2 list-disc list-outside pl-5">
                         {articles.map((article) => (
-                            <li key={article.id}>
+                            <li key={article.documentId}>
                                 <Link
                                     href={reverseWithSlug(ROUTES.HELP_CENTER_ARTICLE, {
                                         id: article.documentId,
-                                        slug: article.attributes?.title,
+                                        slug: article.title,
                                     })}
                                     className="hover:underline"
                                 >
-                                    {article.attributes?.title}
+                                    {article.title}
                                 </Link>
                             </li>
                         ))}

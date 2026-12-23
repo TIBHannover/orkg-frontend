@@ -14,6 +14,7 @@ widget/dist
 # Build outputs, caches and reports
 .next
 public/storybook
+storybook-static
 coverage
 junit.xml
 .npm

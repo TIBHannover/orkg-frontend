@@ -92,7 +92,12 @@ const Template = () => {
                 titleAddition={
                     <Tooltip>
                         <Tooltip.Trigger>
-                            <a href="https://orkg.org/about/19/Templates" target="_blank" rel="noopener noreferrer" className="inline-flex">
+                            <a
+                                href="https://orkg.org/about/a79ho6l99lajhv3cl092dpb2/Templates"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex"
+                            >
                                 <FontAwesomeIcon icon={faQuestionCircle} className="text-secondary text-[22px] leading-none" />
                             </a>
                         </Tooltip.Trigger>

@@ -144,7 +144,7 @@ const Observatories = () => {
             <Container className="rounded mb-4 p-4 bg-default">
                 Observatories organize research contributions in a particular research field and are curated by research organizations active in the
                 respective field.{' '}
-                <a href="https://orkg.org/about/27/Observatories" target="_blank" rel="noreferrer">
+                <a href="https://orkg.org/about/c1zzeq4tbsriwzawsntzri0a/Observatories" target="_blank" rel="noreferrer">
                     Learn more in the help center
                 </a>
                 .

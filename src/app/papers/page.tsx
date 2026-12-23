@@ -84,7 +84,7 @@ const Papers: FC = () => {
     const infoContainerText = (
         <>
             ORKG papers describe scholarly articles in a structured and semantic manner.{' '}
-            <a href="https://orkg.org/about/20/Papers" rel="noreferrer" target="_blank">
+            <a href="https://orkg.org/about/wc5l0u0unk5863d28qr3agfn/Papers" rel="noreferrer" target="_blank">
                 Visit the help center
             </a>{' '}
             or{' '}

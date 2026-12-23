@@ -57,7 +57,7 @@ const Reviews = () => {
             <ReviewVideo />
             <span>
                 ORKG reviews are dynamic, community maintained scholarly articles and are especially suitable for survey papers.{' '}
-                <a href="https://orkg.org/about/16/Reviews" rel="noreferrer" target="_blank">
+                <a href="https://orkg.org/about/qv31g6jh2jdkbty9cgteqxzn/Reviews" rel="noreferrer" target="_blank">
                     Learn more in the help center
                 </a>
                 .

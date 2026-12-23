@@ -63,7 +63,7 @@ const Header = () => {
                         isIconOnly
                         aria-label="Open help center"
                         className="!rounded-s-none text-muted"
-                        onPress={() => window.open('https://orkg.org/help-center/category/2', '_blank', 'noopener,noreferrer')}
+                        onPress={() => window.open('https://orkg.org/help-center/category/q8kb2gwjgtyluxkl4outscvq', '_blank', 'noopener,noreferrer')}
                     >
                         <FontAwesomeIcon fixedWidth icon={faQuestionCircle} />
                     </Button>
@@ -76,7 +76,7 @@ const Header = () => {
                         <Alert.Title>A shared resource cannot be edited directly</Alert.Title>
                         <Alert.Description>
                             <a
-                                href="https://orkg.org/help-center/article/29/%22A_shared_resource_cannot_be_edited_directly%22_-_What_does_that_mean"
+                                href="https://orkg.org/help-center/article/nbwipqyqhe4o9xvsh9zl8p9s/%22A_shared_resource_cannot_be_edited_directly%22_-_What_does_that_mean"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-secondary underline inline-flex items-center gap-1"

@@ -111,8 +111,9 @@ pages:
   script:
     - rm -rf public # remove the currently existing 'public' folder that contains static files for running the frontend
     # Build storybook
-    - mkdir -p public/storybook
     - npm run build-storybook
+    - mkdir -p public
+    - mv storybook-static public/storybook
     # Build ORKG Widget documentation
     - mkdir -p public/widget
     - npm run widget:documentation

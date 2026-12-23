@@ -6,11 +6,11 @@ import TitleBar from '@/components/TitleBar/TitleBar';
 import ROUTES from '@/constants/routes';
 import { reverse } from '@/lib/namedRoute';
 import { getHelpCategories } from '@/services/cms';
-import { HelpArticle } from '@/services/cms/types';
+import { HelpCategory } from '@/services/cms/types';
 import { reverseWithSlug } from '@/utilsTyped';
 
 export default async function HelpCenterContent() {
-    let categories: HelpArticle[] = [];
+    let categories: HelpCategory[] = [];
     let hasFailed = false;
     try {
         categories = (await getHelpCategories()).data;
@@ -52,26 +52,26 @@ export default async function HelpCenterContent() {
                     {categories.length > 0 && (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
                             {categories.map((category) => {
-                                const articles = category.attributes?.help_articles?.data ?? [];
+                                const articles = category.help_articles ?? [];
                                 const categoryHref = reverse(ROUTES.HELP_CENTER_CATEGORY, { id: category.documentId });
                                 return (
-                                    <section key={category.id} className="flex flex-col">
+                                    <section key={category.documentId} className="flex flex-col">
                                         <h2 className="text-xl font-semibold mb-3">
                                             <Link href={categoryHref} className="text-body hover:underline">
-                                                {category.attributes.title}
+                                                {category.title}
                                             </Link>
                                         </h2>
                                         <ul className="flex flex-col gap-1.5 list-disc list-outside pl-5 mb-3">
                                             {articles.slice(0, 5).map((article) => (
-                                                <li key={article.id}>
+                                                <li key={article.documentId}>
                                                     <Link
                                                         href={reverseWithSlug(ROUTES.HELP_CENTER_ARTICLE, {
                                                             id: article.documentId,
-                                                            slug: article.attributes.title,
+                                                            slug: article.title,
                                                         })}
                                                         className="hover:underline"
                                                     >
-                                                        {article.attributes.title}
+                                                        {article.title}
                                                     </Link>
                                                 </li>
                                             ))}

@@ -7,17 +7,17 @@ import useSWR from 'swr';
 import ROUTES from '@/constants/routes';
 import { reverse } from '@/lib/namedRoute';
 import { getAboutPageCategories, getAboutPages } from '@/services/cms';
-import { HelpArticle } from '@/services/cms/types';
+import { AboutPage } from '@/services/cms/types';
 import { reverseWithSlug } from '@/utilsTyped';
 
 export type Items = {
-    [categoryDocumentId: string]: HelpArticle[];
+    [categoryDocumentId: string]: AboutPage[];
 };
 
 const AboutMenu = () => {
     const { data: items, isLoading: isLoadingPages } = useSWR('aboutPages', async () => {
         const pages = await getAboutPages();
-        return groupBy(pages?.data, (item) => get(item, 'attributes.category.data.documentId', 'main')) ?? {};
+        return groupBy(pages?.data, (item) => get(item, 'category.documentId', 'main')) ?? {};
     });
 
     const { data: categories = [], isLoading: isLoadingCategories } = useSWR('aboutPageCategories', async () => {
@@ -39,8 +39,8 @@ const AboutMenu = () => {
     return (
         <>
             {categories.map((category) => {
-                if (category.attributes.label === 'main') {
-                    return (items?.main ?? []).map(({ documentId, attributes: { title } }) => {
+                if (category.label === 'main') {
+                    return (items?.main ?? []).map(({ documentId, title }) => {
                         const href = reverseWithSlug(ROUTES.ABOUT, { id: documentId, slug: title });
                         return (
                             <Dropdown.Item key={documentId} textValue={title} href={href}>
@@ -55,26 +55,22 @@ const AboutMenu = () => {
                 }
                 if (subItems.length === 0) {
                     return (
-                        <Dropdown.Item
-                            key={category.attributes.label}
-                            textValue={category.attributes.label}
-                            href={reverse(ROUTES.ABOUT_NO_SLUG_ID, {})}
-                        >
-                            <Label>{category.attributes.label}</Label>
+                        <Dropdown.Item key={category.label} textValue={category.label} href={reverse(ROUTES.ABOUT_NO_SLUG_ID, {})}>
+                            <Label>{category.label}</Label>
                         </Dropdown.Item>
                     );
                 }
                 return (
-                    <Dropdown.SubmenuTrigger key={category.attributes.label}>
-                        <Dropdown.Item id={`about-cat-${category.documentId}`} textValue={category.attributes.label}>
+                    <Dropdown.SubmenuTrigger key={category.label}>
+                        <Dropdown.Item id={`about-cat-${category.documentId}`} textValue={category.label}>
                             <Label className="flex w-full items-center justify-between gap-2">
-                                <span>{category.attributes.label}</span>
+                                <span>{category.label}</span>
                                 <FontAwesomeIcon className="text-muted size-3 shrink-0" icon={faChevronRight} />
                             </Label>
                         </Dropdown.Item>
                         <Dropdown.Popover>
                             <Dropdown.Menu className="[&_a]:no-underline">
-                                {subItems.map(({ documentId, attributes: { title } }) => {
+                                {subItems.map(({ documentId, title }) => {
                                     const href = reverseWithSlug(ROUTES.ABOUT, { id: documentId, slug: title });
                                     return (
                                         <Dropdown.Item key={documentId} textValue={title} href={href}>

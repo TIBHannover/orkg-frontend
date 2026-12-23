@@ -43,7 +43,7 @@ const Mentionings: FC<MentioningsProps> = ({ id }) => {
         <div className="flex flex-col gap-4">
             <div className="rounded p-4 bg-background text-sm">
                 Mentions list resources that are related to this paper{' '}
-                <a href="https://orkg.org/help-center/article/60/Mentionings" target="_blank" rel="noreferrer">
+                <a href="https://orkg.org/help-center/article/ltpwruq0alfic6vcyij2q4qg/Mentionings" target="_blank" rel="noreferrer">
                     Learn more in the help center
                 </a>
                 .

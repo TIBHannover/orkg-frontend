@@ -42,7 +42,7 @@ const Templates = () => {
     const infoContainerText = (
         <>
             Templates allows to specify the structure of content types, and they can be used when describing research contributions.{' '}
-            <a href="https://orkg.org/about/19/Templates" rel="noreferrer" target="_blank">
+            <a href="https://orkg.org/about/a79ho6l99lajhv3cl092dpb2/Templates" rel="noreferrer" target="_blank">
                 Visit the help center
             </a>{' '}
             or{' '}

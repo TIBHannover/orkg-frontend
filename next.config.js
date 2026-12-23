@@ -194,7 +194,7 @@ const nextConfig = {
             },
             {
                 source: '/open-call-curation-grant',
-                destination: 'https://www.orkg.org/about/28/Curation_Grants',
+                destination: 'https://orkg.org/about/w02e7yydqlua8wd2s4hi2zr5/Curation_Grants',
                 permanent: true,
             },
             {

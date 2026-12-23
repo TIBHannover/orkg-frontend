@@ -43,7 +43,7 @@ export default function Home() {
                         <hr className="mb-3 mt-0" />
                         <p className="m-0 leading-relaxed">
                             See how researchers benefit from using ORKG. <br />
-                            <a href="https://orkg.org/about/36/ORKG_Stories" rel="noopener noreferrer">
+                            <a href="https://orkg.org/about/ncm6asj28polvsi5gsvguyac/ORKG_Stories" rel="noopener noreferrer">
                                 Find out more
                             </a>
                         </p>

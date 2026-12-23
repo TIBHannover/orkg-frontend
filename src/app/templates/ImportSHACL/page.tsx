@@ -99,7 +99,7 @@ const ImportSHACL = () => {
                         <Tooltip content="Open help center">
                             <span className="ml-4">
                                 <a
-                                    href="https://orkg.org/help-center/article/51/Import_SHACL_shapes_in_ORKG"
+                                    href="https://orkg.org/help-center/article/ym4v9ettnkxr5wminiyedzk6/Import_SHACL_shapes_in_ORKG"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
