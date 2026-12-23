@@ -56,7 +56,7 @@ const UploadForm = ({ handleOnFileLoaded }: UploadFormProps) => {
                     <Alert.Description className="text-pretty text-sm leading-relaxed">
                         Make sure to have a look at the{' '}
                         <a
-                            href="https://www.orkg.org/help-center/article/16/Import_CSV_files_in_ORKG"
+                            href="https://orkg.org/help-center/article/qggo6tfqlkmx76qkbp1fik1y/Import_CSV_files_in_ORKG"
                             target="_blank"
                             rel="noopener noreferrer"
                             className={introLinkClass}

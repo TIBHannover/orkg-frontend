@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!category) {
         return { title: 'Help category not found - ORKG' };
     }
-    return { title: `${category.attributes?.title ?? 'Help category'} - Help center - ORKG` };
+    return { title: `${category.title ?? 'Help category'} - Help center - ORKG` };
 }
 
 const HelpCenterCategoryFallback = () => (

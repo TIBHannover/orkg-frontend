@@ -36,7 +36,11 @@ const PREVENT_EDIT_CASES: PreventEditCase[] = [
         message: (entity: Thing) => (
             <>
                 This resource can not be edited. Please visit the{' '}
-                <a target="_blank" rel="noopener noreferrer" href="https://www.orkg.org/help-center/article/20/ORKG_Research_fields_taxonomy">
+                <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://orkg.org/help-center/article/w71ls57hqezfuv1pqmdfi3pr/ORKG_Research_fields_taxonomy"
+                >
                     ORKG help center
                 </a>{' '}
                 if you have any suggestions to improve the research fields taxonomy.

@@ -18,7 +18,7 @@ const StatementsPage = () => {
     const infoContainerText = (
         <>
             Statements are a new method to describe knowledge in the ORKG, they are currently in beta.{' '}
-            <a href="https://orkg.org/help-center/article/59/Statements" rel="noreferrer" target="_blank">
+            <a href="https://orkg.org/help-center/article/w03164hogyjch5sztxuxqw60/Statements" rel="noreferrer" target="_blank">
                 Visit the help center
             </a>
             .

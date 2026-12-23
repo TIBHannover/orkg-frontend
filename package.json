@@ -131,7 +131,7 @@
         "postversion": "auto-changelog && git add CHANGELOG.md && git commit --no-edit --amend && git tag -f \"v$(node -e \"console.log(require('./package.json').version)\")\"",
         "prepare": "husky",
         "storybook": "storybook dev -p 6006",
-        "build-storybook": "storybook build --output-dir public/storybook",
+        "build-storybook": "storybook build --output-dir storybook-static",
         "commit": "cz",
         "types:generateTIB-OLS": "openapi-typescript https://api.terminology.tib.eu/v3/api-docs -o src/services/ols/schema.d.ts"
     },

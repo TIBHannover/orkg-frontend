@@ -26,7 +26,7 @@ const Visualizations = () => {
     const infoContainerText = (
         <>
             ORKG visualizations are generated from ORKG comparisons.{' '}
-            <a href="https://orkg.org/about/15/Comparisons" rel="noreferrer" target="_blank">
+            <a href="https://orkg.org/about/raquuv3a78c2c9h6a2egdwf3/Comparisons" rel="noreferrer" target="_blank">
                 Learn more in the help center
             </a>
             .

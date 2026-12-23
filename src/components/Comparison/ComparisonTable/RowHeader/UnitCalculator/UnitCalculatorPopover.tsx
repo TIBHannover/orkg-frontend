@@ -112,7 +112,7 @@ export default function UnitCalculatorPopover({ path, columnValueIds = [], origi
                             <Tooltip>
                                 <Tooltip.Trigger>
                                     <a
-                                        href="https://orkg.org/help-center/article/64/Converting_units_in_comparisons"
+                                        href="https://orkg.org/help-center/article/maw7pdyn9rh9dyjinjxb2eht/Converting_units_in_comparisons"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >

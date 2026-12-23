@@ -56,7 +56,11 @@ const Preferences: FC<PreferencesProps> = ({ closeTippy }) => {
                     isIconOnly
                     aria-label="Open help center"
                     onPress={() => {
-                        window.open('https://orkg.org/help-center/article/28/Statement_browser_preferences', '_blank', 'noopener,noreferrer');
+                        window.open(
+                            'https://orkg.org/help-center/article/l2yt2oclze7tf5eknixthu2x/Statement_browser_preferences',
+                            '_blank',
+                            'noopener,noreferrer',
+                        );
                         closeTippy();
                     }}
                 >

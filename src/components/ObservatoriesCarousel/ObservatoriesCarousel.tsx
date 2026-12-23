@@ -35,7 +35,7 @@ const ObservatoriesCarousel: FC<ObservatoriesCarouselProps> = ({ isLoading, obse
                         No observatories yet
                         <br />
                         <small>
-                            <a href="https://orkg.org/about/27/Observatories" target="_blank" rel="noopener noreferrer">
+                            <a href="https://orkg.org/about/c1zzeq4tbsriwzawsntzri0a/Observatories" target="_blank" rel="noopener noreferrer">
                                 How observatories are managed?
                             </a>
                         </small>

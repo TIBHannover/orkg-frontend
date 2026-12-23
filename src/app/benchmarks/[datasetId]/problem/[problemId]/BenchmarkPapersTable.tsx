@@ -99,7 +99,7 @@ const BenchmarkPapersTable = ({ data, problemLabel, datasetLabel }: BenchmarkPap
                                 No papers that addresses {problemLabel} on {datasetLabel} yet.
                                 <div className="pt-4">
                                     Add your benchmark dataset and its evaluations to the ORKG by following the steps found in the{' '}
-                                    <a href="https://orkg.org/about/18/Benchmarks" target="_blank" rel="noopener noreferrer">
+                                    <a href="https://orkg.org/about/rg6mq8vhby8ifug9hwdnf32f/Benchmarks" target="_blank" rel="noopener noreferrer">
                                         ORKG help center
                                     </a>
                                     .

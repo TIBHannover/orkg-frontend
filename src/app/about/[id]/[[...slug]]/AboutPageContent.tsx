@@ -9,7 +9,7 @@ import Container from '@/components/Ui/Structure/Container';
 import ROUTES from '@/constants/routes';
 import { parseMarkdown } from '@/lib/markdown';
 import { getAboutPages } from '@/services/cms';
-import { HelpArticle } from '@/services/cms/types';
+import { AboutPage } from '@/services/cms/types';
 import { reverseWithSlug, slugify } from '@/utilsTyped';
 
 type AboutPageContentProps = {
@@ -26,7 +26,7 @@ export default async function AboutPageContent({ params }: AboutPageContentProps
         notFound();
     }
 
-    const title = pageData.attributes?.title ?? '';
+    const title = pageData.title ?? '';
     const expectedSlug = slugify(title);
     const slugSegment = decodeURIComponent(slugSegments?.[0] ?? '');
     const isLegacyNumericId = id !== pageData.documentId;
@@ -34,8 +34,8 @@ export default async function AboutPageContent({ params }: AboutPageContentProps
         redirect(reverseWithSlug(ROUTES.ABOUT, { id: pageData.documentId, slug: title }));
     }
 
-    const categoryDocumentId = pageData.attributes?.category?.data?.documentId;
-    let menuItems: HelpArticle[] = [];
+    const categoryDocumentId = pageData.category?.documentId;
+    let menuItems: AboutPage[] = [];
     let menuError = false;
     if (categoryDocumentId) {
         try {
@@ -47,12 +47,11 @@ export default async function AboutPageContent({ params }: AboutPageContentProps
         }
     }
 
-    const titleBarLabel = pageData.category?.label ?? pageData.attributes?.title;
-    const html = parseMarkdown(pageData.attributes?.content ?? '');
+    const html = parseMarkdown(pageData.content ?? '');
 
     return (
         <div>
-            <TitleBar>{titleBarLabel}</TitleBar>
+            <TitleBar>{title}</TitleBar>
             <Container>
                 <div className="box rounded pt-6 pb-6 pl-12 pr-12">
                     {!menuError && menuItems.length > 1 && (
@@ -69,10 +68,10 @@ export default async function AboutPageContent({ params }: AboutPageContentProps
                                         )}
                                         href={reverseWithSlug(ROUTES.ABOUT, {
                                             id: item.documentId,
-                                            slug: item.attributes?.title,
+                                            slug: item.title,
                                         })}
                                     >
-                                        {item.attributes?.title}
+                                        {item.title}
                                     </Link>
                                 );
                             })}

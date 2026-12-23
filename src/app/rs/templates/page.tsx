@@ -51,7 +51,7 @@ const Templates = () => {
     const infoContainerText = (
         <>
             Statement templates allows to define data schema patterns, and they can be used when describing research contributions.{' '}
-            <a href="https://orkg.org/help-center/article/58/Statement_types" rel="noreferrer" target="_blank">
+            <a href="https://orkg.org/help-center/article/pknnp6hla72ngjsyqqwkspq0/Statement_types" rel="noreferrer" target="_blank">
                 Learn more in the help center
             </a>
             .

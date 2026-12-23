@@ -274,7 +274,11 @@ const Filters: FC<FiltersProps> = ({
                             <Tooltip.Content showArrow>
                                 <Tooltip.Arrow />
                                 Smart filters are created based on titles and descriptions for papers, comparisons, or reviews.{' '}
-                                <a href="https://www.orkg.org/help-center/article/63/Smart_filters" target="_blank" rel="noreferrer">
+                                <a
+                                    href="https://orkg.org/help-center/article/j1rocsxhtjxytdjxua866mb7/Smart_filters"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
                                     Learn more in the help center
                                 </a>
                                 .

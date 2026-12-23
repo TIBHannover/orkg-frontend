@@ -30,12 +30,12 @@ const HomeAlerts = () => {
     }
 
     return alerts.map((alert) =>
-        !alert.attributes?.hideAfterDate || dayjs() < dayjs(alert.attributes?.hideAfterDate) ? (
-            <Alert key={alert.id} status={mapColorToStatus(alert.attributes?.color)} className="prose my-2 relative [&_p]:m-0">
+        !alert.hideAfterDate || dayjs() < dayjs(alert.hideAfterDate) ? (
+            <Alert key={alert.documentId} status={mapColorToStatus(alert.color)} className="prose my-2 relative [&_p]:m-0">
                 <Alert.Indicator />
                 <Alert.Content>
                     <Alert.Description>
-                        <div dangerouslySetInnerHTML={{ __html: parseMarkdown(alert.attributes?.message ?? '') }} />
+                        <div dangerouslySetInnerHTML={{ __html: parseMarkdown(alert.message ?? '') }} />
                     </Alert.Description>
                 </Alert.Content>
             </Alert>

@@ -95,7 +95,7 @@ const RosettaStoneStatements: FC<RosettaStoneStatementsProps> = ({ context }) =>
         <div>
             <div className="text-right mb-1 px-4">
                 <Link
-                    href="https://orkg.org/help-center/article/59/Statements"
+                    href="https://orkg.org/help-center/article/w03164hogyjch5sztxuxqw60/Statements"
                     target="_blank"
                     data-slot="button"
                     className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'button--orkg-secondary')}

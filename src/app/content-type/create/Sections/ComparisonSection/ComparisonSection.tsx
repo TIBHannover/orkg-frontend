@@ -26,7 +26,7 @@ const ComparisonSection = () => {
                 <p>
                     ORKG Comparisons provide condensed overviews of the state-of-the-art literature for a particular research question. Comparisons
                     present their information in tabular form and can be extended via additional ORKG Visualizations.{' '}
-                    <Link href="https://orkg.org/about/15/Comparisons" target="_blank">
+                    <Link href="https://orkg.org/about/raquuv3a78c2c9h6a2egdwf3/Comparisons" target="_blank">
                         More about comparisons
                     </Link>{' '}
                     or{' '}

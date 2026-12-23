@@ -22,11 +22,11 @@ export default async function CmsPageByUrlContent({ params }: CmsPageByUrlConten
         notFound();
     }
 
-    const html = parseMarkdown(pageData.attributes?.content ?? '');
+    const html = parseMarkdown(pageData.content ?? '');
 
     return (
         <div>
-            <TitleBar>{pageData.attributes?.title}</TitleBar>
+            <TitleBar>{pageData.title}</TitleBar>
             <Container>
                 <div className="box rounded pt-6 pb-6 pl-12 pr-12">
                     <div className={cmsProseClass} dangerouslySetInnerHTML={{ __html: html }} />

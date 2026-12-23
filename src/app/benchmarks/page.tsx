@@ -70,7 +70,7 @@ const Benchmarks = () => {
                             </p>
                             <div>
                                 Add your benchmark dataset and its evaluations to the ORKG by following the steps found in the{' '}
-                                <a href="https://orkg.org/about/18/Benchmarks" target="_blank" rel="noopener noreferrer">
+                                <a href="https://orkg.org/about/rg6mq8vhby8ifug9hwdnf32f/Benchmarks" target="_blank" rel="noopener noreferrer">
                                     ORKG help center
                                 </a>
                                 .

@@ -54,7 +54,7 @@ const Lists = () => {
     const infoContainerText = (
         <>
             ORKG lists provide a way to organize state-of-the-art literature for a specific research domain.{' '}
-            <a href="https://orkg.org/about/17/Lists" rel="noreferrer" target="_blank">
+            <a href="https://orkg.org/about/fsivniol2mwdaylihx7dbuq7/Lists" rel="noreferrer" target="_blank">
                 Learn more in the help center
             </a>
             .

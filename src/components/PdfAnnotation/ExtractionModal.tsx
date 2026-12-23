@@ -60,7 +60,7 @@ const ExtractionModal: FC<ExtractionModalProps> = ({ id }) => {
                                     <Tooltip>
                                         <Tooltip.Trigger className="inline-flex">
                                             <a
-                                                href="https://www.orkg.org/help-center/article/7/Extracting_and_importing_tables_from_survey_articles"
+                                                href="https://orkg.org/help-center/article/ol6475t89aawllcj62trd4t1/Extracting_and_importing_tables_from_survey_articles"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 aria-label="Help: extracting tables from survey articles"

@@ -8,7 +8,16 @@ import noRelativeImportPaths from 'eslint-plugin-no-relative-import-paths';
 /** @type {import('eslint').Linter.Config[]} */
 export default [
     {
-        ignores: ['next.config.js', '*.mjs', 'widget/build.mjs', 'widget/dist/**', 'public/widget.js', 'public/storybook', '.next/**'],
+        ignores: [
+            'next.config.js',
+            '*.mjs',
+            'widget/build.mjs',
+            'widget/dist/**',
+            'public/widget.js',
+            'public/storybook',
+            'storybook-static',
+            '.next/**',
+        ],
     },
 
     js.configs.recommended,
